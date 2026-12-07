@@ -624,3 +624,45 @@ TUEFTEL_IDEEN = [
 
 def tueftel_heute(tag_nr: int):
     return TUEFTEL_IDEEN[tag_nr % len(TUEFTEL_IDEEN)]
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  CLAUDE & SMART-STEUERUNG – täglich ein Tipp mit fertigem Prompt
+#  (Titel, Erklärung, Prompt)
+# ──────────────────────────────────────────────────────────────────────
+CLAUDE_SMART_TIPPS = [
+    ("Claude spricht direkt mit Home Assistant",
+     "Home Assistant hat eine eigene Integration „Model Context Protocol Server“. Damit kann die Claude-Desktop-App deine Geräte sehen und schalten – du schreibst einfach „Mach das Wohnzimmerlicht auf 30 %“.",
+     "Erkläre mir Schritt für Schritt, wie ich in Home Assistant die Integration „Model Context Protocol Server“ einrichte und die Claude-Desktop-App damit verbinde. Welche Geräte sollte ich freigeben und welche lieber nicht?"),
+    ("SwitchBot per Skript steuern",
+     "SwitchBot hat eine offene Schnittstelle. Den Token findest du in der SwitchBot-App unter Profil → Einstellungen → mehrmals auf die App-Version tippen → Entwickleroptionen.",
+     "Ich habe Token und Secret der SwitchBot-API. Schreibe mir ein Python-Skript, das alle meine SwitchBot-Geräte auflistet und den Vorhang-Roboter per Befehl öffnen und schließen kann. Token bitte in einer .env-Datei."),
+    ("Tuya ohne Cloud schalten",
+     "Mit der Python-Bibliothek tinytuya schaltest du Tuya-Steckdosen direkt im Heimnetz – schneller und auch, wenn die Tuya-Cloud mal hängt.",
+     "Schreibe mir mit tinytuya ein Skript, das alle meine Tuya-Steckdosen im Netzwerk findet, ihren Verbrauch anzeigt und sie per Name schaltet (python schalte.py Kaffeemaschine an)."),
+    ("Automationen beschreiben statt programmieren",
+     "Beschreibe Claude Code in normalen Sätzen, was passieren soll – es schreibt die Home-Assistant-Automation und prüft sie auf Fehler.",
+     "Schreibe mir eine Home-Assistant-Automation: Wenn mein Balkonkraftwerk über 400 W liefert und der Speicher voll ist, schalte die Tuya-Steckdose „Spülmaschine“ ein – höchstens einmal am Tag, nur zwischen 10 und 16 Uhr."),
+    ("Ein Dashboard nur für dich",
+     "Claude baut dir eine einzelne HTML-Seite mit großen Kacheln für Tuya, SwitchBot und Home Assistant – ideal fürs Tablet an der Wand.",
+     "Baue mir ein Smart-Home-Dashboard als einzelne HTML-Datei: große Kacheln für Licht, Steckdosen und Vorhänge, Daten über die Home-Assistant-API (Token in den Einstellungen der Seite), dunkles Design, für ein Tablet im Querformat."),
+    ("Szenen per Sprache – ohne Cloud-Zwang",
+     "Home Assistant „Assist“ kann ein Sprachmodell als Gesprächspartner nutzen. So versteht es auch freie Sätze wie „Mir ist kalt im Bad“.",
+     "Erkläre mir, wie ich Home Assistant Assist mit einem Sprachmodell verbinde, damit es freie Sätze versteht. Welche Datenschutz-Einstellungen sind wichtig?"),
+    ("Strom sparen mit den EcoTracker-Werten",
+     "Die Live-Werte deines EcoTracker-Lesekopfs lassen sich im Heimnetz abrufen. Claude kann daraus Regeln bauen: Geräte nur bei Sonnenstrom-Überschuss einschalten.",
+     "Mein everHome EcoTracker liefert Live-Werte im Heimnetz. Schreibe mir ein Skript, das alle 30 Sekunden den Netzbezug liest und eine Tuya-Steckdose einschaltet, wenn 5 Minuten lang mehr als 300 W eingespeist werden."),
+    ("Fehler in Automationen finden",
+     "Läuft eine Automation nicht? Kopiere die YAML und die Ablaufverfolgung (Trace) aus Home Assistant in Claude – es findet den Fehler meist sofort.",
+     "Diese Home-Assistant-Automation löst nicht aus: [YAML EINFÜGEN]. Hier ist der Trace: [TRACE EINFÜGEN]. Finde die Ursache und schreibe mir die korrigierte Version."),
+    ("ESP32-Sensoren selbst bauen",
+     "Mit ESPHome und einem ESP32 für wenige Euro baust du eigene Sensoren. Claude schreibt dir die Konfiguration für Temperatur, Bewegung oder Wasserstand.",
+     "Schreibe mir eine ESPHome-Konfiguration für einen ESP32 mit BME280-Sensor (Temperatur, Luftfeuchte, Luftdruck) und Bewegungsmelder, der in Home Assistant auftaucht. Erkläre die Verkabelung."),
+    ("Wochenbericht vom Smart Home",
+     "Claude fasst jeden Sonntag zusammen: Stromverbrauch, Solar-Ertrag, Geräte die offline waren – als kurzer Text aufs Handy.",
+     "Schreibe ein Skript, das jeden Sonntag aus Home Assistant den Wochenverbrauch, den Balkonkraftwerk-Ertrag und offline gewesene Geräte holt und mit claude -p eine kurze Zusammenfassung per Telegram schickt."),
+]
+
+
+def claude_smart_heute(tag_nr: int):
+    return CLAUDE_SMART_TIPPS[tag_nr % len(CLAUDE_SMART_TIPPS)]

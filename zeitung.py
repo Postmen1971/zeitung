@@ -53,7 +53,8 @@ ZEITUNG_NAME = "MORGEN-KNALLER"
 UNTERTITEL = "Deine Zeitung. Nur deine Themen."
 MAX_PRO_RESSORT = 8          # so viele Meldungen pro Rubrik werden gesammelt
 WEB_PRO_RESSORT = 7          # ... davon auf der Webseite gezeigt
-MAX_ALTER_STUNDEN = 36       # ältere Meldungen fliegen raus
+MAX_ALTER_STUNDEN = 26       # ältere Meldungen fliegen raus (gilt für ALLE Rubriken)
+MAX_GEZEIGT_STUNDEN = 23     # eine Meldung bleibt höchstens einen Tag stehen – danach nur noch Neues
 TIMEOUT_SEKUNDEN = 15
 FOTOS_SUCHEN = True          # fehlende Fotos von der Artikelseite holen (og:image)
 REGION = ["Ebersbach", "Göppingen", "Uhingen", "Reichenbach an der Fils", "Plochingen", "Esslingen"]   # "aus deiner Nähe"
@@ -74,7 +75,7 @@ FAVORITEN = {
     "creami": 3, "softeis": 3, "ebersbach": 8, "göppingen": 7, "uhingen": 6, "fils": 4, "plochingen": 4, "esslingen": 3, "stuttgart": 2,
     "ersparnis": 3, "sparen": 2, "förder": 3,
     "balkonkraftwerk": 4, "ecotracker": 6, "everhome": 5, "angebot": 2, "deal": 2, "rabatt": 2, "tiefstpreis": 3, "bestpreis": 3,
-    "beamer": 4, "projektor": 3, "oled": 2, "fernseher": 2, "4k": 1,
+    "ces": 4, "neuheit": 3, "beamer": 4, "projektor": 3, "oled": 2, "fernseher": 2, "4k": 1,
     "roboter": 2, "erfindung": 3, "fusion": 2, "raumfahrt": 2, "quanten": 2,
 }
 
@@ -127,6 +128,12 @@ RESSORTS = [
      "feeds": [F("https://www.sportschau.de/fussball/index~rss2.xml", True),
                F("https://newsfeed.kicker.de/news/fussball", True),
                F(gnews("Fußball Bundesliga")), F(gnews("VfB Stuttgart"))]},
+    {"id": "formel1", "dach": "FORMEL 1", "titel": "Formel 1", "stil": "sport",
+     "stichwoerter": ["formel 1", "formel-1", "formel1", "f1", "grand prix", "verstappen", "hamilton", "leclerc", "norris",
+                      "piastri", "russell", "mercedes", "ferrari", "red bull", "mclaren", "audi", "hülkenberg", "pole", "qualifying"],
+     "feeds": [F("https://www.formel1.de/rss/news/feed.xml"), F("https://www.sportschau.de/motorsport/formel1/index~rss2.xml"),
+               F("https://newsfeed.kicker.de/news/formel-1"), F("https://www.n-tv.de/sport/formel1/rss", True),
+               F(gnews("Formel 1", tage=2), True)]},
     {"id": "europa", "dach": "EUROPAS TOP-KLUBS", "titel": "Champions League & Top-Ligen", "stil": "sport",
      "stichwoerter": CLUBS,
      "feeds": [F("https://feeds.bbci.co.uk/sport/football/rss.xml", True),
@@ -167,9 +174,9 @@ RESSORTS = [
      "feeds": [F("https://hackaday.com/blog/feed/", True), F("https://makezine.com/feed/", True),
                F("https://www.heise.de/make/rss/hardware-hacks-atom.xml"),
                F("https://dev.to/feed/tag/raspberrypi"), F("https://dev.to/feed/tag/esp32"),
-               F(gnews("KI Projekt selbst gebaut", tage=10)), F(gnews("Raspberry Pi KI Projekt", tage=10)),
-               F(gnews("ESP32 Projekt", tage=10)), F(gnews("Bastler Tüftler Erfindung", tage=10)),
-               F(gnews("AI DIY project Raspberry Pi OR ESP32", "en", tage=10), True)]},
+               F(gnews("KI Projekt selbst gebaut", tage=2)), F(gnews("Raspberry Pi KI Projekt", tage=2)),
+               F(gnews("ESP32 Projekt", tage=2)), F(gnews("Bastler Tüftler Erfindung", tage=2)),
+               F(gnews("AI DIY project Raspberry Pi OR ESP32", "en", tage=2), True)]},
     {"id": "community", "dach": "SELBST GEBAUT", "titel": "Selbst gebaut: KI-Projekte aus der Community", "stil": "digital",
      "max": 15,                # bis zu 15 Projekte pro Tag
      "stichwoerter": [" ai ", " ai-", "(ai", " ai,", " ai:", "ai-powered", " ki ", " ki-", "llm", "gpt", "claude", "agent",
@@ -190,12 +197,24 @@ RESSORTS = [
               "built", "gebaut", "i made", "selbst programmiert", "open source", "open-source", "vibe cod", "vibe-cod"],
      "feeds": [F("https://hnrss.org/show?q=alternative+OR+clone+OR+%22open+source%22&count=60", True),
                F("https://hnrss.org/show?q=Claude+OR+%22vibe+coded%22+OR+%22built+with%22&count=40", True),
-               F(gnews("\"open source alternative\" Photoshop OR Adobe OR Figma OR Lightroom OR Premiere", "en", tage=21), True),
-               F(gnews("\"built with Claude\" OR \"vibe coded\" OR \"vibe coding\" app", "en", tage=14), True),
-               F(gnews("Vibe Coding App selbst programmiert OR gebaut", tage=21), True),
-               F(gnews("kostenlose Alternative zu Photoshop OR Adobe OR Office KI", tage=21), True),
-               F(gnews("\"I built\" OR \"I made\" app with Claude OR ChatGPT OR Cursor", "en", tage=14), True),
-               F(gnews("open source alternative to Adobe OR Microsoft OR Notion", "en", tage=30), True)]},
+               F(gnews("\"open source alternative\" Photoshop OR Adobe OR Figma OR Lightroom OR Premiere", "en", tage=2), True),
+               F(gnews("\"built with Claude\" OR \"vibe coded\" OR \"vibe coding\" app", "en", tage=2), True),
+               F(gnews("Vibe Coding App selbst programmiert OR gebaut", tage=2), True),
+               F(gnews("kostenlose Alternative zu Photoshop OR Adobe OR Office KI", tage=2), True),
+               F(gnews("\"I built\" OR \"I made\" app with Claude OR ChatGPT OR Cursor", "en", tage=2), True),
+               F(gnews("open source alternative to Adobe OR Microsoft OR Notion", "en", tage=2), True)]},
+    {"id": "claudesmart", "dach": "CLAUDE STEUERT", "titel": "Claude & Smart-Steuerung: Projekte, Tipps & Tricks",
+     "stil": "claude", "max": 12, "vielfalt": True,
+     "stichwoerter": ["claude", "mcp", "llm", "chatgpt", "gpt", " ki ", " ki-", "künstliche intelligenz", " ai ", " ai-", "ai agent",
+                      "sprachassistent", "voice assistant"],
+     "muss": ["home assistant", "smart home", "smarthome", "smart-home", "tuya", "switchbot", "zigbee", "matter", "licht", "lampe",
+              "heizung", "thermostat", "steckdose", "automation", "automatisier", "esp32", "esphome", "raspberry", "steuer", "control"],
+     "feeds": [F(gnews("Claude Home Assistant OR Smart Home", tage=2), True), F(gnews("Claude Home Assistant OR MCP smart home", "en", tage=2), True),
+               F(gnews("KI Smart Home steuern OR Automatisierung", tage=2), True),
+               F(gnews("Home Assistant MCP OR LLM OR \"AI agent\"", "en", tage=2), True),
+               F("https://hnrss.org/newest?q=Claude+%22home+assistant%22+OR+Claude+%22smart+home%22+OR+MCP+%22home+assistant%22&count=40", True),
+               F("https://www.home-assistant.io/atom.xml", True), F("https://www.xda-developers.com/feed/", True),
+               F("https://simonwillison.net/atom/everything/", True)]},
     {"id": "smarthome", "dach": "SMART HOME", "titel": "Smart Home & Tuya", "stil": "smarthome",
      "stichwoerter": ["smart home", "smarthome", "smart-home", "tuya", "smart life", "home assistant",
                       "zigbee", "homekit", "philips hue", "matter-", "saugroboter", "smarte steckdose",
@@ -208,36 +227,36 @@ RESSORTS = [
                       "zigbee", "switchbot", "esphome", "smart plug", "steckdose", "thermostat", "diy"],
      "max_alter": 24 * 14, "max": 12,     # Ideen dürfen bis zu 2 Wochen alt sein
      "feeds": [F("https://www.xda-developers.com/feed/", True), F("https://www.howtogeek.com/feed/", True),
-               F(gnews("meine Home Assistant Automation OR Automatisierung Beispiel", tage=14), True),
-               F(gnews("\"I automated\" smart home OR Home Assistant", "en", tage=14), True),
-               F(gnews("SwitchBot Automation Idee OR Szene", tage=30), True),
+               F(gnews("meine Home Assistant Automation OR Automatisierung Beispiel", tage=2), True),
+               F(gnews("\"I automated\" smart home OR Home Assistant", "en", tage=2), True),
+               F(gnews("SwitchBot Automation Idee OR Szene", tage=2), True),
                F("https://hackaday.com/category/home-hacks/feed/"),
                F("https://smarthomescene.com/feed/"),
 
-               F(gnews("Tuya Ideen Automation", tage=14)), F(gnews("Smart Home DIY Projekt", tage=14)),
-               F(gnews("Home Assistant Automation Beispiele", tage=14)),
-               F(gnews("Tuya automation ideas", "en", tage=14), True),
-               F(gnews("Smart Life App Szenen Tipps", tage=14))]},
+               F(gnews("Tuya Ideen Automation", tage=2)), F(gnews("Smart Home DIY Projekt", tage=2)),
+               F(gnews("Home Assistant Automation Beispiele", tage=2)),
+               F(gnews("Tuya automation ideas", "en", tage=2), True),
+               F(gnews("Smart Life App Szenen Tipps", tage=2))]},
     {"id": "geraete", "dach": "SWITCHBOT & TUYA", "titel": "SwitchBot & Tuya: Updates, Neuheiten, Preise", "stil": "smarthome",
      "stichwoerter": ["switchbot", "tuya", "smart life", "smartlife"],
      "sperre": ["aktie", "aktienkurs", " stock", "shares", "nyse", "earnings", "quartalszahlen", "kursziel", "analyst"],
      "max_alter": 24 * 14, "max": 10,
-     "feeds": [F(gnews("SwitchBot", tage=14)), F(gnews("SwitchBot", "en", tage=14), True),
-               F(gnews("SwitchBot Angebot OR Deal OR Preis OR günstiger", tage=14), True),
-               F(gnews("SwitchBot Update OR Firmware OR Matter OR neu", tage=14), True),
-               F(gnews("Tuya Update OR Neuheit OR Angebot", tage=14), True), F(gnews("Smart Life App Update", tage=30), True),
+     "feeds": [F(gnews("SwitchBot", tage=2)), F(gnews("SwitchBot", "en", tage=2), True),
+               F(gnews("SwitchBot Angebot OR Deal OR Preis OR günstiger", tage=2), True),
+               F(gnews("SwitchBot Update OR Firmware OR Matter OR neu", tage=2), True),
+               F(gnews("Tuya Update OR Neuheit OR Angebot", tage=2), True), F(gnews("Smart Life App Update", tage=2), True),
                F("https://www.mydealz.de/rss/hot", True), F("https://stadt-bremerhaven.de/feed/", True),
                F("https://www.smartdroid.de/feed/", True)]},
     {"id": "solar", "dach": "SOLAR", "titel": "Solar aus Göppingen & Umgebung", "stil": "balkon",
      "stichwoerter": ["balkonkraftwerk", "steckersolar", "solar", "photovoltaik", "pv-anlage", " pv ", "energie",
                       "strom", "klima", "wärmepumpe", "förder", "sonne"],
      "max_alter": 24 * 21,     # regionale Solar-Meldungen sind selten – 3 Wochen zurück
-     "feeds": [F(gnews("Balkonkraftwerk Göppingen OR Ebersbach OR Uhingen", tage=21), True),
-               F(gnews("Photovoltaik Landkreis Göppingen", tage=21), True), F(gnews("Solar Göppingen", tage=21), True),
-               F(gnews("Stadtwerke Göppingen Solar OR Photovoltaik", tage=30), True),
-               F(gnews("Energieagentur Landkreis Göppingen", tage=30), True),
-               F(gnews("Balkonkraftwerk Esslingen OR Plochingen OR Filstal", tage=21), True),
-               F(gnews("Balkonkraftwerk Baden-Württemberg", tage=7)),
+     "feeds": [F(gnews("Balkonkraftwerk Göppingen OR Ebersbach OR Uhingen", tage=2), True),
+               F(gnews("Photovoltaik Landkreis Göppingen", tage=2), True), F(gnews("Solar Göppingen", tage=2), True),
+               F(gnews("Stadtwerke Göppingen Solar OR Photovoltaik", tage=2), True),
+               F(gnews("Energieagentur Landkreis Göppingen", tage=2), True),
+               F(gnews("Balkonkraftwerk Esslingen OR Plochingen OR Filstal", tage=2), True),
+               F(gnews("Balkonkraftwerk Baden-Württemberg", tage=2)),
                F(gnews("Balkonkraftwerk Erfahrung Ersparnis")), F(gnews("Balkonkraftwerk Tipps Ertrag")),
                F(gnews("Balkonkraftwerk Speicher lohnt sich"))]},
     {"id": "balkon", "dach": "SOLAR", "titel": "Balkonkraftwerk-Angebote", "stil": "balkon",
@@ -245,12 +264,12 @@ RESSORTS = [
                       "mini-solar", "solarmodul", "solaranlage für den balkon", "balkonsolar", "pv-speicher",
                       "anker solix", "ecoflow", "zendure", "growatt", "hoymiles", "deye", "wechselrichter", "marstek",
                       "solarflow", "solarbank", "ecotracker", "everhome", "apsystems"],
-     "feeds": [F(gnews("Balkonkraftwerk Angebot Göppingen OR Esslingen OR Stuttgart", tage=14)),
+     "feeds": [F(gnews("Balkonkraftwerk Angebot Göppingen OR Esslingen OR Stuttgart", tage=2)),
                F(gnews("Balkonkraftwerk Angebot")), F(gnews("Balkonkraftwerk Deal Preis")),
                F(gnews("Balkonkraftwerk mit Speicher Angebot")), F(gnews("Balkonkraftwerk Test")),
-               F(gnews("Zendure SolarFlow Angebot OR Deal OR Preis", tage=14)), F(gnews("EcoFlow Stream Angebot OR Deal OR Preis", tage=14)),
-               F(gnews("Marstek Venus Angebot OR Deal OR Preis", tage=14)), F(gnews("Anker SOLIX Solarbank Angebot OR Deal", tage=14)),
-               F(gnews("everHome EcoTracker", tage=30)),
+               F(gnews("Zendure SolarFlow Angebot OR Deal OR Preis", tage=2)), F(gnews("EcoFlow Stream Angebot OR Deal OR Preis", tage=2)),
+               F(gnews("Marstek Venus Angebot OR Deal OR Preis", tage=2)), F(gnews("Anker SOLIX Solarbank Angebot OR Deal", tage=2)),
+               F(gnews("everHome EcoTracker", tage=2)),
                F("https://www.mydealz.de/rss/gruppe/balkonkraftwerk", True),
                F("https://www.mydealz.de/rss/hot", True)]},
     {"id": "lokal", "dach": "HEIMAT", "titel": "Ebersbach & Göppingen", "stil": "welt",
@@ -260,9 +279,19 @@ RESSORTS = [
      "stichwoerter": ["ebersbach", "göppingen", "goeppingen", "uhingen", "faurndau", "eislingen", "filstal", "fils",
                       "reichenbach", "plochingen", "schlierbach", "rechberghausen", "salach", "süßen", "geislingen"],
      "max_alter": 24 * 7,
-     "feeds": [F(gnews("Ebersbach an der Fils", tage=7)), F(gnews("Ebersbach Fils", tage=7), True),
-               F(gnews("Göppingen", tage=3), True), F(gnews("Landkreis Göppingen", tage=4), True),
-               F(gnews("Uhingen OR Eislingen OR Faurndau OR Filstal", tage=4), True)]},
+     "feeds": [F(gnews("Ebersbach an der Fils", tage=2)), F(gnews("Ebersbach Fils", tage=2), True),
+               F(gnews("Göppingen", tage=2), True), F(gnews("Landkreis Göppingen", tage=2), True),
+               F(gnews("Uhingen OR Eislingen OR Faurndau OR Filstal", tage=2), True)]},
+    {"id": "neuheiten", "dach": "NEU AUF DEM MARKT", "titel": "Hightech-Neuheiten: TV, Beamer & Gadgets (CES 2027)", "stil": "tv",
+     "max": 12, "vielfalt": True,
+     "stichwoerter": ["neu", "neuheit", "vorgestellt", "präsentiert", "kommt", "launch", "unveil", "announce", "ces", "2027",
+                      "erste", "first", "neue", "new"],
+     "muss": ["tv", "fernseh", "beamer", "projektor", "projector", "oled", "mini-led", "micro-led", "rgb-led", "display", "soundbar",
+              "gadget", "kopfhörer", "smartphone", "laptop", "roboter", "robot", "smart home", "ces"],
+     "feeds": [F(gnews("CES 2027", tage=2), True), F(gnews("CES 2027 TV OR projector OR gadget", "en", tage=2), True),
+               F(gnews("neuer Fernseher OR Beamer vorgestellt", tage=2), True), F(gnews("Neuheit 2027 Fernseher OR Beamer OR Gadget", tage=2), True),
+               F("https://www.heise.de/rss/heise-atom.xml", True), F("https://rss.golem.de/rss.php?feed=RSS2.0", True),
+               F("https://www.areadvd.de/feed/", True), F("https://stadt-bremerhaven.de/feed/", True)]},
     {"id": "tv", "dach": "BEAMER & TV", "titel": "Beamer, Fernseher & Heimkino", "stil": "tv",
      "stichwoerter": ["beamer", "projektor", "projector", "fernseher", " tv", "tv-", "oled", "qled", "mini-led",
                       "micro-led", "heimkino", "soundbar", "fire tv", "google tv", "streaming-stick", "hdmi",
@@ -276,11 +305,11 @@ RESSORTS = [
                       "fernbedienung", "smart tv", "android tv", "tv-box", "tv box", "television"],
      "muss": ["raspberry", "kodi", "libreelec", "osmc", "hyperion", "ambilight"],
      "max_alter": 24 * 21, "max": 10,
-     "feeds": [F(gnews("Raspberry Pi Kodi OR LibreELEC OR Mediacenter OR Ambilight", tage=21), True),
-               F(gnews("Raspberry Pi Beamer OR Fernseher Projekt", tage=21), True),
-               F(gnews("Raspberry Pi media center OR projector OR Ambilight OR Hyperion project", "en", tage=21), True),
+     "feeds": [F(gnews("Raspberry Pi Kodi OR LibreELEC OR Mediacenter OR Ambilight", tage=2), True),
+               F(gnews("Raspberry Pi Beamer OR Fernseher Projekt", tage=2), True),
+               F(gnews("Raspberry Pi media center OR projector OR Ambilight OR Hyperion project", "en", tage=2), True),
                F("https://hackaday.com/blog/feed/", True), F("https://dev.to/feed/tag/raspberrypi", True),
-               F(gnews("Kodi OR LibreELEC Update", tage=21), True)]},
+               F(gnews("Kodi OR LibreELEC Update", tage=2), True)]},
     {"id": "creami", "dach": "SOFTEIS", "titel": "Ninja CREAMi Scoop & Swirl: Neues, Rezepte, Zubehör-Angebote", "stil": "creami",
      "stichwoerter": ["creami", "swirl", "softeis", "soft serve", "soft-serve", "eismaschine", "ice cream maker", "frozen yogurt"],
      "max_alter": 24 * 30, "max": 10, "vielfalt": True,
@@ -288,12 +317,12 @@ RESSORTS = [
      # Maschine ist schon da: Angebote (mit Preis) nur für Zubehör
      "angebot_nur": ["zubehör", "becher", "ersatzbecher", "pint", "tub", "deckel", "lid", "behälter", "container",
                      "paddle", "messer", "klinge", "düse", "nozzle", "ersatzteil", "accessory", "accessories", "set"],
-     "feeds": [F(gnews("Ninja Creami Swirl", tage=30)), F(gnews("Ninja Creami Rezept", tage=30), True),
-               F(gnews("Ninja Creami Zubehör OR Ersatzbecher OR Becher Angebot", tage=30), True),
-               F(gnews("Ninja Creami Swirl Becher OR Zubehör", tage=60), True),
-               F(gnews("Ninja Creami pints OR accessories deal", "en", tage=30), True),
-               F(gnews("Ninja Swirl Creami soft serve recipe OR tips", "en", tage=30), True),
-               F(gnews("Ninja Creami Softeis Tipps", tage=60), True),
+     "feeds": [F(gnews("Ninja Creami Swirl", tage=2)), F(gnews("Ninja Creami Rezept", tage=2), True),
+               F(gnews("Ninja Creami Zubehör OR Ersatzbecher OR Becher Angebot", tage=2), True),
+               F(gnews("Ninja Creami Swirl Becher OR Zubehör", tage=2), True),
+               F(gnews("Ninja Creami pints OR accessories deal", "en", tage=2), True),
+               F(gnews("Ninja Swirl Creami soft serve recipe OR tips", "en", tage=2), True),
+               F(gnews("Ninja Creami Softeis Tipps", tage=2), True),
                F("https://www.mydealz.de/rss/hot", True)]},
     # ── WISSEN & ZUKUNFT ──
     {"id": "kimedizin", "dach": "KI & MEDIZIN", "titel": "Was sich in der Medizin dank KI tut", "stil": "forschung",
@@ -302,31 +331,31 @@ RESSORTS = [
                       "deep learning", "algorithm", "algorithmus", "neural", "llm", "chatbot", "alphafold"],
      "muss": ["medizin", "medical", "medicine", "klinik", "clinic", "patient", "diagnos", "krebs", "cancer", "therap", "arzt",
               "doctor", "radiolog", "medikament", "drug", "protein", "krankenhaus", "hospital", "gesundheit", "health", "pflege"],
-     "feeds": [F(gnews("KI Medizin Durchbruch OR Diagnose OR Studie", tage=14), True),
-               F(gnews("künstliche Intelligenz Krebs OR Arzt OR Klinik", tage=14), True),
-               F(gnews("AI medicine breakthrough OR diagnosis OR \"drug discovery\"", "en", tage=14), True),
-               F(gnews("AI cancer detection OR AlphaFold OR clinical trial AI", "en", tage=14), True),
+     "feeds": [F(gnews("KI Medizin Durchbruch OR Diagnose OR Studie", tage=2), True),
+               F(gnews("künstliche Intelligenz Krebs OR Arzt OR Klinik", tage=2), True),
+               F(gnews("AI medicine breakthrough OR diagnosis OR \"drug discovery\"", "en", tage=2), True),
+               F(gnews("AI cancer detection OR AlphaFold OR clinical trial AI", "en", tage=2), True),
                F("https://www.aerzteblatt.de/rss/news.asp", True), F("https://the-decoder.de/feed/", True),
                F("https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml", True)]},
     {"id": "diabetes", "dach": "DIABETES", "titel": "Diabetes Typ 2: Forschung, Zulassungen, Erfolge", "stil": "forschung",
      "stichwoerter": ["diabetes", "insulin", "glp-1", "semaglutid", "tirzepatid", "orforglipron", "retatrutid", "blutzucker",
                       "hba1c", "betazell", "beta cell", "glucose", "glukose", "metformin", "sglt2"],
      "max_alter": 24 * 30, "max": 10, "vielfalt": True,
-     "feeds": [F(gnews("Diabetes Typ 2 Studie OR Forschung", tage=14), True),
-               F(gnews("Diabetes Medikament Zulassung OR zugelassen", tage=30), True),
-               F(gnews("Diabetes Durchbruch OR Heilung OR Betazellen", tage=30), True),
-               F(gnews("FDA approves diabetes OR EMA diabetes approval", "en", tage=30), True),
-               F(gnews("type 2 diabetes breakthrough OR remission OR trial results", "en", tage=14), True),
+     "feeds": [F(gnews("Diabetes Typ 2 Studie OR Forschung", tage=2), True),
+               F(gnews("Diabetes Medikament Zulassung OR zugelassen", tage=2), True),
+               F(gnews("Diabetes Durchbruch OR Heilung OR Betazellen", tage=2), True),
+               F(gnews("FDA approves diabetes OR EMA diabetes approval", "en", tage=2), True),
+               F(gnews("type 2 diabetes breakthrough OR remission OR trial results", "en", tage=2), True),
                F("https://www.sciencedaily.com/rss/health_medicine/diabetes.xml"),
                F("https://www.aerzteblatt.de/rss/news.asp", True)]},
     {"id": "gesundheit", "dach": "GESUNDHEIT", "titel": "Usher 1B, Rheuma & Gesundheit", "stil": "forschung",
      "stichwoerter": ["diabetes", "insulin", "glp-1", "semaglutid", "tirzepatid", "blutzucker", "usher", "myo7a",
                       "retinitis", "netzhaut", "rheuma", "rheumato", "arthritis", "gelenk", "gentherapie", "gene therapy"],
      "max_alter": 24 * 30,
-     "feeds": [F(gnews("Usher-Syndrom", tage=60), True),
-               F(gnews("Usher syndrome gene therapy OR MYO7A OR \"Usher 1B\"", "en", tage=60), True),
-               F(gnews("Rheuma neue Therapie OR Medikament OR Studie", tage=14)),
-               F(gnews("rheumatoid arthritis new treatment OR trial", "en", tage=14), True),
+     "feeds": [F(gnews("Usher-Syndrom", tage=2), True),
+               F(gnews("Usher syndrome gene therapy OR MYO7A OR \"Usher 1B\"", "en", tage=2), True),
+               F(gnews("Rheuma neue Therapie OR Medikament OR Studie", tage=2)),
+               F(gnews("rheumatoid arthritis new treatment OR trial", "en", tage=2), True),
                F("https://www.aerzteblatt.de/rss/news.asp", True)]},
     {"id": "forschung", "dach": "MEDIZIN", "titel": "Forschung & Gentherapie", "stil": "forschung",
      "stichwoerter": [],
@@ -360,20 +389,20 @@ QUELLEN = {"fotomac": "Fotomaç", "aspor": "A Spor", "hurriyet": "Hürriyet", "h
            "home-assistant.io": "Home Assistant", "stadt-bremerhaven": "Caschys Blog", "smartdroid": "smartdroid",
            "aerzteblatt": "Ärzteblatt", "areadvd": "AREA DVD", "flatpanelshd": "FlatpanelsHD", "dev.to": "DEV Community",
            "reddit.com/r/ClaudeCode": "r/ClaudeCode", "r/homeassistant": "r/homeassistant",
-           "hackaday": "Hackaday", "dev.to/feed/tag/vibecoding": "DEV · Vibe Coding", "sciencedaily": "ScienceDaily", "xda-developers": "XDA", "howtogeek": "How-To Geek", "raspberrypi.com": "Raspberry Pi News", "hnrss": "Hacker News · Show HN", "community.home-assistant.io": "Home-Assistant-Forum", "lobste.rs": "Lobsters", "makezine": "Make:", "heise.de/make": "Make (heise)", "smarthomescene": "SmartHomeScene", "mydealz": "mydealz", "anthropics/claude-code": "Claude Code (GitHub)"}
+           "hackaday": "Hackaday", "formel1.de": "Formel1.de", "n-tv.de": "n-tv", "dev.to/feed/tag/vibecoding": "DEV · Vibe Coding", "sciencedaily": "ScienceDaily", "xda-developers": "XDA", "howtogeek": "How-To Geek", "raspberrypi.com": "Raspberry Pi News", "hnrss": "Hacker News · Show HN", "community.home-assistant.io": "Home-Assistant-Forum", "lobste.rs": "Lobsters", "makezine": "Make:", "heise.de/make": "Make (heise)", "smarthomescene": "SmartHomeScene", "mydealz": "mydealz", "anthropics/claude-code": "Claude Code (GitHub)"}
 
 # YouTube-Kanäle von Tüftlern und KI-Bastlern (Handle ohne @). Neue Kanäle einfach hier ergänzen.
 YOUTUBE_TUEFTLER = ["AndreasSpiess", "GreatScottLab", "JeffGeerling", "DroneBotWorkshop", "WorthMaking", "TechnikTueftler"]
 
 # Reihenfolge der Rubriken auf der Webseite
-WEB_REIHENFOLGE = ["lokal", "welt", "technik", "visionen", "werkstatt", "claude", "ki", "nachgebaut", "community", "tueftler",
-                   "solar", "balkon", "geraete", "smartideen", "smarthome", "tv", "tvpi", "diabetes", "kimedizin", "gesundheit", "forschung",
-                   "creami", "gs", "bundesliga", "europa", "national", "boxen"]
+WEB_REIHENFOLGE = ["lokal", "welt", "technik", "visionen", "werkstatt", "claudesmart", "claude", "ki", "nachgebaut", "community", "tueftler",
+                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvpi", "diabetes", "kimedizin", "gesundheit", "forschung",
+                   "creami", "gs", "bundesliga", "formel1", "europa", "national", "boxen"]
 
 # Aufbau der PDF-Zeitung: Seite 1 = Titelseite, danach je Seite eine oder zwei Rubriken
-PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["werkstatt"], ["claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
-              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["tv", "tvpi"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
-              ["creami"], ["gs"], ["bundesliga"], ["europa", "national", "boxen"]]
+PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["werkstatt"], ["claudesmart", "claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
+              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
+              ["creami"], ["gs"], ["bundesliga"], ["europa", "formel1", "national", "boxen"]]
 
 SPRUECHE = [  # Sprichwörter (gemeinfrei)
     "Damlaya damlaya göl olur. – Tropfen für Tropfen wird ein See.",
@@ -549,7 +578,7 @@ def status_laden() -> dict:
 
 
 def status_speichern(status: dict, jetzt: dt.datetime):
-    grenze = (jetzt - dt.timedelta(days=7)).timestamp()
+    grenze = (jetzt - dt.timedelta(days=45)).timestamp()
     status = {k: v for k, v in status.items() if v > grenze}
     try:
         STATUS_DATEI.write_text(json.dumps(status), "utf-8")
@@ -657,7 +686,7 @@ def zeitung_sammeln():
                 if r.get("angebot_nur") and (ist_angebot(a) or any(w in text for w in DEAL_WOERTER)) \
                         and not re.search(r"\b(" + "|".join(r["angebot_nur"]) + r")(s|n|e|en|er)?\b", a["titel"].lower()):
                     continue          # z. B. Angebote für die Maschine selbst
-                if a["datum"] and (jetzt - a["datum"]).total_seconds() > r.get("max_alter", MAX_ALTER_STUNDEN) * 3600:
+                if a["datum"] and (jetzt - a["datum"]).total_seconds() > MAX_ALTER_STUNDEN * 3600:
                     continue
                 kandidaten.append(a)
         auswahl = []
@@ -665,8 +694,10 @@ def zeitung_sammeln():
             k = schluessel(a["titel"])
             if k in gesehen_global:
                 continue
-            gesehen_global.add(k)
             h = hashlib.sha1(k.encode()).hexdigest()[:16]
+            if h in status and jetzt.timestamp() - status[h] > MAX_GEZEIGT_STUNDEN * 3600:
+                continue          # stand schon einen Tag in der Zeitung (wichtig für Meldungen ohne Datum)
+            gesehen_global.add(k)
             a["neu"] = h not in status
             status.setdefault(h, jetzt.timestamp())
             a["punkte"] = punkte(a, jetzt)
@@ -940,7 +971,7 @@ def mymemory_uebersetzen(text: str, sprache: str) -> str:
 
 
 UEBERSETZ_CACHE = BASIS / "uebersetzt_cache.json"
-UEBERSETZ_VORRANG = ["gesundheit", "gs", "national", "werkstatt", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
+UEBERSETZ_VORRANG = ["gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
 
 
 def maschinell_uebersetzen(ausgabe):
@@ -1867,9 +1898,9 @@ Es stehen nur Angebote hier, die mit dem EcoTracker funktionieren (✅) oder ein
 
 AKZENT = {"gs": "#a90432", "national": "#0ea5e9", "bundesliga": "#e11d48", "europa": "#6366f1", "boxen": "#f97316",
           "welt": "#2563eb", "werkstatt": "#8b5cf6", "claude": "#d97757", "ki": "#14b8a6", "smarthome": "#0891b2",
-          "tv": "#db2777", "gesundheit": "#16a34a", "balkon": "#eab308", "solar": "#f59e0b", "smartideen": "#0d9488", "tueftler": "#0891b2", "nachgebaut": "#4f46e5", "kimedizin": "#0e7490", "creami": "#db2777", "tvpi": "#be185d", "geraete": "#0369a1", "diabetes": "#15803d", "lokal": "#0f766e", "community": "#9333ea", "forschung": "#059669", "technik": "#64748b", "visionen": "#7c3aed"}
+          "tv": "#db2777", "gesundheit": "#16a34a", "balkon": "#eab308", "solar": "#f59e0b", "smartideen": "#0d9488", "tueftler": "#0891b2", "neuheiten": "#9333ea", "claudesmart": "#c2410c", "formel1": "#ff1801", "nachgebaut": "#4f46e5", "kimedizin": "#0e7490", "creami": "#db2777", "tvpi": "#be185d", "geraete": "#0369a1", "diabetes": "#15803d", "lokal": "#0f766e", "community": "#9333ea", "forschung": "#059669", "technik": "#64748b", "visionen": "#7c3aed"}
 ICONS = {"gs": "🦁", "national": "🌍", "bundesliga": "⚽", "europa": "🏆", "boxen": "🥊", "welt": "🌐",
-         "werkstatt": "🛠️", "claude": "✳️", "ki": "🤖", "smarthome": "🏠", "gesundheit": "🩺", "smartideen": "💡", "tueftler": "🔧", "nachgebaut": "🧩", "kimedizin": "🧠", "creami": "🍦", "tvpi": "🍓", "geraete": "🔌", "diabetes": "🩸", "lokal": "📍", "community": "🧑‍💻", "solar": "🌞", "balkon": "🏷️", "tv": "📽️", "forschung": "🧬",
+         "werkstatt": "🛠️", "claude": "✳️", "ki": "🤖", "smarthome": "🏠", "gesundheit": "🩺", "smartideen": "💡", "tueftler": "🔧", "neuheiten": "✨", "claudesmart": "🏠", "formel1": "🏎️", "nachgebaut": "🧩", "kimedizin": "🧠", "creami": "🍦", "tvpi": "🍓", "geraete": "🔌", "diabetes": "🩸", "lokal": "📍", "community": "🧑‍💻", "solar": "🌞", "balkon": "🏷️", "tv": "📽️", "forschung": "🧬",
          "technik": "⚙️", "visionen": "🚀"}
 
 
@@ -2126,12 +2157,12 @@ MSN_JS = """
 
 NAV = [("entdecken", "Entdecken", None), ("nachrichten", "Nachrichten", ["lokal", "welt"]),
        ("wissen", "Technik", ["technik", "visionen"]),
-       ("ki", "KI & Claude", ["werkstatt", "claude", "ki", "nachgebaut", "community", "tueftler"]),
-       ("solar", "Solar", ["solar", "balkon"]), ("smarthome", "Smart Home", ["geraete", "smartideen", "smarthome"]),
-       ("tv", "TV & Beamer", ["tv", "tvpi"]),
+       ("ki", "KI & Claude", ["werkstatt", "claudesmart", "claude", "ki", "nachgebaut", "community", "tueftler"]),
+       ("solar", "Solar", ["solar", "balkon"]), ("smarthome", "Smart Home", ["claudesmart", "geraete", "smartideen", "smarthome"]),
+       ("tv", "TV & Beamer", ["neuheiten", "tv", "tvpi"]),
        ("gesundheit", "Gesundheit", ["diabetes", "kimedizin", "gesundheit", "forschung"]),
        ("creami", "🍦 Ninja CREAMi", ["creami"]),
-       ("sport", "Sport", ["gs", "bundesliga", "europa", "national", "boxen"]),
+       ("sport", "Sport", ["gs", "bundesliga", "formel1", "europa", "national", "boxen"]),
        ("zeitung", "📰 Zeitung", "zeitung")]
 
 
@@ -2571,6 +2602,14 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                 teile.append(werkstatt_html(r, []))
             if rid == "creami":
                 teile.append(creami_html())
+            if rid == "claudesmart" and werkstatt and hasattr(werkstatt, "claude_smart_heute"):
+                t = werkstatt.claude_smart_heute(dt.date.today().toordinal())
+                teile.append(f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#c2410c">'
+                             f'🏠 Claude steuert dein Zuhause · Tipp des Tages</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p>'
+                             f'{prompt_box(t[2], "Prompt für Claude")}</article><div class="wside"><article class="wcard tipp" '
+                             f'style="background:linear-gradient(135deg,#c2410c,#d97706)"><span class="eyebrow">💡 Morgen kommt</span>'
+                             f'<h3>{e(werkstatt.claude_smart_heute(dt.date.today().toordinal() + 1)[0])}</h3>'
+                             f'<p>Jeden Tag ein neuer Tipp für Tuya, SwitchBot, Home Assistant und deinen EcoTracker.</p></article></div></div>')
             if rid == "solar":
                 teile.append(solar_monat_html())
                 teile.append(solar_html(r, [], nach_id.get("balkon", (None, []))[1]))
