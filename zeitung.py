@@ -167,6 +167,51 @@ RESSORTS = [
                       "gemini", "llm", "sprachmodell", "machine learning", "nvidia"],
      "feeds": [F("https://the-decoder.de/feed/"), F("https://t3n.de/tag/kuenstliche-intelligenz/rss.xml"),
                F("https://www.heise.de/rss/heise-atom.xml", True), F(gnews("Künstliche Intelligenz"))]},
+    # Aziz 08.12.: viel mehr KI – nicht nur Claude: ChatGPT, Gemini und neue KIs, Prompt-Tipps, Projekte von Privatleuten, Apps bauen
+    {"id": "kineu", "dach": "NEUE KIs", "titel": "ChatGPT, Gemini, Claude & neue KIs im Kommen", "stil": "digital",
+     "max": 12, "vielfalt": True, "max_alter": 24 * 3,
+     "stichwoerter": ["chatgpt", "openai", "gpt-", "gemini", "claude", "anthropic", "grok", "mistral", "deepseek", "llama", "qwen",
+                      "perplexity", "copilot", "sprachmodell", "ki-modell", "ai model", "neue ki", "new ai", "agent"],
+     "muss": ["chatgpt", "openai", "gpt", "gemini", "claude", "anthropic", "grok", "mistral", "deepseek", "llama", "qwen",
+              "perplexity", "copilot", "sprachmodell", "ki-modell", "ai model", "chatbot", "neue ki", "new ai"],
+     "sperre": ["aktie", "aktien", "shares", "stock", "börse", "kursziel", "analyst"],
+     "feeds": [F(gnews("ChatGPT neu OR Update OR Funktion", tage=2), True), F(gnews("Gemini Google KI neu OR Update", tage=2), True),
+               F(gnews("neue KI vorgestellt OR neues Sprachmodell", tage=2), True),
+               F(gnews("new AI model released OR launched OR announced", "en", tage=2), True),
+               F(gnews("OpenAI OR Gemini OR Anthropic OR DeepSeek OR Mistral new feature", "en", tage=2), True),
+               F("https://the-decoder.de/feed/", True), F("https://t3n.de/tag/kuenstliche-intelligenz/rss.xml", True)]},
+    {"id": "prompts", "dach": "PROMPT-TIPPS", "titel": "Besser fragen: Prompt-Tipps für ChatGPT, Claude & Gemini", "stil": "digital",
+     "max": 6, "vielfalt": True, "max_alter": 24 * 14,
+     "stichwoerter": ["prompt", "prompts", "tipps", "tips", "trick", "anleitung", "so nutzt", "how to use", "guide"],
+     "muss": ["prompt"],
+     "feeds": [F(gnews("Prompt Tipps ChatGPT OR Claude OR Gemini", tage=7), True),
+               F(gnews("prompt tips ChatGPT OR Claude OR Gemini", "en", tage=7), True),
+               F(gnews("bessere Prompts schreiben", tage=14), True)]},
+    {"id": "kialltag", "dach": "KI ZU HAUSE", "titel": "KI selbst eingebaut: Projekte von Privatleuten (Auto, Echo Dot, alte Geräte)",
+     "stil": "digital", "max": 12, "vielfalt": True, "max_alter": 24 * 14,
+     "stichwoerter": ["chatgpt", "gpt", "claude", "gemini", "llm", "ollama", "ki", " ai ", "ai-", "assistant", "assistent",
+                      "echo dot", "alexa", "auto", "car", "retrofit", "nachgerüstet", "alte", "old", "esp32", "raspberry"],
+     "muss": ["chatgpt", "gpt", "claude", "gemini", "llm", "ollama", "local ai", "lokale ki", "ai assistant", "ki-assistent",
+              "sprachassistent", "voice assistant"],
+     "sperre": ["aktie", "shares", "stock", "börse"],
+     "feeds": [F(gnews("Echo Dot OR Alexa ChatGPT OR Claude selbst gebaut OR umgebaut", tage=14), True),
+               F(gnews("Echo Dot ChatGPT OR Claude OR LLM hack OR DIY", "en", tage=14), True),
+               F(gnews("ChatGPT im Auto nachrüsten OR selbst gebaut", tage=14), True),
+               F(gnews("ChatGPT OR Claude car DIY OR retrofit OR \"I added\"", "en", tage=14), True),
+               F(gnews("old device AI upgrade ChatGPT OR LLM OR Ollama", "en", tage=14), True),
+               F(gnews("altes Gerät KI nachgerüstet OR lokale KI Raspberry Pi", tage=14), True),
+               F("https://hackaday.com/blog/feed/", True), F("https://www.xda-developers.com/feed/", True)]},
+    {"id": "appbau", "dach": "APPS BAUEN", "titel": "Einfache Apps selbst bauen & neue App-Ideen", "stil": "digital",
+     "max": 8, "vielfalt": True, "max_alter": 24 * 14,
+     "stichwoerter": ["app", "web-app", "webapp", "programmier", "coding", "vibe cod", "no-code", "nocode", "baukasten", "selbst bauen",
+                      "build", "built", "beginner", "anfänger"],
+     "muss": ["app", "vibe cod", "no-code", "nocode", "programmier"],
+     "sperre": ["aktie", "shares", "stock", "börse", "app store gebühr"],
+     "feeds": [F(gnews("App selbst bauen ohne Programmierkenntnisse KI", tage=14), True),
+               F(gnews("Vibe Coding Anfänger App", tage=14), True),
+               F(gnews("build a simple app with ChatGPT OR Claude beginner", "en", tage=14), True),
+               F(gnews("app ideas built with AI weekend project", "en", tage=14), True),
+               F("https://dev.to/feed/tag/beginners", True), F("https://dev.to/feed/tag/nocode", True)]},
     {"id": "tueftler", "dach": "TÜFTLER", "titel": "Tüftler & KI-Bastelprojekte", "stil": "digital",
      "stichwoerter": ["ki", " ai", "ai ", "raspberry", "esp32", "arduino", "diy", "selbst gebaut", "bastel", "maker",
                       "projekt", "project", "build", "robot", "llm", "sensor", "3d-druck", "3d print", "home assistant"],
@@ -223,8 +268,10 @@ RESSORTS = [
                F(gnews("Home Assistant")), F("https://www.home-assistant.io/atom.xml"),
                F("https://stadt-bremerhaven.de/feed/", True), F("https://www.smartdroid.de/feed/", True)]},
     {"id": "smartideen", "dach": "SMART HOME", "titel": "Smart-Home-Ideen aus der Community", "stil": "smarthome",
+     # Aziz 08.12.: Automatisierungen von Privatleuten – z. B. Briefkasten meldet Post, Rollladen automatisch
      "stichwoerter": ["tuya", "smart life", "home assistant", "automation", "automated", "automatisier", "smart home", "smarthome",
-                      "zigbee", "switchbot", "esphome", "smart plug", "steckdose", "thermostat", "diy"],
+                      "zigbee", "switchbot", "esphome", "smart plug", "steckdose", "thermostat", "diy",
+                      "briefkasten", "mailbox", "rollladen", "rolladen", "jalousie", "blinds", "shutter", "garagentor", "bewässerung"],
      "max_alter": 24 * 14, "max": 12,     # Ideen dürfen bis zu 2 Wochen alt sein
      "feeds": [F("https://www.xda-developers.com/feed/", True), F("https://www.howtogeek.com/feed/", True),
                F(gnews("meine Home Assistant Automation OR Automatisierung Beispiel", tage=2), True),
@@ -233,6 +280,10 @@ RESSORTS = [
                F("https://hackaday.com/category/home-hacks/feed/"),
                F("https://smarthomescene.com/feed/"),
 
+               F(gnews("Briefkasten Benachrichtigung selbst gebaut OR ESP32 OR Home Assistant", tage=14), True),
+               F(gnews("Rollladen automatisieren selbst OR Home Assistant OR Shelly", tage=14), True),
+               F(gnews("mailbox sensor notification DIY OR ESP32 OR Home Assistant", "en", tage=14), True),
+               F(gnews("smart blinds DIY automation OR \"I automated\"", "en", tage=14), True),
                F(gnews("Tuya Ideen Automation", tage=2)), F(gnews("Smart Home DIY Projekt", tage=2)),
                F(gnews("Home Assistant Automation Beispiele", tage=2)),
                F(gnews("Tuya automation ideas", "en", tage=2), True),
@@ -313,6 +364,32 @@ RESSORTS = [
                F(gnews("Raspberry Pi media center OR projector OR Ambilight OR Hyperion project", "en", tage=2), True),
                F("https://hackaday.com/blog/feed/", True), F("https://dev.to/feed/tag/raspberrypi", True),
                F(gnews("Kodi OR LibreELEC Update", tage=2), True)]},
+    {"id": "angebote", "dach": "ANGEBOTE", "titel": "Technik-Angebote: Filament, Smart Home, Beamer & TV-Zubehör", "stil": "digital",
+     # Aziz 08.12. (per Sprache): „Angebote der Woche – hört sich gut an, machen wir auch“
+     "max": 10, "vielfalt": True,
+     "stichwoerter": ["angebot", "deal", "rabatt", "bestpreis", "tiefstpreis", "reduziert", "günstig", "€", "euro", "prozent", "%",
+                      "black friday", "cyber monday", "sale", "gutschein", "coupon"],
+     "muss": ["filament", "bambu", "3d-drucker", "3d drucker", "3d printer", "smart home", "smarthome", "tuya", "switchbot", "shelly",
+              "zigbee", "home assistant", "beamer", "projektor", "projector", "fire tv", "google tv", "android tv", "chromecast",
+              "nvidia shield", "raspberry pi", "echo dot", "echo show", "steckdose", "thermostat", "saugroboter"],
+     "sperre": ["balkonkraftwerk", "creami", "aktie", "kursziel"],
+     "feeds": [F("https://www.mydealz.de/rss/hot", True),
+               F(gnews("Bambu Lab Filament Angebot OR Deal OR Rabatt", tage=3), True),
+               F(gnews("3D-Drucker Angebot OR Deal Bambu OR Creality OR Prusa", tage=3), True),
+               F(gnews("Smart Home Angebot Shelly OR SwitchBot OR Tuya OR Zigbee", tage=3), True),
+               F(gnews("Beamer Angebot OR Deal OR Tiefstpreis", tage=3), True),
+               F(gnews("Fire TV Stick OR Google TV Streamer OR Nvidia Shield Angebot", tage=3), True),
+               F(gnews("Echo Dot OR Echo Show Angebot Tiefstpreis", tage=3), True)]},
+    {"id": "tvlook", "dach": "TV-LOOK", "titel": "Neuer Look für den Fernseher: Launcher, weniger Werbung, mehr Ordnung", "stil": "tv",
+     "max": 8, "vielfalt": True, "max_alter": 24 * 21,
+     "stichwoerter": ["launcher", "werbung", "ads", "ad-free", "werbefrei", "startseite", "home screen", "debloat", "google tv",
+                      "android tv", "fire tv", "apple tv", "projectivy", "flauncher"],
+     "muss": ["launcher", "werbung", "werbefrei", "ads ", "ad-free", "home screen", "startseite", "debloat", "projectivy", "flauncher"],
+     "feeds": [F(gnews("Android TV OR Google TV Launcher ohne Werbung OR Projectivy", tage=21), True),
+               F(gnews("Google TV launcher ads remove OR Projectivy OR FLauncher", "en", tage=21), True),
+               F(gnews("Fire TV Werbung entfernen OR Startseite anpassen", tage=21), True),
+               F(gnews("Fire TV launcher ads OR home screen custom", "en", tage=21), True),
+               F("https://www.xda-developers.com/feed/", True), F("https://www.androidpolice.com/feed/", True)]},
     {"id": "creami", "dach": "SOFTEIS", "titel": "Ninja CREAMi Scoop & Swirl: Neues, Rezepte, Zubehör-Angebote", "stil": "creami",
      "stichwoerter": ["creami", "swirl", "softeis", "soft serve", "soft-serve", "eismaschine", "ice cream maker", "frozen yogurt"],
      "max_alter": 24 * 30, "max": 10, "vielfalt": True,
@@ -372,6 +449,32 @@ RESSORTS = [
      "feeds": [F("https://rss.golem.de/rss.php?feed=RSS2.0"), F("https://t3n.de/rss.xml"),
                F("https://newatlas.com/index.rss"), F("https://www.ingenieur.de/feed/"),
                F(gnews("Erfindung"))]},
+    # Aziz 08.12.: Erfindungen von Privatleuten, weltweit – Höhle der Löwen, Shark Tank, Dragons' Den, Kickstarter
+    {"id": "erfinder", "dach": "ERFINDER", "titel": "Erfinder & Gründer: Höhle der Löwen, Shark Tank & Co. – innovativ aus aller Welt",
+     "stil": "technik", "max": 12, "vielfalt": True, "max_alter": 24 * 7,
+     "stichwoerter": ["höhle der löwen", "dhdl", "shark tank", "dragons' den", "dragons den", "erfind", "invent", "gründer", "startup",
+                      "kickstarter", "crowdfunding", "idee", "innovation", "innovativ", "patent", "prototyp"],
+     "muss": ["höhle der löwen", "dhdl", "shark tank", "dragons", "erfind", "invent", "kickstarter", "crowdfunding", "innovation",
+              "innovativ", "prototyp", "patent"],
+     "sperre": ["aktie", "shares", "stock", "börse", "kursziel"],
+     "feeds": [F(gnews("Höhle der Löwen", tage=7), True), F(gnews("Höhle der Löwen Produkt OR Erfindung OR Deal", tage=7), True),
+               F(gnews("Shark Tank product OR invention OR deal", "en", tage=7), True),
+               F(gnews("Dragons' Den invention OR product", "en", tage=7), True),
+               F(gnews("Erfinder Privatperson neue Erfindung", tage=7), True),
+               F(gnews("innovative invention 2026 OR clever invention", "en", tage=7), True),
+               F(gnews("Kickstarter innovative gadget OR invention", "en", tage=7), True),
+               F("https://newatlas.com/index.rss", True), F("https://www.trendsderzukunft.de/feed/", True)]},
+    # Aziz 08.12.: Tipps für seine Bandgalvanik (Inhalte aus galvanik.py) – dazu Meldungen aus der Branche
+    {"id": "galvanik", "dach": "BANDGALVANIK", "titel": "Bandgalvanik: Tipp des Tages & Neues aus der Galvanotechnik", "stil": "technik",
+     "max": 6, "vielfalt": True, "max_alter": 24 * 14,
+     "stichwoerter": ["galvan", "plating", "electroplat", "beschicht", "vernickel", "vergold", "verzinn", "oberflächentechnik",
+                      "reel-to-reel", "band", "connector", "steckverbinder"],
+     "muss": ["galvan", "plating", "electroplat", "oberflächentechnik", "beschichtung", "vernickel", "vergold", "verzinn"],
+     "sperre": ["aktie", "shares", "stock", "börse", "kursziel", "zinkpreis", "zinnpreis", "metallpreis"],
+     "feeds": [F(gnews("Galvanotechnik", tage=14), True), F(gnews("Galvanik Oberflächentechnik", tage=14), True),
+               F(gnews("Bandgalvanik OR Bandveredelung OR Selektivgalvanik", tage=30), True),
+               F(gnews("reel-to-reel plating OR selective plating connector", "en", tage=30), True),
+               F(gnews("electroplating innovation nickel OR gold OR tin", "en", tage=14), True)]},
     {"id": "visionen", "dach": "ZUKUNFT", "titel": "Visionen – morgen ist heute", "stil": "visionen",
      "stichwoerter": ["zukunft", "raumfahrt", "weltraum", "mars", "mond", "rakete", "fusion", "roboter",
                       "quanten", "vision", "durchbruch", "2030", "2040", "2050", "energie"],
@@ -398,13 +501,15 @@ QUELLEN = {"fotomac": "Fotomaç", "aspor": "A Spor", "hurriyet": "Hürriyet", "h
 YOUTUBE_TUEFTLER = ["AndreasSpiess", "GreatScottLab", "JeffGeerling", "DroneBotWorkshop", "WorthMaking", "TechnikTueftler"]
 
 # Reihenfolge der Rubriken auf der Webseite
-WEB_REIHENFOLGE = ["lokal", "welt", "technik", "visionen", "werkstatt", "claudesmart", "claude", "ki", "nachgebaut", "community", "tueftler",
-                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvpi", "diabetes", "kimedizin", "gesundheit", "forschung",
+WEB_REIHENFOLGE = ["lokal", "welt", "technik", "erfinder", "visionen", "galvanik", "kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart",
+                   "claude", "ki", "nachgebaut", "community", "tueftler",
+                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvlook", "tvpi", "angebote", "diabetes", "kimedizin", "gesundheit", "forschung",
                    "creami", "gs", "bundesliga", "formel1", "europa", "national", "boxen"]
 
 # Aufbau der PDF-Zeitung: Seite 1 = Titelseite, danach je Seite eine oder zwei Rubriken
-PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["werkstatt"], ["claudesmart", "claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
-              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
+PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["erfinder"], ["galvanik"], ["kineu", "prompts"], ["kialltag", "appbau"],
+              ["werkstatt"], ["claudesmart", "claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
+              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["tvlook", "angebote"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
               ["creami"], ["gs"], ["bundesliga"], ["europa", "formel1", "national", "boxen"]]
 
 SPRUECHE = [  # Sprichwörter (gemeinfrei)
@@ -974,7 +1079,7 @@ def mymemory_uebersetzen(text: str, sprache: str) -> str:
 
 
 UEBERSETZ_CACHE = BASIS / "uebersetzt_cache.json"
-UEBERSETZ_VORRANG = ["gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
+UEBERSETZ_VORRANG = ["galvanik", "kialltag", "erfinder", "appbau", "tvlook", "kineu", "prompts", "gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
 
 
 def maschinell_uebersetzen(ausgabe):
@@ -1514,7 +1619,10 @@ def angebote_links():
 DEMO_FARBEN = {"werkstatt": ("#8b5cf6", "#ec4899"), "balkon": ("#eab308", "#f97316"), "gs": ("#a90432", "#fdb912"), "claude": ("#c15f3c", "#f0a37f"),
                "smarthome": ("#0b6e99", "#4fd1c5"), "tv": ("#1a1a2e", "#e94560"), "sport": ("#d0021b", "#5a0010"), "digital": ("#111", "#555"),
                "welt": ("#00305e", "#3a7bd5"), "forschung": ("#0a7d5a", "#7dd3b0"),
-               "technik": ("#333", "#999"), "visionen": ("#3a0ca3", "#b5179e")}
+               "technik": ("#333", "#999"), "visionen": ("#3a0ca3", "#b5179e"),
+               "erfinder": ("#ea580c", "#facc15"), "galvanik": ("#0e7490", "#64748b"), "kineu": ("#0d9488", "#2563eb"),
+               "prompts": ("#7c3aed", "#ec4899"), "kialltag": ("#2563eb", "#0891b2"), "appbau": ("#db2777", "#f97316"),
+               "tvlook": ("#9333ea", "#db2777"), "angebote": ("#eab308", "#dc2626")}
 
 
 def demo_bild(stil: str, nr: int) -> str:
@@ -1626,6 +1734,14 @@ try:
     import creami
 except ImportError:
     creami = None
+try:
+    import galvanik          # Bandgalvanik: Tipp des Tages, Linie, Sicherheit (Aziz 08.12.)
+except ImportError:
+    galvanik = None
+try:
+    import ideen             # Prompt-Tipp, App-Idee, TV-Tipp des Tages (Aziz 08.12.)
+except ImportError:
+    ideen = None
 
 
 def werkstatt_heute():
@@ -1901,10 +2017,13 @@ Es stehen nur Angebote hier, die mit dem EcoTracker funktionieren (✅) oder ein
 
 AKZENT = {"gs": "#a90432", "national": "#0ea5e9", "bundesliga": "#e11d48", "europa": "#6366f1", "boxen": "#f97316",
           "welt": "#2563eb", "werkstatt": "#8b5cf6", "claude": "#d97757", "ki": "#14b8a6", "smarthome": "#0891b2",
-          "tv": "#db2777", "gesundheit": "#16a34a", "balkon": "#eab308", "solar": "#f59e0b", "smartideen": "#0d9488", "tueftler": "#0891b2", "neuheiten": "#9333ea", "claudesmart": "#c2410c", "formel1": "#ff1801", "nachgebaut": "#4f46e5", "kimedizin": "#0e7490", "creami": "#db2777", "tvpi": "#be185d", "geraete": "#0369a1", "diabetes": "#15803d", "lokal": "#0f766e", "community": "#9333ea", "forschung": "#059669", "technik": "#64748b", "visionen": "#7c3aed"}
+          "tv": "#db2777", "gesundheit": "#16a34a", "balkon": "#eab308", "solar": "#f59e0b", "smartideen": "#0d9488", "tueftler": "#0891b2", "neuheiten": "#9333ea", "claudesmart": "#c2410c", "formel1": "#ff1801", "nachgebaut": "#4f46e5", "kimedizin": "#0e7490", "creami": "#db2777", "tvpi": "#be185d", "geraete": "#0369a1", "diabetes": "#15803d", "lokal": "#0f766e", "community": "#9333ea", "forschung": "#059669", "technik": "#64748b", "visionen": "#7c3aed",
+          "erfinder": "#ea580c", "galvanik": "#0e7490", "kineu": "#0d9488", "prompts": "#7c3aed", "kialltag": "#2563eb", "appbau": "#db2777",
+          "tvlook": "#9333ea", "angebote": "#dc2626"}
 ICONS = {"gs": "🦁", "national": "🌍", "bundesliga": "⚽", "europa": "🏆", "boxen": "🥊", "welt": "🌐",
          "werkstatt": "🛠️", "claude": "✳️", "ki": "🤖", "smarthome": "🏠", "gesundheit": "🩺", "smartideen": "💡", "tueftler": "🔧", "neuheiten": "✨", "claudesmart": "🏠", "formel1": "🏎️", "nachgebaut": "🧩", "kimedizin": "🧠", "creami": "🍦", "tvpi": "🍓", "geraete": "🔌", "diabetes": "🩸", "lokal": "📍", "community": "🧑‍💻", "solar": "🌞", "balkon": "🏷️", "tv": "📽️", "forschung": "🧬",
-         "technik": "⚙️", "visionen": "🚀"}
+         "technik": "⚙️", "visionen": "🚀", "erfinder": "💡", "galvanik": "🏭", "kineu": "🤖", "prompts": "✍️", "kialltag": "🔌",
+         "appbau": "📱", "tvlook": "📺", "angebote": "🏷️"}
 
 
 def bild_einbetten(ausgabe):
@@ -2159,10 +2278,12 @@ MSN_JS = """
 """
 
 NAV = [("entdecken", "Entdecken", None), ("nachrichten", "Nachrichten", ["lokal", "welt"]),
-       ("wissen", "Technik", ["technik", "visionen"]),
-       ("ki", "KI & Claude", ["werkstatt", "claudesmart", "claude", "ki", "nachgebaut", "community", "tueftler"]),
+       ("wissen", "Technik & Erfinder", ["technik", "erfinder", "visionen"]),
+       ("galvanik", "⚙️ Bandgalvanik", ["galvanik"]),
+       ("ki", "KI", ["kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart", "claude", "ki", "nachgebaut", "community", "tueftler"]),
        ("solar", "Solar", ["solar", "balkon"]), ("smarthome", "Smart Home", ["claudesmart", "geraete", "smartideen", "smarthome"]),
-       ("tv", "TV & Beamer", ["neuheiten", "tv", "tvpi"]),
+       ("tv", "TV & Beamer", ["neuheiten", "tv", "tvlook", "tvpi"]),
+       ("angebote", "🏷️ Angebote", ["angebote"]),
        ("gesundheit", "Gesundheit", ["diabetes", "kimedizin", "gesundheit", "forschung"]),
        ("creami", "🍦 Ninja CREAMi", ["creami"]),
        ("sport", "Sport", ["gs", "bundesliga", "formel1", "europa", "national", "boxen"]),
@@ -2400,6 +2521,121 @@ def creami_html() -> str:
 </section>"""
 
 
+# ════════════════════════════════════════════════════════════════════
+#  BANDGALVANIK & TÄGLICHE IDEEN (Aziz 08.12.2026)
+# ════════════════════════════════════════════════════════════════════
+
+def galvanik_html() -> str:
+    """Rubrik Bandgalvanik auf der Webseite: Tipp des Tages, Station des Tages, Linie, Sicherheit, alle Tipps."""
+    if not galvanik:
+        return ""
+    tag = dt.date.today().toordinal()
+    tipp, station, pruef, morgen = galvanik.heute(tag)
+    pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in pruef)
+    linie = "".join(
+        f'<div class="pchip" style="{"" if aktiv else "opacity:.55"}"><span>{i + 1}</span><b>{e(name)}</b>'
+        f'<small>{e(rolle)}</small></div>'
+        for i, (name, rolle, aktiv) in enumerate(galvanik.LINIE))
+    sicher = "".join(f"<li><span>{e(x)}</span></li>" for x in galvanik.SICHERHEIT)
+    gruppen = {}
+    for st, t, x in galvanik.TIPPS:
+        gruppen.setdefault(st, []).append((t, x))
+    alle = "".join(f'<div class="tkarte"><b>{e(t)}</b><p><i>{e(st)}</i> – {e(x)}</p></div>'
+                   for st, liste in gruppen.items() for t, x in liste)
+    return f"""<section class="galvanik" style="display:flex;flex-direction:column;gap:18px;margin:6px 0 10px">
+<div class="wgrid"><article class="wcard haupt" style="background:linear-gradient(var(--fl),var(--fl)) padding-box,linear-gradient(135deg,#0e7490,#64748b,#0891b2) border-box">
+<span class="eyebrow" style="--c:#0e7490">🏭 Bandgalvanik · Tipp des Tages · {e(tipp[0])}</span><h3>{e(tipp[1])}</h3><p>{e(tipp[2])}</p>
+<p class="werkzeug" style="margin-top:10px">Morgen: {e(morgen[1])} ({e(morgen[0])})</p></article>
+<div class="wside"><article class="wcard tipp" style="background:linear-gradient(135deg,#0e7490,#334155)">
+<span class="eyebrow">✅ Station des Tages: {e(station[0])}</span><p style="margin:4px 0 8px">{e(station[1])}</p>
+<ol class="schritte">{pruef_html}</ol></article></div></div>
+<h3 class="czw">🔁 Unsere Linie – von der Vorbehandlung bis zum Zinn</h3>
+<div class="pgrid">{linie}</div>
+<div class="wcard" style="border-left:6px solid #dc2626"><span class="eyebrow" style="--c:#dc2626">⚠️ Sicherheit beim Gold-Stripper (Cyanid)</span>
+<ol class="schritte">{sicher}</ol></div>
+<details class="wcard aufklapp"><summary>💡 Alle {len(galvanik.TIPPS)} Tipps nach Station</summary><div class="tgrid">{alle}</div></details>
+<p class="werkzeug">Allgemeine Praxis-Tipps – verbindlich sind die Datenblätter der Lieferanten und eure Betriebsanweisungen.</p>
+</section>"""
+
+
+def ideen_karte(rid: str) -> str:
+    """Tägliche Karte für Prompt-Tipps, App-Ideen und TV-Look (Webseite)."""
+    if not ideen:
+        return ""
+    tag = dt.date.today().toordinal()
+    if rid == "prompts":
+        t = ideen.heute(ideen.PROMPT_TIPPS, tag)
+        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#7c3aed">'
+                f'✍️ Prompt-Tipp des Tages · für ChatGPT, Claude & Gemini</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p>'
+                f'{prompt_box(t[2], "Zum Ausprobieren")}</article><div class="wside"><article class="wcard tipp" '
+                f'style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><span class="eyebrow">💡 Morgen kommt</span>'
+                f'<h3>{e(ideen.heute(ideen.PROMPT_TIPPS, tag + 1)[0])}</h3><p>Jeden Tag ein neuer Tipp, wie du von jeder KI bessere Antworten bekommst.</p>'
+                f'</article></div></div>')
+    if rid == "appbau":
+        t = ideen.heute(ideen.APP_IDEEN, tag)
+        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#db2777">'
+                f'📱 App-Idee des Tages</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p>'
+                f'{prompt_box(t[2], "So lässt du sie dir von der KI bauen")}</article><div class="wside"><article class="wcard tipp" '
+                f'style="background:linear-gradient(135deg,#db2777,#f97316)"><span class="eyebrow">🚀 So geht es</span>'
+                f'<p>Prompt kopieren, in ChatGPT oder Claude einfügen, Fragen beantworten – die fertige Datei aufs Handy schicken '
+                f'und im Browser öffnen. Morgen: {e(ideen.heute(ideen.APP_IDEEN, tag + 1)[0])}.</p></article></div></div>')
+    if rid == "tvlook":
+        t = ideen.heute(ideen.TV_TIPPS, tag)
+        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#9333ea">'
+                f'📺 TV-Tipp des Tages · neuer Look für den Fernseher</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p></article>'
+                f'<div class="wside"><article class="wcard tipp" style="background:linear-gradient(135deg,#9333ea,#db2777)">'
+                f'<span class="eyebrow">💡 Morgen kommt</span><h3>{e(ideen.heute(ideen.TV_TIPPS, tag + 1)[0])}</h3>'
+                f'<p>Launcher, weniger Werbung, mehr Ordnung – für Google TV, Android TV und Fire TV.</p></article></div></div>')
+    return ""
+
+
+def kuratiert_pdf(rid: str) -> str:
+    """PDF: Tipp des Tages, wenn eine Rubrik heute keine Meldungen hat (sonst stünde dort nur „keine Meldungen“)."""
+    if not ideen:
+        return ""
+    tag = dt.date.today().toordinal()
+    if rid == "prompts":
+        t = ideen.heute(ideen.PROMPT_TIPPS, tag)
+        return (f'<div class="kasten"><div class="kk">Prompt-Tipp des Tages</div><div class="ki"><h4 class="H">{e(t[0])}</h4>'
+                f'<p>{e(t[1])}</p><div class="prompt"><span class="pk">Zum Ausprobieren</span>{e(t[2])}</div></div></div>')
+    if rid == "appbau":
+        t = ideen.heute(ideen.APP_IDEEN, tag)
+        return (f'<div class="kasten gelb"><div class="kk">App-Idee des Tages</div><div class="ki"><h4 class="H">{e(t[0])}</h4>'
+                f'<p>{e(t[1])}</p><div class="prompt"><span class="pk">Prompt für ChatGPT oder Claude</span>{e(kuerzen(t[2], 260))}</div></div></div>')
+    if rid == "tvlook":
+        t = ideen.heute(ideen.TV_TIPPS, tag)
+        return (f'<div class="kasten"><div class="kk">TV-Tipp des Tages</div><div class="ki"><h4 class="H">{e(t[0])}</h4>'
+                f'<p>{e(t[1])}</p></div></div>')
+    return ""
+
+
+def galvanik_seite(seitennr, kopf, r_g, news) -> str:
+    """PDF-Seite Bandgalvanik: großer Tipp des Tages, Station des Tages, Sicherheit, Linie und Meldungen."""
+    if not galvanik:
+        return ""
+    tag = dt.date.today().toordinal()
+    tipp, station, pruef, morgen = galvanik.heute(tag)
+    pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in pruef)
+    linie = " → ".join(e(n) + ("" if a else " (aus)") for n, _, a in galvanik.LINIE)
+    zweiter = galvanik.TIPPS[(tag + len(galvanik.TIPPS) // 2) % len(galvanik.TIPPS)]
+    s = [f"""<div class="seite">{kopf}<div class="dach">Bandgalvanik · Tipp des Tages · {e(tipp[0])}</div>
+{hl(tipp[1], 'rot', 26, 'h1')}
+<div class="wgrid" style="margin-top:3mm"><div><p class="ziel">{e(tipp[2])}</p>
+<div class="kasten"><div class="kk">Station des Tages: {e(station[0])}</div><div class="ki"><p>{e(station[1])}</p><ol class="schritte">{pruef_html}</ol></div></div>
+<div class="kasten gelb"><div class="kk">Noch ein Tipp · {e(zweiter[0])}</div><div class="ki"><h4 class="H">{e(zweiter[1])}</h4><p>{e(zweiter[2])}</p></div></div></div>
+<div><div class="kasten"><div class="kk">Sicherheit: Gold-Stripper (Cyanid)</div><div class="ki">{''.join(f'<p>• {e(x)}</p>' for x in galvanik.SICHERHEIT)}</div></div>
+<div class="kasten"><div class="kk">Unsere Linie</div><div class="ki"><p>{linie}</p></div></div>
+<p class="ziel" style="font-size:8pt">Morgen: {e(morgen[1])}. Allgemeine Praxis – verbindlich sind Datenblätter und Betriebsanweisungen.</p></div></div>"""]
+    if news:
+        s.append('<section class="wnews">')
+        for a in news[:3]:
+            s.append(f'<article><div class="dach">{neu_tag(a)}{e(dachzeile(a, r_g))}</div>'
+                     f'<h4 class="H">{e(schlagzeile(a))}</h4>{text_html(a, 130)}</article>')
+        s.append("</section>")
+    s.append("</div>")
+    return "\n".join(s)
+
+
 def creami_widget() -> str:
     if not creami:
         return ""
@@ -2605,6 +2841,10 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                 teile.append(werkstatt_html(r, []))
             if rid == "creami":
                 teile.append(creami_html())
+            if rid == "galvanik":
+                teile.append(galvanik_html())
+            if rid in ("prompts", "appbau", "tvlook"):
+                teile.append(ideen_karte(rid))
             if rid == "claudesmart" and werkstatt and hasattr(werkstatt, "claude_smart_heute"):
                 t = werkstatt.claude_smart_heute(dt.date.today().toordinal())
                 teile.append(f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#c2410c">'
@@ -3216,12 +3456,17 @@ def druck_bauen(ausgabe, demo=False) -> str:
     # ── Innenseiten ──
     for seitennr, ids in enumerate(PDF_SEITEN, start=2):
         erste = r_nach_id.get(ids[0], (None, None))[0]
-        rubrik = "KI-WERKSTATT" if ids == ["werkstatt"] else "SOLAR" if ids == ["solar", "balkon"] else (erste["dach"] if erste else "")
+        rubrik = ("KI-WERKSTATT" if ids == ["werkstatt"] else "SOLAR" if ids == ["solar", "balkon"]
+                  else "BANDGALVANIK" if ids == ["galvanik"] else (erste["dach"] if erste else ""))
         kopf = (f'<header class="kopf"><span class="rubrik H">{e(rubrik)}</span><span class="kname">{e(ZEITUNG_NAME)}</span>'
                 f'<span>{e(datum_heute())}</span><span class="snr H">{seitennr}</span></header>')
         if ids == ["werkstatt"]:
             r_w, news = r_nach_id.get("werkstatt", (None, []))
             s.append(werkstatt_seite(seitennr, kopf, r_w, news))
+            continue
+        if ids == ["galvanik"]:
+            r_g, news = r_nach_id.get("galvanik", ({"titel": "Bandgalvanik", "dach": "BANDGALVANIK", "id": "galvanik"}, []))
+            s.append(galvanik_seite(seitennr, kopf, r_g, news))
             continue
         if ids == ["solar", "balkon"]:
             r_s, sn = r_nach_id.get("solar", ({"titel": "Solar", "dach": "SOLAR", "id": "solar"}, []))
@@ -3239,7 +3484,7 @@ def druck_bauen(ausgabe, demo=False) -> str:
             label = f'<div class="label"><b>{e(r["titel"])}</b><span></span></div>' if art != "voll" else ""
             s.append(f'<section class="block {art}" style="--k:{k}">{label}')
             if not liste:
-                s.append('<p class="leerbox">Heute keine Meldungen in dieser Rubrik.</p></section>')
+                s.append((kuratiert_pdf(rid) or '<p class="leerbox">Heute keine Meldungen in dieser Rubrik.</p>') + '</section>')
                 continue
             if rid == "community":
                 s.append('<ol class="projliste">' + "".join(
