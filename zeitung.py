@@ -466,15 +466,21 @@ RESSORTS = [
                F("https://newatlas.com/index.rss", True), F("https://www.trendsderzukunft.de/feed/", True)]},
     # Aziz 08.12.: Tipps für seine Bandgalvanik (Inhalte aus galvanik.py) – dazu Meldungen aus der Branche
     {"id": "galvanik", "dach": "BANDGALVANIK", "titel": "Bandgalvanik: Tipp des Tages & Neues aus der Galvanotechnik", "stil": "technik",
-     "max": 6, "vielfalt": True, "max_alter": 24 * 14,
+     "max": 8, "vielfalt": True,
      "stichwoerter": ["galvan", "plating", "electroplat", "beschicht", "vernickel", "vergold", "verzinn", "oberflächentechnik",
                       "reel-to-reel", "band", "connector", "steckverbinder"],
-     "muss": ["galvan", "plating", "electroplat", "oberflächentechnik", "beschichtung", "vernickel", "vergold", "verzinn"],
+     "muss": ["galvan", "plating", "electroplat", "oberflächentechnik", "beschichtung", "vernickel", "vergold", "verzinn", "surface finishing"],
      "sperre": ["aktie", "shares", "stock", "börse", "kursziel", "zinkpreis", "zinnpreis", "metallpreis"],
-     "feeds": [F(gnews("Galvanotechnik", tage=14), True), F(gnews("Galvanik Oberflächentechnik", tage=14), True),
-               F(gnews("Bandgalvanik OR Bandveredelung OR Selektivgalvanik", tage=30), True),
-               F(gnews("reel-to-reel plating OR selective plating connector", "en", tage=30), True),
-               F(gnews("electroplating innovation nickel OR gold OR tin", "en", tage=14), True)]},
+     "max_alter_selten": 24 * 7,      # Galvanik-Meldungen sind selten – bis 7 Tage alt, jede steht trotzdem nur einen Tag
+     "feeds": [F(gnews("Galvanotechnik", tage=7), True), F(gnews("Galvanik", tage=7), True),
+               F(gnews("Oberflächentechnik Neuheit OR Innovation", tage=7), True),
+               F(gnews("Galvanik Steckverbinder OR Kontakte OR Bandgalvanik", tage=7), True),
+               F(gnews("vergolden OR vernickeln OR verzinnen Industrie", tage=7), True),
+               F(gnews("Galvanik Abwasser OR Energie sparen OR Rückgewinnung", tage=7), True),
+               F(gnews("electroplating", "en", tage=7), True),
+               F(gnews("plating technology new OR innovation OR breakthrough", "en", tage=7), True),
+               F(gnews("surface finishing electroplating connector OR reel-to-reel", "en", tage=7), True),
+               F(gnews("gold plating OR nickel plating OR tin plating research", "en", tage=7), True)]},
     {"id": "visionen", "dach": "ZUKUNFT", "titel": "Visionen – morgen ist heute", "stil": "visionen",
      "stichwoerter": ["zukunft", "raumfahrt", "weltraum", "mars", "mond", "rakete", "fusion", "roboter",
                       "quanten", "vision", "durchbruch", "2030", "2040", "2050", "energie"],
@@ -794,7 +800,7 @@ def zeitung_sammeln():
                 if r.get("angebot_nur") and (ist_angebot(a) or any(w in text for w in DEAL_WOERTER)) \
                         and not re.search(r"\b(" + "|".join(r["angebot_nur"]) + r")(s|n|e|en|er)?\b", a["titel"].lower()):
                     continue          # z. B. Angebote für die Maschine selbst
-                if a["datum"] and (jetzt - a["datum"]).total_seconds() > MAX_ALTER_STUNDEN * 3600:
+                if a["datum"] and (jetzt - a["datum"]).total_seconds() > r.get("max_alter_selten", MAX_ALTER_STUNDEN) * 3600:
                     continue
                 kandidaten.append(a)
         auswahl = []
@@ -2526,12 +2532,27 @@ def creami_html() -> str:
 # ════════════════════════════════════════════════════════════════════
 
 def galvanik_html() -> str:
-    """Rubrik Bandgalvanik auf der Webseite: Tipp des Tages, Station des Tages, Linie, Sicherheit, alle Tipps."""
-    if not galvanik:
+    """Rubrik Bandgalvanik auf der Webseite – jeden Tag andere Inhalte: Tipp des Tages, 4 weitere Tipps aus
+    anderen Stationen, Fehlersuche, Grundmaterial, Sicherheit, Wartung, 2 Neuheiten, Station des Tages."""
+    if not galvanik or not hasattr(galvanik, "tagesprogramm"):
         return ""
-    tag = dt.date.today().toordinal()
-    tipp, station, pruef, morgen = galvanik.heute(tag)
-    pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in pruef)
+    p = galvanik.tagesprogramm(dt.date.today().toordinal())
+    haupt, station = p["haupt"], p["station"]
+    pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in p["pruef"])
+
+    def karte_t(t, symbol, farbe_):
+        if not t:
+            return ""
+        return (f'<div class="tkarte" style="border-left:4px solid {farbe_}"><span class="eyebrow" style="--c:{farbe_}">{symbol} {e(t[0])}</span>'
+                f'<b style="display:block;margin-top:3px">{e(t[1])}</b><p>{e(t[2])}</p></div>')
+    weitere = "".join(karte_t(t, "💡", "#0e7490") for t in p["weitere"])
+    spezial = (karte_t(p["fehler"], "🔍", "#7c3aed") + karte_t(p["material"], "🧱", "#b45309")
+               + karte_t(p["wartung"], "🔧", "#475569") + karte_t(p["sicherheit"], "⚠️", "#dc2626"))
+    art_farbe = {"Praxis": "#16a34a", "Neu": "#2563eb", "Forschung": "#9333ea"}
+    neu_html = "".join(
+        f'<article class="wcard" style="border-top:5px solid {art_farbe.get(x[3], "#2563eb")}"><span class="eyebrow" style="--c:{art_farbe.get(x[3], "#2563eb")}">'
+        f'🚀 {e(x[3])}</span><h3>{e(x[0])}</h3><p>{e(x[1])}</p><p style="margin-top:6px"><b>Für uns:</b> {e(x[2])}</p></article>'
+        for x in p["neu"])
     linie = "".join(
         f'<div class="pchip" style="{"" if aktiv else "opacity:.55"}"><span>{i + 1}</span><b>{e(name)}</b>'
         f'<small>{e(rolle)}</small></div>'
@@ -2542,19 +2563,26 @@ def galvanik_html() -> str:
         gruppen.setdefault(st, []).append((t, x))
     alle = "".join(f'<div class="tkarte"><b>{e(t)}</b><p><i>{e(st)}</i> – {e(x)}</p></div>'
                    for st, liste in gruppen.items() for t, x in liste)
+    alle_neu = "".join(f'<div class="tkarte"><b>{e(x[0])}</b> <i>({e(x[3])})</i><p>{e(x[1])} <b>Für uns:</b> {e(x[2])}</p></div>'
+                       for x in galvanik.INNOVATIONEN)
     return f"""<section class="galvanik" style="display:flex;flex-direction:column;gap:18px;margin:6px 0 10px">
 <div class="wgrid"><article class="wcard haupt" style="background:linear-gradient(var(--fl),var(--fl)) padding-box,linear-gradient(135deg,#0e7490,#64748b,#0891b2) border-box">
-<span class="eyebrow" style="--c:#0e7490">🏭 Bandgalvanik · Tipp des Tages · {e(tipp[0])}</span><h3>{e(tipp[1])}</h3><p>{e(tipp[2])}</p>
-<p class="werkzeug" style="margin-top:10px">Morgen: {e(morgen[1])} ({e(morgen[0])})</p></article>
+<span class="eyebrow" style="--c:#0e7490">🏭 Bandgalvanik · Tipp des Tages · {e(haupt[0])}</span><h3>{e(haupt[1])}</h3><p>{e(haupt[2])}</p></article>
 <div class="wside"><article class="wcard tipp" style="background:linear-gradient(135deg,#0e7490,#334155)">
 <span class="eyebrow">✅ Station des Tages: {e(station[0])}</span><p style="margin:4px 0 8px">{e(station[1])}</p>
 <ol class="schritte">{pruef_html}</ol></article></div></div>
-<h3 class="czw">🔁 Unsere Linie – von der Vorbehandlung bis zum Zinn</h3>
-<div class="pgrid">{linie}</div>
-<div class="wcard" style="border-left:6px solid #dc2626"><span class="eyebrow" style="--c:#dc2626">⚠️ Sicherheit beim Gold-Stripper (Cyanid)</span>
-<ol class="schritte">{sicher}</ol></div>
+<h3 class="czw">🚀 Neu & außergewöhnlich – könnte das was für uns sein?</h3>
+<div class="rgrid">{neu_html}</div>
+<h3 class="czw">🔍 Heute: Fehlersuche, Material, Wartung & Sicherheit</h3>
+<div class="tgrid">{spezial}</div>
+<h3 class="czw">💡 Heute noch 4 Tipps aus anderen Stationen</h3>
+<div class="tgrid">{weitere}</div>
+<details class="wcard aufklapp"><summary>🔁 Unsere Linie – von der Vorbehandlung bis zum Zinn</summary><div class="pgrid">{linie}</div></details>
+<details class="wcard aufklapp" style="border-left:6px solid #dc2626"><summary>⚠️ Sicherheit beim Gold-Stripper (Cyanid)</summary><ol class="schritte">{sicher}</ol></details>
+<details class="wcard aufklapp"><summary>🚀 Alle {len(galvanik.INNOVATIONEN)} Neuheiten & Ideen</summary><div class="tgrid">{alle_neu}</div></details>
 <details class="wcard aufklapp"><summary>💡 Alle {len(galvanik.TIPPS)} Tipps nach Station</summary><div class="tgrid">{alle}</div></details>
-<p class="werkzeug">Allgemeine Praxis-Tipps – verbindlich sind die Datenblätter der Lieferanten und eure Betriebsanweisungen.</p>
+<p class="werkzeug">Jeden Tag andere Tipps und Neuheiten. Allgemeine Praxis – verbindlich sind die Datenblätter der Lieferanten und eure Betriebsanweisungen.
+Neue Techniken vor einer Einführung immer mit Lieferanten und Technik klären.</p>
 </section>"""
 
 
@@ -2610,27 +2638,33 @@ def kuratiert_pdf(rid: str) -> str:
 
 
 def galvanik_seite(seitennr, kopf, r_g, news) -> str:
-    """PDF-Seite Bandgalvanik: großer Tipp des Tages, Station des Tages, Sicherheit, Linie und Meldungen."""
-    if not galvanik:
+    """PDF-Seite Bandgalvanik – wechselt täglich: Tipp des Tages, Neuheit, Fehlersuche, Material, weitere Tipps, Meldungen."""
+    if not galvanik or not hasattr(galvanik, "tagesprogramm"):
         return ""
-    tag = dt.date.today().toordinal()
-    tipp, station, pruef, morgen = galvanik.heute(tag)
-    pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in pruef)
-    linie = " → ".join(e(n) + ("" if a else " (aus)") for n, _, a in galvanik.LINIE)
-    zweiter = galvanik.TIPPS[(tag + len(galvanik.TIPPS) // 2) % len(galvanik.TIPPS)]
-    s = [f"""<div class="seite">{kopf}<div class="dach">Bandgalvanik · Tipp des Tages · {e(tipp[0])}</div>
-{hl(tipp[1], 'rot', 26, 'h1')}
-<div class="wgrid" style="margin-top:3mm"><div><p class="ziel">{e(tipp[2])}</p>
-<div class="kasten"><div class="kk">Station des Tages: {e(station[0])}</div><div class="ki"><p>{e(station[1])}</p><ol class="schritte">{pruef_html}</ol></div></div>
-<div class="kasten gelb"><div class="kk">Noch ein Tipp · {e(zweiter[0])}</div><div class="ki"><h4 class="H">{e(zweiter[1])}</h4><p>{e(zweiter[2])}</p></div></div></div>
-<div><div class="kasten"><div class="kk">Sicherheit: Gold-Stripper (Cyanid)</div><div class="ki">{''.join(f'<p>• {e(x)}</p>' for x in galvanik.SICHERHEIT)}</div></div>
-<div class="kasten"><div class="kk">Unsere Linie</div><div class="ki"><p>{linie}</p></div></div>
-<p class="ziel" style="font-size:8pt">Morgen: {e(morgen[1])}. Allgemeine Praxis – verbindlich sind Datenblätter und Betriebsanweisungen.</p></div></div>"""]
+    p = galvanik.tagesprogramm(dt.date.today().toordinal())
+    haupt, station = p["haupt"], p["station"]
+    pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in p["pruef"])
+    nx = p["neu"][0]
+
+    def kasten(t, titel):
+        if not t:
+            return ""
+        return (f'<div class="kasten"><div class="kk">{e(titel)}</div><div class="ki"><h4 class="H">{e(t[1])}</h4>'
+                f'<p>{e(t[2])}</p></div></div>')
+    weitere = "".join(f'<p><b>{e(t[0])}: {e(t[1])}.</b> {e(kuerzen(t[2], 150))}</p>' for t in p["weitere"][:3])
+    s = [f"""<div class="seite">{kopf}<div class="dach">Bandgalvanik · Tipp des Tages · {e(haupt[0])}</div>
+{hl(haupt[1], 'rot', 26, 'h1')}
+<div class="wgrid" style="margin-top:3mm"><div><p class="ziel">{e(haupt[2])}</p>
+<div class="kasten gelb"><div class="kk">Neu & außergewöhnlich · {e(nx[3])}</div><div class="ki"><h4 class="H">{e(nx[0])}</h4><p>{e(nx[1])}</p><p><b>Für uns:</b> {e(nx[2])}</p></div></div>
+{kasten(p["fehler"], "Fehlersuche des Tages")}</div>
+<div><div class="kasten"><div class="kk">Station des Tages: {e(station[0])}</div><div class="ki"><p>{e(station[1])}</p><ol class="schritte">{pruef_html}</ol></div></div>
+{kasten(p["material"], "Grundmaterial CuNi2Si / CuSn6")}
+<div class="kasten"><div class="kk">Noch mehr Tipps</div><div class="ki">{weitere}</div></div></div></div>"""]
     if news:
         s.append('<section class="wnews">')
         for a in news[:3]:
             s.append(f'<article><div class="dach">{neu_tag(a)}{e(dachzeile(a, r_g))}</div>'
-                     f'<h4 class="H">{e(schlagzeile(a))}</h4>{text_html(a, 130)}</article>')
+                     f'<h4 class="H">{e(schlagzeile(a))}</h4>{text_html(a, 110)}</article>')
         s.append("</section>")
     s.append("</div>")
     return "\n".join(s)

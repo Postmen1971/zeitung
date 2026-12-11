@@ -962,3 +962,147 @@ def heute(tag: int):
     tipp = TIPPS[tag % len(TIPPS)]
     station = LINIE[tag % len(LINIE)]
     return tipp, station, PRUEFLISTE.get(station[0], []), TIPPS[(tag + 1) % len(TIPPS)]
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  NEUES & AUSSERGEWÖHNLICHES – Techniken und Ideen, die es in der Galvanotechnik gibt
+#  und die man bei uns prüfen könnte (Aziz 11.12.2026)
+#  (Titel, Was ist das?, Was könnte es uns bringen?, Art: Praxis / Neu / Forschung)
+#  Allgemeine Übersicht – vor einer Einführung immer mit Lieferanten und Technik klären.
+# ──────────────────────────────────────────────────────────────────────
+INNOVATIONEN = [
+    ("Inline-Schichtdickenmessung am Band",
+     "Röntgenfluoreszenz-Messköpfe (XRF), die direkt an der laufenden Linie die Schichtdicke messen – nicht nur am Muster.",
+     "Zu dünn oder zu dick fällt sofort auf, nicht erst bei der Prüfung. Beim Gold spart das bares Geld.", "Praxis"),
+    ("Automatische Dosierung nach Amperestunden",
+     "Dosierpumpen, die Zusätze und Metall automatisch nach dem Ah-Zähler nachgeben.",
+     "Gleichmäßigere Bäder, weniger Handarbeit, keine vergessene Nachdosierung über das Wochenende.", "Praxis"),
+    ("Automatische Badanalyse (Autotitrator)",
+     "Geräte, die Proben selbst ziehen und Metallgehalt, Säure oder pH in festen Abständen bestimmen.",
+     "Mehr Messwerte pro Tag, Trends werden früher sichtbar, weniger Laborarbeit.", "Praxis"),
+    ("Kamera-Prüfung der Oberfläche mit KI",
+     "Kameras über dem Band nehmen jede Stelle auf, eine Software erkennt Flecken, Kratzer oder Pits automatisch.",
+     "Fehler werden erkannt, während das Band läuft – mit Meterangabe auf dem Coil.", "Neu"),
+    ("Puls- und Pulsumkehr-Abscheidung",
+     "Der Strom wird in kurzen Pulsen oder mit kurzen Umpolungen gegeben statt als gleichmäßiger Gleichstrom.",
+     "Kann Schichten dichter und gleichmäßiger machen und Edelmetall sparen – braucht passende Gleichrichter und Bäder.", "Neu"),
+    ("Leitwertgesteuerte Spülen",
+     "Ein Leitwert-Sensor in der Spüle öffnet das Frischwasser nur, wenn die Spüle es wirklich braucht.",
+     "Spart Wasser und Abwasser und hält die Spülqualität trotzdem konstant.", "Praxis"),
+    ("Goldrückgewinnung aus der Sparspüle",
+     "Elektrolysezellen oder Ionentauscher holen gelöstes Gold aus der Standspüle direkt an der Linie zurück.",
+     "Ausgeschlepptes Gold geht nicht verloren – oft rechnet sich das schnell.", "Praxis"),
+    ("Verdunster für Nickel-Rückführung",
+     "Ein Verdunster oder Vakuumverdampfer konzentriert das Spülwasser nach dem Nickel, das Konzentrat geht zurück ins Bad.",
+     "Weniger Nickel im Abwasser, weniger Chemieverbrauch.", "Praxis"),
+    ("Ultrafiltration für den Reiniger",
+     "Membranen trennen Öl und Schmutz aus dem alkalischen Reiniger, die Reinigerlösung läuft zurück.",
+     "Reiniger hält deutlich länger, gleichmäßigere Entfettung – weniger Haftungsprobleme.", "Praxis"),
+    ("Cyanidfreie Gold-Stripper",
+     "Einige Lieferanten bieten Stripper ohne Cyanid an.",
+     "Weniger Gefahr für die Mitarbeiter und einfacheres Abwasser – ob es für unsere Teile passt, muss getestet werden.", "Neu"),
+    ("Cyanidfreie Goldbäder",
+     "Goldbäder auf Sulfit- oder anderer Basis ohne freies Cyanid gibt es für bestimmte Anwendungen.",
+     "Mehr Sicherheit. Für Hartgold-Kontakte aber nicht immer geeignet – Lieferant fragen.", "Neu"),
+    ("Silber statt Gold für Hochstrom",
+     "In der E-Mobilität werden Hochstromkontakte oft versilbert statt vergoldet.",
+     "Falls Kunden nach Hochstromkontakten fragen: Silber ist ein eigenes Thema mit eigener Linie oder Station.", "Neu"),
+    ("Dispersionsschichten",
+     "Feine Teilchen (z. B. Graphit oder Kunststoff) werden mit in die Metallschicht eingebaut.",
+     "Gleitfähige, verschleißfeste Kontaktflächen – z. B. Silber-Graphit. Eher Spezialanwendung.", "Forschung"),
+    ("Dünneres Gold dank besserer Zwischenschicht",
+     "Mit Palladium-Nickel als Unterlage reicht bei vielen Kontakten ein sehr dünner Goldflash.",
+     "Weniger Goldverbrauch bei gleichen Kontakteigenschaften – wird bei Steckverbindern oft genutzt.", "Praxis"),
+    ("Laser für selektive Bereiche",
+     "Laser können Masken entfernen oder Bereiche gezielt vorbereiten, damit nur dort beschichtet wird.",
+     "Sehr genaue Goldflächen und weniger Edelmetall – teure Technik, für feine Steckverbinder interessant.", "Neu"),
+    ("Bürsten- und Radgalvanik",
+     "Statt Eintauchen wird die Lösung mit einem Rad oder einer Bürste nur auf einen schmalen Streifen gebracht.",
+     "Sehr selektives Gold auf Kontaktstellen – spart Gold gegenüber Streifen- oder Tauchverfahren.", "Praxis"),
+    ("Bandkantenregelung",
+     "Sensoren erkennen die Bandkante, eine Regelung hält das Band automatisch in der Mitte.",
+     "Gleichmäßiger Anodenabstand, weniger Brandstellen und Kantenfehler.", "Praxis"),
+    ("Moderne Schaltnetzteil-Gleichrichter",
+     "Neue Gleichrichter arbeiten mit höherem Wirkungsgrad und genauerer Stromregelung.",
+     "Weniger Stromkosten und Abwärme, genauere Schichtdicken – lohnt sich oft beim Austausch alter Geräte.", "Praxis"),
+    ("Energie-Monitoring je Zelle",
+     "Strom, Spannung und Energieverbrauch jeder Zelle werden aufgezeichnet und angezeigt.",
+     "Man sieht sofort, welche Zelle aus der Reihe fällt, und kann Energiekosten pro Coil berechnen.", "Praxis"),
+    ("Wärmerückgewinnung",
+     "Wärme aus Abluft, Spülwasser oder Gleichrichtern wird genutzt, um Bäder vorzuwärmen.",
+     "Spart Heizenergie – vor allem bei vielen warmen Nickelzellen.", "Praxis"),
+    ("Alarm aufs Handy",
+     "Füllstand, Temperatur, pH oder Ausfall einer Pumpe lösen eine Nachricht aufs Handy oder an die Leitwarte aus.",
+     "Probleme werden auch nachts und am Wochenende früh bemerkt.", "Praxis"),
+    ("Vorausschauende Wartung",
+     "Sensoren an Pumpen und Motoren messen Schwingungen und Temperatur und melden, wenn ein Lager bald ausfällt.",
+     "Pumpenwechsel im geplanten Stillstand statt mitten in der Schicht.", "Neu"),
+    ("Lötbarkeitsprüfung im eigenen Haus",
+     "Mit einer Benetzungswaage lässt sich die Lötbarkeit von Zinn messbar prüfen.",
+     "Schnelle Antwort bei Reklamationen, ohne auf ein externes Labor zu warten.", "Praxis"),
+    ("Hull-Zellen-Archiv mit Fotos",
+     "Jedes Hull-Zellen-Blech wird fotografiert und mit Datum und Badwerten abgelegt.",
+     "Man sieht über Wochen, wie sich ein Bad verändert – auch neue Kollegen lernen schnell.", "Praxis"),
+    ("QR-Codes an den Wannen",
+     "An jeder Wanne ein QR-Code, der Betriebsanweisung, Sollwerte und Badhistorie auf dem Handy öffnet.",
+     "Alle Infos direkt an der Station – passt gut zu unserem BandG-Tool.", "Praxis"),
+    ("KI wertet das Schichtbuch aus",
+     "Eine KI liest die Einträge im Schichtbuch und sucht Zusammenhänge: Welcher Fehler tritt nach welcher Änderung auf?",
+     "Ursachen werden schneller gefunden. Mit Claude lässt sich so eine Auswertung selbst bauen.", "Neu"),
+    ("Kurze Schulungsvideos",
+     "Einminütige Handyvideos zu Handgriffen: Probenahme, Filterwechsel, Anodenkontrolle.",
+     "Neue Mitarbeiter lernen schneller, und alle machen es gleich.", "Praxis"),
+    ("Bluetooth-Messgeräte",
+     "pH-, Leitwert- und Temperaturmessgeräte, die Werte direkt aufs Handy oder Tablet schicken.",
+     "Keine Abschreibfehler mehr, Werte landen sofort im Schichtbuch.", "Praxis"),
+    ("Automatischer Ölskimmer",
+     "Skimmer oder Bandabscheider nehmen das Öl automatisch von der Reinigeroberfläche ab.",
+     "Reiniger bleibt länger sauber, das Band nimmt beim Austritt kein Öl wieder mit.", "Praxis"),
+    ("Abluftwäscher",
+     "Die Abluft wird gewaschen, bevor sie nach draußen geht – Säure- und Ammoniakdämpfe werden gebunden.",
+     "Bessere Luft an der Anlage und weniger Korrosion an Hallendach und Geräten.", "Praxis"),
+    ("Anlaufschutz für Zinn",
+     "Organische Nachtauchlösungen bilden einen hauchdünnen Schutzfilm auf dem Zinn.",
+     "Weniger Verfärbung bei Lagerung und Transport – bessere Lötbarkeit beim Kunden.", "Praxis"),
+    ("Inline-Reflow",
+     "Das Zinn wird direkt an der Linie kurz aufgeschmolzen.",
+     "Glänzendere, dichtere Zinnschicht und weniger Whisker-Risiko – nur wenn der Kunde es verlangt.", "Praxis"),
+    ("Edelmetall-Bilanz per Software",
+     "Ein Programm verbindet Dosierung, Ah-Zähler und Messwerte und rechnet täglich Gold und Palladium nach.",
+     "Verluste werden sofort sichtbar statt erst bei der Inventur.", "Neu"),
+    ("Graphen und Kohlenstoffschichten",
+     "Forscher testen sehr dünne Kohlenstoffschichten als Korrosions- und Verschleißschutz für Kontakte.",
+     "Noch Forschung – zeigt, wohin sich Kontaktbeschichtungen entwickeln könnten.", "Forschung"),
+    ("Nickelfreie Sperrschichten",
+     "Wegen Nickelallergie und Kosten werden Alternativen zu Nickel als Sperrschicht untersucht.",
+     "Für uns aktuell kein Thema, aber gut zu wissen, falls Kunden danach fragen.", "Forschung"),
+    ("Digitaler Zwilling der Linie",
+     "Ein Computermodell der Anlage rechnet aus, wie sich Geschwindigkeit, Strom und Badwerte auf die Schicht auswirken.",
+     "Neue Artikel können vorher am Rechner eingestellt werden – spart Einfahrzeit und Ausschuss.", "Neu"),
+]
+
+
+def tagesprogramm(tag: int):
+    """Täglich wechselnde Inhalte: mehrere Tipps aus verschiedenen Stationen, Fehlersuche, Grundmaterial,
+    Sicherheit, Wartung und zwei Neuheiten."""
+    def aus(station, versatz=0):
+        liste = [t for t in TIPPS if t[0] == station]
+        return liste[(tag + versatz) % len(liste)] if liste else None
+    haupt = TIPPS[tag % len(TIPPS)]
+    besonders = {"Fehlersuche", "Grundmaterial", "Sicherheit", "Wartung", "Qualität"}
+    stationen = [n for n, _, a in LINIE if a] + ["Band & Strom", "Spülen"]
+    weitere = []
+    for i in range(len(stationen)):
+        st = stationen[(tag * 3 + i * 5) % len(stationen)]
+        if st == haupt[0] or any(w[0] == st for w in weitere):
+            continue
+        t = aus(st, versatz=i)
+        if t:
+            weitere.append(t)
+        if len(weitere) == 4:
+            break
+    aktiv = [x for x in LINIE if x[2]]
+    neu = [INNOVATIONEN[(tag * 2) % len(INNOVATIONEN)], INNOVATIONEN[(tag * 2 + 1) % len(INNOVATIONEN)]]
+    return {"haupt": haupt, "weitere": weitere, "fehler": aus("Fehlersuche"), "material": aus("Grundmaterial"),
+            "sicherheit": aus("Sicherheit"), "wartung": aus("Wartung"), "neu": neu,
+            "station": aktiv[tag % len(aktiv)], "pruef": PRUEFLISTE.get(aktiv[tag % len(aktiv)][0], [])}
