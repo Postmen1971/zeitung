@@ -470,7 +470,8 @@ RESSORTS = [
      "stichwoerter": ["galvan", "plating", "electroplat", "beschicht", "vernickel", "vergold", "verzinn", "oberflächentechnik",
                       "reel-to-reel", "band", "connector", "steckverbinder"],
      "muss": ["galvan", "plating", "electroplat", "oberflächentechnik", "beschichtung", "vernickel", "vergold", "verzinn", "surface finishing"],
-     "sperre": ["aktie", "shares", "stock", "börse", "kursziel", "zinkpreis", "zinnpreis", "metallpreis"],
+     "sperre": ["aktie", "shares", "stock", "börse", "kursziel", "zinkpreis", "zinnpreis", "metallpreis", "market size", "markt für",
+                "marktgröße", "cagr", "prognosezeitraum", "forecast period", "market report", "marktbericht", "openpr"],
      "max_alter_selten": 24 * 7,      # Galvanik-Meldungen sind selten – bis 7 Tage alt, jede steht trotzdem nur einen Tag
      "feeds": [F(gnews("Galvanotechnik", tage=7), True), F(gnews("Galvanik", tage=7), True),
                F(gnews("Oberflächentechnik Neuheit OR Innovation", tage=7), True),
