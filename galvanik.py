@@ -2,7 +2,7 @@
 """
 BANDGALVANIK – Inhalte für die Rubrik in MORGEN-KNALLER (Aziz 08.12.2026).
 
-Zugeschnitten auf Aziz' Linie (Band-zu-Band / Reel-to-Reel):
+Zugeschnitten auf Aziz' Linie (Band-zu-Band / Reel-to-Reel), Grundmaterial CuNi2Si und CuSn6:
 Vorbehandlung → U-Cleaner → E-Cleaner → Nickelaktivator → Nickel (12 Bäder) → Palladium-Strike (zurzeit aus)
 → Palladium → Goldaktivator → Gold → Gold-Stripper (cyanidisch) → Zinnaktivator → Zinn.
 
@@ -511,6 +511,425 @@ TIPPS += [
      "Stunden Fehlersuche."),
     ("Qualität", "Messgeräte kalibrieren",
      "pH-Meter, Thermometer und XRF regelmäßig mit Standards prüfen. Falsche Messwerte führen zu falschen Korrekturen."),
+]
+
+# ── 150 weitere Tipps (Aziz 11.12.2026): Grundmaterial CuNi2Si und CuSn6, Bäder pflegen, Fehlersuche, Vorbeugen ──
+TIPPS += [
+    # ── Grundmaterial: CuNi2Si und CuSn6 ──
+    ("Grundmaterial", "CuNi2Si ist schwerer zu aktivieren",
+     "CuNi2Si (Corson-Legierung) bildet an der Oberfläche schnell Oxide mit Nickel- und Siliziumanteilen. Die lösen sich in einfacher "
+     "Säure schlechter als reines Kupferoxid. Haftungsprobleme auf CuNi2Si fast immer zuerst bei Reinigung und Aktivierung suchen."),
+    ("Grundmaterial", "Bei CuNi2Si die Beize nach Vorgabe",
+     "Für Corson-Legierungen empfehlen Chemielieferanten oft eine eigene, stärkere Beize oder Aktivierung. Nicht einfach mit der "
+     "Aktivierung für Bronze fahren – beim Lieferanten nachfragen, was für CuNi2Si vorgesehen ist."),
+    ("Grundmaterial", "CuNi2Si: Erstmuster mit Biegeprobe",
+     "CuNi2Si ist fest und federnd – genau deshalb wird es für Kontakte genommen. Beim Biegen zeigen sich Haftungsfehler sofort. "
+     "Bei jedem neuen Coil eine Biegeprobe mit Klebebandtest machen."),
+    ("Grundmaterial", "CuNi2Si-Lieferzustand beachten",
+     "Je nach Wärmebehandlung beim Hersteller ist die Oberfläche unterschiedlich stark oxidiert. Coils aus einer neuen Charge oder "
+     "von einem anderen Werk am Anfang genauer beobachten."),
+    ("Grundmaterial", "CuSn6 ist Phosphorbronze",
+     "CuSn6 enthält etwa 6 % Zinn und etwas Phosphor. Es lässt sich in der Regel gut beschichten, die Oberfläche trägt aber eine dünne "
+     "Zinnoxidschicht. Saubere Entfettung und eine passende Aktivierung reichen meist aus."),
+    ("Grundmaterial", "CuSn6 läuft beim Lagern an",
+     "Phosphorbronze verfärbt sich bei feuchter Lagerung. Angelaufene Coils brauchen eine gründliche Aktivierung – sonst gibt es "
+     "Flecken oder schwache Haftung unter dem Nickel."),
+    ("Grundmaterial", "Materialwechsel ins Schichtbuch",
+     "Ob CuNi2Si oder CuSn6 gerade läuft, gehört ins Schichtbuch. Treten Fehler nur bei einem Material auf, ist die Ursache meist "
+     "Vorbehandlung oder Aktivierung, nicht das Nickel."),
+    ("Grundmaterial", "Gleiche Einstellung, anderes Ergebnis",
+     "CuNi2Si und CuSn6 verhalten sich im Reiniger und Aktivator unterschiedlich. Wer mit denselben Einstellungen fährt, sollte "
+     "beide Materialien regelmäßig mit Haftungstest vergleichen."),
+    ("Grundmaterial", "Kupfer wandert in die Bäder",
+     "Beide Legierungen sind kupferhaltig. Kupfer löst sich in den sauren Aktivatoren und wird ins Nickel verschleppt. Steigt der "
+     "Kupfergehalt im Nickel, wird die Schicht bei niedriger Stromdichte dunkel."),
+    ("Grundmaterial", "Walzriefen und Rauigkeit",
+     "Die Oberfläche des Grundmaterials bestimmt das Aussehen der Endschicht. Tiefe Walzriefen oder Kratzer werden durch dünne "
+     "Schichten nicht zugedeckt. Bei Reklamation wegen Aussehen zuerst das Rohband anschauen."),
+    ("Grundmaterial", "Schutzöl und Folie vom Hersteller",
+     "Manche Bänder kommen mit Schutzöl oder Konservierung. Das muss in der Vorbehandlung komplett herunter. Neue Lieferung mit "
+     "anderer Konservierung? Wasserbruchtest nach dem Entfetten machen."),
+    ("Grundmaterial", "Nickel als Sperre gegen Kupfer",
+     "Ohne ausreichende Nickelschicht diffundiert Kupfer aus CuNi2Si oder CuSn6 mit der Zeit in Gold und Zinn. Das macht Gold fleckig "
+     "und Zinn schlechter lötbar – die Nickel-Mindestdicke nie unterschreiten."),
+    ("Grundmaterial", "Stanzkanten sind blank",
+     "An Stanzkanten liegt frisches Grundmaterial ohne Walzoberfläche frei. Dort haften Schichten meist gut, aber Grate und "
+     "Stanzöl sammeln sich. Kanten bei Haftungstests mitprüfen."),
+    ("Grundmaterial", "Federeigenschaften und Wärme",
+     "Hohe Badtemperaturen und Reflow beeinflussen die Federeigenschaften kaum, Tempern nach Kundenvorgabe aber schon. Vorgaben zu "
+     "Wärmebehandlung genau einhalten, damit die Kontaktkraft stimmt."),
+    ("Grundmaterial", "Coilenden nicht verwechseln",
+     "Beim Spleißen von CuNi2Si auf CuSn6 (oder umgekehrt) die Übergangsstelle markieren. So lässt sich später sauber trennen, "
+     "falls ein Material andere Einstellungen braucht."),
+
+    # ── Band & Strom ──
+    ("Band & Strom", "Stromdichte bei schmalem Band neu rechnen",
+     "Wechselt man auf ein schmaleres Band oder Teile mit weniger Fläche, sinkt die benetzte Fläche. Mit gleichem Ampere-Wert wird "
+     "die Stromdichte zu hoch – Anbrennen am Rand ist die Folge."),
+    ("Band & Strom", "Kontaktrollen-Abdruck",
+     "Ein regelmäßiger Fehler im Abstand des Rollenumfangs zeigt fast immer auf eine Kontakt- oder Umlenkrolle. Abstand messen und "
+     "mit dem Rollenumfang vergleichen – so findet man die Rolle schnell."),
+    ("Band & Strom", "Bandspannung gleichmäßig",
+     "Schwankende Bandspannung lässt das Band im Bad wandern. Dann ändert sich der Anodenabstand und die Schicht wird ungleich. "
+     "Abwickler- und Aufwicklerbremse regelmäßig prüfen."),
+    ("Band & Strom", "Gleichrichter nicht am Limit",
+     "Läuft ein Gleichrichter dauernd an seiner Höchstspannung, reicht er bei verschmutzten Kontakten nicht mehr. Spannungsreserve "
+     "im Blick halten – steigende Spannung ist ein Warnsignal."),
+    ("Band & Strom", "Ah-Zähler täglich ablesen",
+     "Die Amperestunden je Bad zeigen den Verbrauch an Metall und Zusätzen. Täglich ablesen und notieren – so wird nach Verbrauch "
+     "dosiert, nicht nach Gefühl."),
+    ("Band & Strom", "Strom aus bei Stillstand",
+     "Steht das Band, muss der Strom an den Zellen aus sein, sonst brennt die Schicht an der stehenden Stelle an. Prüfen, ob die "
+     "Abschaltung bei Bandstopp sicher funktioniert."),
+    ("Band & Strom", "Kurzschluss durch Fremdteile",
+     "Ein herabgefallenes Teil zwischen Band und Anode verursacht Kurzschluss und Brandstellen. Bei plötzlichen Strom- oder "
+     "Spannungssprüngen die Zelle auf Fremdkörper prüfen."),
+    ("Band & Strom", "Isolierung der Stromrollen",
+     "Beschädigte Isolierung an Stromrollen führt zu Streuströmen und Anlaufen in Spülen. Rollenlager und Isolierungen bei jeder "
+     "Wartung mitprüfen."),
+    ("Band & Strom", "Stromverteilung über die Breite",
+     "Mit XRF links, Mitte und rechts messen. Ist eine Seite dauerhaft dicker, liegt das Band schief, eine Anode ist näher oder eine "
+     "Blende verrutscht."),
+
+    # ── Spülen ──
+    ("Spülen", "Spülwasser zwischen Edelmetallen getrennt",
+     "Spülwasser nach Palladium und Gold nicht ins allgemeine Abwasser geben, bevor die Edelmetalle zurückgewonnen sind. "
+     "Getrennte Leitungen und Sammelbehälter lohnen sich."),
+    ("Spülen", "Spüle nach Nickel gegen Flecken",
+     "Nickelsalze, die auf dem Band antrocknen, geben grünliche Flecken und stören die nächste Schicht. Nach dem Nickel gründlich "
+     "spülen, bevor es in den Palladium- oder Zinnbereich geht."),
+    ("Spülen", "Spritzschutz zwischen den Wannen",
+     "Spritzer von einer Wanne in die nächste verschleppen Chemie. Spritzschutze und Abdeckungen nach der Reinigung wieder richtig "
+     "einsetzen."),
+    ("Spülen", "Temperatur der Spülen",
+     "Kaltes Spülwasser nach einem heißen Bad kann Salze ausfallen lassen. Wo vorgesehen, die Spülen temperiert halten."),
+    ("Spülen", "Leitwertgrenze festlegen",
+     "Für die letzte Spüle einen Höchstwert für die Leitfähigkeit festlegen und ins Schichtbuch schreiben. Wird er überschritten, "
+     "Zulauf erhöhen oder Spüle erneuern."),
+    ("Spülen", "Ionentauscher rechtzeitig wechseln",
+     "Bei Kreislaufspülen mit Ionentauscher steigt die Leitfähigkeit, wenn das Harz erschöpft ist. Leitwert nach dem Tauscher "
+     "überwachen und Wechsel einplanen."),
+
+    # ── Vorbehandlung ──
+    ("Vorbehandlung", "Reiniger-Konzentration titrieren",
+     "Alkalische Reiniger verbrauchen sich mit dem Öl. Regelmäßig titrieren und nach Vorgabe nachdosieren – ein schwacher Reiniger "
+     "ist der häufigste Grund für Haftungsprobleme."),
+    ("Vorbehandlung", "Öl im Reiniger messen",
+     "Steigt der Ölgehalt im Reiniger, reinigt er schlechter, auch wenn die Konzentration stimmt. Ölabscheider prüfen und "
+     "Badwechsel nach Ölbeladung planen."),
+    ("Vorbehandlung", "Badwechsel vor dem Wochenende",
+     "Wer Reiniger vor längeren Stillständen wechselt, startet danach mit frischem Bad. So gibt es weniger Fehler bei den ersten "
+     "Metern."),
+    ("Vorbehandlung", "Heiß reinigt besser – im Fenster",
+     "Alkalische Reiniger wirken warm deutlich besser. Ist das Bad zu kalt, bleibt Öl am Band. Temperatur zu Schichtbeginn "
+     "kontrollieren."),
+    ("Vorbehandlung", "Wasserbruchtest als Routine",
+     "Den Wasserbruchtest nicht nur bei Problemen machen, sondern jede Schicht einmal. Er dauert eine Minute und zeigt Fettreste, "
+     "bevor sie Ausschuss werden."),
+    ("Vorbehandlung", "Bürsten und Rollen prüfen",
+     "Falls Bürsten oder Abquetschrollen in der Vorbehandlung laufen, verschleißen sie. Abgenutzte Bürsten reinigen ungleichmäßig "
+     "und können Kratzer machen."),
+
+    # ── U-Cleaner ──
+    ("U-Cleaner", "Leistung bei Badwechsel prüfen",
+     "Nach dem Neuansatz die Generatoranzeigen kontrollieren. Ein Schwinger, der vorher schon schwach war, fällt im frischen Bad "
+     "besonders auf."),
+    ("U-Cleaner", "Nichts auf die Wanne legen",
+     "Gegenstände auf der Ultraschallwanne oder am Wannenrand dämpfen und stören den Ultraschall. Wanne frei halten."),
+    ("U-Cleaner", "Konzentration auch hier",
+     "Auch im Ultraschallreiniger wird Reinigungsmittel verbraucht. Ultraschall allein reinigt nicht – Konzentration nach Vorgabe "
+     "halten."),
+    ("U-Cleaner", "Geräusch verändert sich",
+     "Erfahrene Bediener hören, wenn der Ultraschall anders klingt. Ein verändertes Geräusch melden – oft ist ein Generator "
+     "ausgefallen."),
+
+    # ── E-Cleaner ──
+    ("E-Cleaner", "Anlaufen bei CuNi2Si beobachten",
+     "Bei anodischer Schaltung können kupferhaltige Bänder anlaufen. Wird das Band nach dem E-Cleaner bräunlich, Polung, "
+     "Stromdichte und Zeit mit dem Datenblatt abgleichen."),
+    ("E-Cleaner", "Schaum durch zu viel Gas",
+     "Sehr starke Gasentwicklung erzeugt Schaum, der mit dem Band ausgetragen wird. Stromdichte im Fenster halten und Schaum "
+     "an der Oberfläche beobachten."),
+    ("E-Cleaner", "Elektrodenfläche nicht verkleinern",
+     "Abgedeckte oder verschmutzte Elektroden verkleinern die wirksame Fläche. Dann steigt die Spannung und die Reinigung wird "
+     "ungleichmäßig."),
+    ("E-Cleaner", "E-Cleaner vor Wochenende",
+     "Elektrolytische Reiniger reichern gelöste Metalle an. Bei langen Stillständen kann sich Metall absetzen. Vor dem Start "
+     "Badzustand prüfen."),
+    ("E-Cleaner", "Spüle danach neutral halten",
+     "Die Spüle nach dem E-Cleaner wird alkalisch. Genug Zulauf, damit keine Lauge in den sauren Aktivator kommt."),
+
+    # ── Nickelaktivator ──
+    ("Nickelaktivator", "CuNi2Si braucht frischen Aktivator",
+     "Ein Aktivator, der für CuSn6 noch reicht, kann für CuNi2Si schon zu schwach sein. Bei Haftungsfehlern auf CuNi2Si den "
+     "Aktivator zuerst analysieren."),
+    ("Nickelaktivator", "Einwirkzeit beachten",
+     "Zu kurze Zeit im Aktivator reicht nicht, um alle Oxide zu lösen. Ändert sich die Bandgeschwindigkeit stark, ändert sich auch "
+     "die Einwirkzeit."),
+    ("Nickelaktivator", "Temperatur im Aktivator",
+     "Säureaktivatoren arbeiten oft bei Raumtemperatur, manche erwärmt. Ist es im Winter in der Halle kalt, kann die Wirkung "
+     "nachlassen – Temperatur nach Datenblatt prüfen."),
+    ("Nickelaktivator", "Aktivator nicht überdosieren",
+     "Zu starke Säure kann das Grundmaterial angreifen und die Oberfläche aufrauen. Auch hier gilt: im Fenster des Datenblatts "
+     "bleiben."),
+
+    # ── Nickel (12 Bäder) ──
+    ("Nickel (12 Bäder)", "Hull-Zelle nach jeder Korrektur",
+     "Nach größeren Zusätzen, Aktivkohle oder Verdünnung eine Hull-Zelle machen. So sieht man, ob das Bad über den ganzen "
+     "Stromdichtebereich wieder sauber arbeitet."),
+    ("Nickel (12 Bäder)", "Netzmittel nicht überdosieren",
+     "Zu viel Netzmittel kann schäumen und Zusätze aus dem Gleichgewicht bringen. Nach Oberflächenspannung dosieren, nicht "
+     "„sicherheitshalber mehr“."),
+    ("Nickel (12 Bäder)", "Zink macht schwarze Streifen",
+     "Zink im Nickel zeigt sich oft als dunkle oder schwarze Streifen im niedrigen Stromdichtebereich. Quelle suchen (Messing, "
+     "verzinkte Teile) und mit Dummy-Blech entfernen."),
+    ("Nickel (12 Bäder)", "Eisen macht Rauigkeit",
+     "Eisen bildet bei höherem pH Hydroxid-Teilchen, die in die Schicht eingebaut werden. Ergebnis: raue Oberfläche. Eisenquelle "
+     "finden und Filtration prüfen."),
+    ("Nickel (12 Bäder)", "Organik macht spröde",
+     "Abbauprodukte von Zusätzen und eingeschlepptes Öl machen Nickel spröde und fleckig. Regelmäßige Aktivkohlebehandlung "
+     "nach Plan hilft vorzubeugen."),
+    ("Nickel (12 Bäder)", "Umwälzung bei Stillstand",
+     "Auch bei Stillstand sollte die Umwälzung und Filtration zeitweise laufen. So setzt sich weniger ab und das Bad ist beim "
+     "Start gleichmäßig."),
+    ("Nickel (12 Bäder)", "Badstand halten",
+     "Sinkt der Badstand, ändern sich Konzentration und eventuell die Eintauchtiefe. Badstand jede Schicht prüfen und mit "
+     "Spülwasser oder VE-Wasser auffüllen."),
+    ("Nickel (12 Bäder)", "Anoden nicht zu klein",
+     "Mit der Zeit verbraucht sich das Anodenmaterial. Sinkt die Anodenfläche, steigt die Spannung und die Anoden können "
+     "passivieren. Körbe immer gut gefüllt halten."),
+    ("Nickel (12 Bäder)", "Härte der Nickelschicht",
+     "Ist das Nickel zu hart, bricht es beim Umformen. Ursachen sind oft zu viele Zusätze oder Verunreinigungen. Biegeprobe "
+     "regelmäßig, nicht erst bei Reklamation."),
+    ("Nickel (12 Bäder)", "Blasen auf der Schicht",
+     "Blasen im Nickel bedeuten fast immer, dass die Schicht auf der Unterlage nicht haftet. Die Ursache liegt dann vor dem "
+     "Nickel: Reinigung oder Aktivierung."),
+    ("Nickel (12 Bäder)", "Zelle für Zelle analysieren",
+     "Bei 12 Zellen lohnt es, nicht nur eine Sammelprobe zu nehmen. Wer jede Zelle einzeln prüft, findet eine kippende Zelle früher."),
+    ("Nickel (12 Bäder)", "Verdunstung im Winter",
+     "Warme Bäder verdunsten in der kalten Jahreszeit stärker, wenn die Halle trocken ist. Badstand öfter kontrollieren."),
+
+    # ── Palladium-Strike ──
+    ("Palladium-Strike", "Vor dem Einschalten testen",
+     "Soll der Strike wieder laufen, erst Analyse, dann Hull-Zelle oder Musterband. Ein lange stehendes Bad kann sich verändert haben."),
+    ("Palladium-Strike", "Abdeckung gegen Verdunstung",
+     "Auch ein ruhendes Bad verdunstet. Abdeckung drauflassen und Badstand gelegentlich prüfen."),
+
+    # ── Palladium ──
+    ("Palladium", "Haftung Pd auf Ni prüfen",
+     "Abplatzen von Palladium deutet auf passives Nickel hin. Wege zwischen Nickel und Palladium kurz halten, nicht antrocknen lassen."),
+    ("Palladium", "Risse im Palladium",
+     "Feine Risse entstehen bei zu hoher Spannung in der Schicht: zu hohe Stromdichte, falscher pH oder Verunreinigung. "
+     "Schicht unter dem Mikroskop anschauen."),
+    ("Palladium", "Stabilisatoren im Blick",
+     "Palladiumbäder enthalten Stabilisatoren und Glanzzusätze. Fehlen sie, wird die Schicht matt oder fleckig. Nach Ah dosieren."),
+    ("Palladium", "Kein Eisen ins Palladium",
+     "Fremdmetalle im Palladiumbad verändern Farbe und Härte. Werkzeuge und Probennehmer aus geeignetem Material verwenden."),
+    ("Palladium", "Wertvolle Proben",
+     "Analyseproben aus Edelmetallbädern nicht wegschütten, sondern in den Sammelbehälter zur Rückgewinnung geben."),
+    ("Palladium", "Dicke bei Geschwindigkeitswechsel",
+     "Palladiumschichten sind dünn – schon kleine Änderungen der Verweilzeit machen viel aus. Nach jeder Geschwindigkeitsänderung XRF messen."),
+
+    # ── Goldaktivator ──
+    ("Goldaktivator", "Kurz und gründlich",
+     "Der Goldaktivator soll nur aktivieren, nicht ätzen. Einwirkzeit kurz, danach gründlich spülen."),
+    ("Goldaktivator", "Bei fleckigem Gold auch hier suchen",
+     "Fleckiges oder schlecht haftendes Gold kann vom erschöpften Goldaktivator kommen. Aktivator in die Fehlersuche einbeziehen."),
+
+    # ── Gold ──
+    ("Gold", "Selektive Goldfläche kontrollieren",
+     "Wird Gold nur auf einen Streifen oder Kontaktbereich aufgebracht, regelmäßig die Lage und Breite der Goldfläche messen. "
+     "Verrutscht sie, fehlt Gold an der Kontaktstelle."),
+    ("Gold", "Goldfarbe als Frühwarnung",
+     "Rötliches, blasses oder dunkles Gold ist meist das erste Zeichen eines Badproblems. Farbe mit Rückstellmuster vergleichen."),
+    ("Gold", "Gold nicht zu dick",
+     "Mehr Gold als verlangt kostet viel Geld und bringt keinen Vorteil. Sollwert eng am Minimum der Zeichnung fahren, mit "
+     "sicherem Abstand."),
+    ("Gold", "Goldbad sauber halten",
+     "Filtration und saubere Spülen vor dem Gold verhindern Partikel und Fremdmetalle. Ein verunreinigtes Goldbad ist sehr teuer."),
+    ("Gold", "Temperatur genau einhalten",
+     "Die Temperatur beeinflusst Abscheidegeschwindigkeit und Härte. Schon wenige Grad Abweichung ändern das Ergebnis."),
+    ("Gold", "Kontaktwiderstand beim Kunden",
+     "Der Kunde misst oft den Kontaktwiderstand. Saubere, fingerabdruckfreie Goldflächen und ausreichende Nickel-Sperre sind "
+     "dafür entscheidend."),
+    ("Gold", "Gold auf Palladium: Haftung",
+     "Haftet das Gold schlecht, ist oft die Palladiumoberfläche passiv. Aktivierung und kurze Wege zwischen Pd und Gold prüfen."),
+    ("Gold", "Badverluste dokumentieren",
+     "Jede Nachdosierung mit Menge und Datum aufschreiben. So fällt schnell auf, wenn das Bad plötzlich mehr Gold braucht."),
+
+    # ── Gold-Stripper ──
+    ("Gold-Stripper", "Stripper nicht verunreinigen",
+     "Fremde Lösungen im Stripper ändern seine Wirkung und können gefährlich reagieren. Nur das vorgesehene Material hinein."),
+    ("Gold-Stripper", "Stripperwirkung prüfen",
+     "Nach dem Strippen per XRF prüfen, ob an den vorgesehenen Stellen wirklich kein Gold mehr ist."),
+    ("Gold-Stripper", "Arbeiten nur mit Einweisung",
+     "Am cyanidischen Stripper arbeiten nur unterwiesene Personen. Neue Kollegen erst nach Einweisung ran lassen."),
+
+    # ── Zinnaktivator ──
+    ("Zinnaktivator", "Nickel muss aktiv sein",
+     "Zinn haftet schlecht auf passivem Nickel. Der Zinnaktivator muss frisch genug sein, und das Band darf dazwischen nicht trocknen."),
+    ("Zinnaktivator", "Kupfer im Zinnaktivator",
+     "Gelangt Kupfer in den Zinnaktivator (z. B. über Stanzkanten), wird es ins Zinn verschleppt. Aktivator regelmäßig erneuern."),
+
+    # ── Zinn ──
+    ("Zinn", "Zinn auf Kupfer bildet Zwischenschichten",
+     "Ohne Nickel bildet Zinn mit Kupfer intermetallische Phasen, die mit der Zeit wachsen und die Lötbarkeit verschlechtern. "
+     "Die Nickel-Sperrschicht verhindert das."),
+    ("Zinn", "Zusätze nach Ah",
+     "Zinnbäder verbrauchen Kornverfeinerer und Zusätze mit dem Strom. Nach Amperestunden nachdosieren und mit Hull-Zelle prüfen."),
+    ("Zinn", "Mattzinn darf nicht glänzen",
+     "Glänzende Stellen im Mattzinn deuten auf zu viele Zusätze oder Verunreinigungen hin. Ursache klären, nicht ignorieren."),
+    ("Zinn", "Kupfer im Zinnbad",
+     "Kupfer im Zinnbad verschlechtert das Aussehen und kann Whisker fördern. Gute Spülen vor dem Zinn halten es fern."),
+    ("Zinn", "Zinndicke bei Kanten",
+     "Zinn baut an Kanten stark auf. Bei engen Toleranzen (z. B. Einpresszonen) die Dicke an der Kante extra messen."),
+    ("Zinn", "Zinn nicht zu dünn",
+     "Zu dünnes Zinn bietet keinen ausreichenden Schutz und schlechte Lötbarkeit nach Lagerung. Mindestdicke immer einhalten."),
+    ("Zinn", "Nach dem Zinn schnell trocknen",
+     "Wasserreste auf frischem Zinn geben Flecken und Verfärbungen. Trockner und Luftmesser regelmäßig prüfen."),
+
+    # ── Fehlersuche ──
+    ("Fehlersuche", "Abplatzen: von unten nach oben suchen",
+     "Platzt eine Schicht ab, liegt die Ursache meist an der Grenzfläche darunter. Feststellen, welche Schicht sich löst – dann den "
+     "Schritt davor (Reinigung, Aktivierung, Spüle) untersuchen."),
+    ("Fehlersuche", "Pits: Bläschen oder Partikel?",
+     "Runde, glatte Krater kommen meist von Gasbläschen (Netzmittel, Anströmung). Kleine Erhebungen mit Loch eher von Partikeln "
+     "(Filter, Anodensäcke)."),
+    ("Fehlersuche", "Rauigkeit: Partikel im Bad",
+     "Fühlt sich die Schicht rau an, sind meistens Partikel eingebaut. Filter, Anodensäcke, Späne und Hydroxide prüfen."),
+    ("Fehlersuche", "Anbrennen: Strom oder Bad",
+     "Dunkle, pulvrige Stellen an Rändern bedeuten zu hohe Stromdichte – oder das Bad verträgt die normale Stromdichte nicht mehr "
+     "(zu wenig Metall, zu kalt, pH falsch)."),
+    ("Fehlersuche", "Streifen in Laufrichtung",
+     "Streifen entlang des Bandes kommen oft von Düsen, Anoden, Blenden oder Rollen. Gleiche Position auf dem Band = feste Ursache "
+     "in der Anlage."),
+    ("Fehlersuche", "Querstreifen",
+     "Streifen quer zum Band entstehen oft beim Anhalten und Anfahren oder durch Stromschwankungen. Zeitpunkt mit dem Schichtbuch "
+     "vergleichen."),
+    ("Fehlersuche", "Flecken nach dem Trocknen",
+     "Flecken, die erst nach dem Trocknen sichtbar werden, kommen meist aus der letzten Spüle oder vom Trockner. Leitfähigkeit "
+     "der Endspüle messen."),
+    ("Fehlersuche", "Verfärbung nach Tagen",
+     "Verfärbt sich die Oberfläche erst nach Lagerung, sind Spülreste, zu dünne Schichten oder Kupferdiffusion möglich. "
+     "Rückstellmuster vergleichen."),
+    ("Fehlersuche", "Nur eine Bandseite betroffen",
+     "Ist nur die Ober- oder Unterseite fehlerhaft, liegt die Ursache an Düsen, Anoden oder Rollen auf dieser Seite."),
+    ("Fehlersuche", "Fehler nur am Rand",
+     "Fehler nur am Bandrand: Stromdichte zu hoch, Blenden verrutscht oder Kantenkontakt an Führungen."),
+    ("Fehlersuche", "Fehler nach Materialwechsel",
+     "Tritt der Fehler erst seit dem Wechsel auf CuNi2Si oder CuSn6 auf, zuerst Vorbehandlung und Aktivierung für dieses "
+     "Material prüfen."),
+    ("Fehlersuche", "Fehler nach Badkorrektur",
+     "Kam der Fehler kurz nach einer Zugabe oder Aktivkohle-Behandlung, liegt der Verdacht beim Bad. Zusätze und Hull-Zelle prüfen."),
+    ("Fehlersuche", "Zu dünn trotz richtigem Strom",
+     "Stimmt der Strom, aber die Schicht ist zu dünn, sinkt die Stromausbeute: Metallgehalt zu niedrig, Temperatur, pH oder "
+     "Verunreinigung."),
+    ("Fehlersuche", "Zu dick an manchen Stellen",
+     "Lokale Dickstellen kommen von Spitzen, Kanten oder zu nahen Anoden. Teilegeometrie und Anodenposition anschauen."),
+    ("Fehlersuche", "Schlechte Lötbarkeit",
+     "Schlechte Lötbarkeit: Zinn zu dünn, Zinnoxid, organische Einschlüsse, Kupferdiffusion oder Verunreinigung nach dem "
+     "Verzinnen. Benetzungstest mit Rückstellmuster vergleichen."),
+    ("Fehlersuche", "Risse beim Biegen",
+     "Reißt die Schicht beim Biegen, ist sie zu hart oder zu spröde – oft durch Zusätze oder organische Verunreinigung im Nickel."),
+    ("Fehlersuche", "Erst messen, dann ändern",
+     "Bei einem Fehler zuerst Werte erfassen: Strom, Spannung, Temperatur, pH, Analysen. Erst dann eine Sache ändern und Muster prüfen."),
+    ("Fehlersuche", "Rückstellmuster als Vergleich",
+     "Ein gutes Muster vom Vortag neben das fehlerhafte legen. Unterschiede in Farbe, Glanz und Haftung zeigen, wo man suchen muss."),
+
+    # ── Wartung & Vorbeugen ──
+    ("Wartung", "Wartungsplan für jede Station",
+     "Für jede Station festhalten: Was wird täglich, wöchentlich, monatlich geprüft? Ein Plan an der Anlage verhindert, dass etwas "
+     "vergessen wird."),
+    ("Wartung", "Filterwechsel dokumentieren",
+     "Datum und Druck beim Filterwechsel notieren. So sieht man, wie schnell sich ein Filter zusetzt – ein schnelleres Zusetzen "
+     "zeigt ein Problem an."),
+    ("Wartung", "Pumpen auf Dichtheit prüfen",
+     "Undichte Pumpen saugen Luft an (Pits) oder verlieren Lösung. Pumpen regelmäßig ansehen und Geräusche beachten."),
+    ("Wartung", "Heizungen auf Beläge prüfen",
+     "Beläge auf Heizstäben verschlechtern die Wärmeübertragung und können überhitzen. Bei Badwechsel die Heizungen reinigen."),
+    ("Wartung", "Thermometer gegen Referenz",
+     "Fest eingebaute Temperaturfühler driften. Einmal im Monat mit einem geprüften Thermometer vergleichen."),
+    ("Wartung", "Ersatzteile auf Lager",
+     "Filterkerzen, Anodensäcke, Dichtungen und Düsen auf Lager halten. Ein fehlendes Teil kann sonst die ganze Linie stoppen."),
+    ("Wartung", "Rollen auf Verschleiß",
+     "Abquetsch- und Umlenkrollen mit Riefen hinterlassen Abdrücke und lassen Lösung durch. Rollen regelmäßig tauschen oder "
+     "überschleifen."),
+    ("Wartung", "Reinigung beim Stillstand nutzen",
+     "Geplante Stillstände für Wannenreinigung, Anodenkontrolle und Filterwechsel nutzen. Was im Betrieb nicht geht, wird dann "
+     "erledigt."),
+
+    # ── Sicherheit ──
+    ("Sicherheit", "Sicherheitsdatenblatt kennen",
+     "Für jede Chemikalie an der Linie gibt es ein Sicherheitsdatenblatt. Wissen, wo es liegt, und vor neuen Arbeiten lesen."),
+    ("Sicherheit", "Verschüttetes sofort aufnehmen",
+     "Verschüttete Chemikalien sofort mit geeignetem Bindemittel aufnehmen – Rutschgefahr und Gefahr für Haut und Augen."),
+    ("Sicherheit", "Chemikalien getrennt lagern",
+     "Säuren, Laugen und cyanidhaltige Stoffe getrennt lagern. Vor allem Cyanid nie neben Säure."),
+    ("Sicherheit", "Gehörschutz am Ultraschall",
+     "Ultraschallanlagen und Gebläse können laut sein. Gehörschutz tragen, wo es vorgeschrieben ist."),
+    ("Sicherheit", "Allein an der Linie?",
+     "Arbeiten mit Cyanid oder bei Wartung möglichst nicht allein. Kollegen Bescheid geben, wo man arbeitet."),
+
+    # ── Qualität ──
+    ("Qualität", "Prüfplan an die Anlage",
+     "Welche Messung wie oft – den Prüfplan gut sichtbar an die Anlage hängen. Dann weiß jede Schicht, was zu tun ist."),
+    ("Qualität", "Messwerte sofort eintragen",
+     "Messwerte direkt nach der Messung eintragen, nicht am Schichtende aus dem Gedächtnis."),
+    ("Qualität", "Grenzwerte vor Augen",
+     "Zu jeder Messung die Grenzwerte danebenschreiben. So fällt eine Abweichung sofort auf."),
+    ("Qualität", "Fehler offen ansprechen",
+     "Ein gemeldeter Fehler ist gut – ein versteckter wird teuer. Auffälligkeiten sofort sagen, auch wenn man nicht sicher ist."),
+    ("Qualität", "Coil-Kennzeichnung",
+     "Jedes Coil eindeutig kennzeichnen: Material, Auftrag, Datum, Schicht. So bleibt jede Rolle rückverfolgbar."),
+    ("Qualität", "Trendkurven statt Einzelwerte",
+     "Messwerte als Kurve betrachten. Ein langsam steigender Wert zeigt Probleme früher als ein einzelner Ausreißer."),
+
+    # ── Ergänzung ──
+    ("Fehlersuche", "Fehler kommt und geht",
+     "Taucht ein Fehler nur zeitweise auf, mit dem Schichtbuch vergleichen: Uhrzeit, Coil, Material, Badzugaben, Stillstände. "
+     "Oft passt er zu einem bestimmten Ereignis."),
+    ("Fehlersuche", "Haftungstest an mehreren Stellen",
+     "Haftung nicht nur in der Bandmitte prüfen, sondern auch an Rand und Stanzkante. Manche Fehler zeigen sich nur dort."),
+    ("Fehlersuche", "Dunkle Stellen in Bohrungen",
+     "Dunkles Nickel in Löchern und Innenkanten (niedrige Stromdichte) deutet auf Fremdmetalle wie Kupfer oder Zink im Nickel hin."),
+    ("Fehlersuche", "Grüne oder blaue Flecken",
+     "Grünliche oder bläuliche Flecken sind meist angetrocknete Nickel- oder Kupfersalze. Spülen nach dem Nickel und vor dem Trockner prüfen."),
+    ("Fehlersuche", "Weiße Flecken auf Zinn",
+     "Weiße Beläge auf Zinn kommen oft von Salzresten aus schlechter Endspülung oder hartem Wasser. VE-Wasser und Leitwert prüfen."),
+    ("Fehlersuche", "Mikroskop und Querschliff",
+     "Bei hartnäckigen Fehlern hilft ein Querschliff im Labor: Er zeigt, welche Schicht wie dick ist und wo die Trennung liegt."),
+    ("Wartung", "Anodensäcke tauschen, nicht flicken",
+     "Beschädigte Anodensäcke austauschen. Geflickte Säcke lassen trotzdem Schlamm durch."),
+    ("Wartung", "Absaugung prüfen",
+     "Absaugungen verlieren durch Ablagerungen an Leistung. Regelmäßig prüfen lassen, besonders im Cyanid- und Ammoniakbereich."),
+    ("Wartung", "Gleichrichter kühlen",
+     "Gleichrichter brauchen Kühlung. Verstopfte Lüfter oder Filter führen zu Ausfällen – sauber halten."),
+    ("Wartung", "Sensoren kalibrieren",
+     "pH-, Leitwert- und Füllstandssensoren an der Anlage regelmäßig kalibrieren. Ein falscher Sensor steuert die Dosierung falsch."),
+    ("Zinn", "pH- bzw. Säurewert stabil",
+     "Zu wenig Säure im Zinnbad fördert die Bildung von Zinnschlamm. Säuregehalt regelmäßig titrieren."),
+    ("Zinn", "Anoden aus reinem Zinn",
+     "Nur Anoden in der vom Lieferanten vorgegebenen Reinheit einsetzen. Verunreinigte Anoden bringen Fremdmetalle ins Bad."),
+    ("Zinn", "Lagerzeit verzinnter Ware",
+     "Zinn verliert mit langer Lagerung an Lötbarkeit. Ältere Ware vor dem Versand prüfen, wenn der Kunde lötet."),
+    ("Gold", "Hull-Zelle auch beim Gold",
+     "Bei Problemen hilft auch beim Gold ein Hull-Zellen-Blech: Es zeigt Farbe und Abscheidung über den ganzen Stromdichtebereich."),
+    ("Gold", "Goldgehalt nicht zu tief",
+     "Ein zu niedriger Goldgehalt führt zu Anbrennen und schlechter Farbe. Nicht „auf Sparflamme“ fahren – den Sollwert halten."),
+    ("Palladium", "pH nach Stillstand",
+     "Nach dem Wochenende ist im ammoniakalischen Palladiumbad oft Ammoniak verdunstet. Vor dem Start pH prüfen und korrigieren."),
+    ("Palladium", "Palladium-Bilanz",
+     "Wie beim Gold: eingesetztes und abgeschiedenes Palladium vergleichen. Große Unterschiede zeigen Ausschleppung oder zu dicke Schichten."),
+    ("Band & Strom", "Kontaktrollen nach Materialwechsel",
+     "CuNi2Si und CuSn6 haben unterschiedliche Oberflächen und Härte. Nach einem Wechsel die Kontaktrollen auf Abrieb und Belag prüfen."),
+    ("Band & Strom", "Strommessung prüfen",
+     "Auch die Stromanzeige des Gleichrichters kann falsch messen. Gelegentlich mit einer Zangenmessung vergleichen."),
+    ("Spülen", "Spülen nicht überspringen",
+     "Auch bei Zeitdruck keine Spüle umgehen oder trocken laufen lassen. Verschleppung zeigt sich oft erst Tage später."),
+    ("Spülen", "Spülwasser-Qualität messen",
+     "Die Qualität des VE-Wassers selbst (Leitwert am Zulauf) regelmäßig prüfen – wenn der Zulauf schlecht ist, hilft kein Spülen."),
+    ("Grundmaterial", "CuSn6 und CuNi2Si getrennt lagern",
+     "Coils der beiden Legierungen getrennt und gut beschriftet lagern. Verwechslungen fallen sonst erst nach dem Beschichten auf."),
 ]
 
 # Sicherheit beim cyanidischen Gold-Stripper – steht jeden Tag in der Rubrik
