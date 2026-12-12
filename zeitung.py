@@ -2548,7 +2548,8 @@ def galvanik_html() -> str:
                 f'<b style="display:block;margin-top:3px">{e(t[1])}</b><p>{e(t[2])}</p></div>')
     weitere = "".join(karte_t(t, "💡", "#0e7490") for t in p["weitere"])
     spezial = (karte_t(p["fehler"], "🔍", "#7c3aed") + karte_t(p["material"], "🧱", "#b45309")
-               + karte_t(p["wartung"], "🔧", "#475569") + karte_t(p["sicherheit"], "⚠️", "#dc2626"))
+               + karte_t(p["wartung"], "🔧", "#475569") + karte_t(p.get("labor"), "🧪", "#0891b2")
+               + karte_t(p.get("kosten"), "💶", "#15803d") + karte_t(p.get("team"), "🤝", "#c2410c") + karte_t(p["sicherheit"], "⚠️", "#dc2626"))
     art_farbe = {"Praxis": "#16a34a", "Neu": "#2563eb", "Forschung": "#9333ea"}
     neu_html = "".join(
         f'<article class="wcard" style="border-top:5px solid {art_farbe.get(x[3], "#2563eb")}"><span class="eyebrow" style="--c:{art_farbe.get(x[3], "#2563eb")}">'
@@ -2574,7 +2575,7 @@ def galvanik_html() -> str:
 <ol class="schritte">{pruef_html}</ol></article></div></div>
 <h3 class="czw">🚀 Neu & außergewöhnlich – könnte das was für uns sein?</h3>
 <div class="rgrid">{neu_html}</div>
-<h3 class="czw">🔍 Heute: Fehlersuche, Material, Wartung & Sicherheit</h3>
+<h3 class="czw">🔍 Heute: Fehlersuche, Material, Wartung, Labor, Kosten, Team & Sicherheit</h3>
 <div class="tgrid">{spezial}</div>
 <h3 class="czw">💡 Heute noch 4 Tipps aus anderen Stationen</h3>
 <div class="tgrid">{weitere}</div>
