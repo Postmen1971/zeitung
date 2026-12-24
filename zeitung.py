@@ -105,6 +105,19 @@ CLUBS = ["real madrid", "barcelona", "barça", "atlético", "atletico", "manches
          "dortmund", "leverkusen", "benfica", "porto", "ajax", "champions league", "europa league",
          "premier league", "la liga", "serie a", "ligue 1"]
 
+# Gemeinsame Wörter der Lifestyle-Rubriken: nur medizinische Meldungen, keine Werbung und Börse
+MEDIZIN_MUSS = ["studie", "study", "forsch", "research", "therap", "treatment", "behandl", "medikament", "medicine", "drug", "wirkstoff",
+                "trial", "fda", "zulassung", "zugelassen", "approv", "arzt", "ärzt", "doctor", "patient", "klinik", "clinic", "crispr", "stammzell",
+                "stem cell", "leitlinie", "impf", "vaccine"]
+WERBUNG_SPERRE = ["aktie", "shares", "stock", "börse", "kursziel", "market size", "market report", "marktbericht", "cagr", "forecast", "openpr",
+                  "testsieger", "coupon", "best supplements", "nahrungsergänzungsmittel im test"]
+MEDIZIN_EGAL = ["studie", "studien", "study", "forscher", "forschung", "research", "researchers", "therapie", "therapy", "treatment", "treatments",
+                "behandlung", "medikament", "medizin", "medical", "medicine", "patient", "patienten", "patients", "clinical", "disease",
+                "wirkstoff", "neue", "neuer", "neues", "with", "from", "hilft", "gene", "cell", "cells", "trial", "phase", "loss", "hair",
+                "erectile", "dysfunction", "sexual", "gastric", "cancer", "stomach", "bowel", "irritable", "syndrome", "helicobacter", "pylori",
+                "männer", "frauen", "women", "health", "risk", "risiko", "ursachen", "symptome", "against", "gegen", "könnte", "effects", "randomized", "analysis",
+                "meta-analysis", "review", "systematic", "controlled", "efficacy", "safety"]
+
 # Reihenfolge zählt: kommt eine Meldung in mehreren Rubriken vor, landet sie in der ersten.
 RESSORTS = [
     # ── SPORT ──
@@ -429,6 +442,41 @@ RESSORTS = [
                F(gnews("Ninja Creami Softeis Tipps", tage=2), True),
                F("https://www.mydealz.de/rss/hot", True)]},
     # ── WISSEN & ZUKUNFT ──
+    # Aziz 24.12.: Lifestyle unter Gesundheit – Haarausfall, Sexualität, Magen: täglich aus Gentherapie und Medizin
+    # (dazu Beitrag des Tages und Fachstudien aus lifestyle.py)
+    {"id": "haare", "dach": "HAARAUSFALL", "titel": "Haarausfall: Neues aus Medizin & Gentherapie", "stil": "forschung",
+     "max": 9, "vielfalt": True, "max_alter_selten": 24 * 14, "vielfalt_egal": MEDIZIN_EGAL,
+     "stichwoerter": ["haarausfall", "alopezie", "alopecia", "hair loss", "haarwuchs", "hair growth", "hair regrowth", "haarfollikel",
+                      "hair follicle", "haarwurzel", "minoxidil", "finasterid", "baldness", "glatze"],
+     "muss": MEDIZIN_MUSS,
+     "sperre": WERBUNG_SPERRE + ["haartransplantation", "hair transplant", "perücke", "shampoo"],
+     "feeds": [F(gnews("Haarausfall Studie OR Forschung OR Wirkstoff OR Medikament", tage=14), True),
+               F(gnews("Alopezie Therapie OR Zulassung", tage=14), True),
+               F(gnews("hair loss gene therapy OR \"stem cells\" OR siRNA OR CRISPR", "en", tage=14), True),
+               F(gnews("alopecia trial OR FDA OR treatment", "en", tage=7), True)]},
+    {"id": "sexualitaet", "dach": "SEXUALITÄT", "titel": "Sexualität: Neues aus Medizin & Gentherapie", "stil": "forschung",
+     "max": 9, "vielfalt": True, "max_alter_selten": 24 * 14, "nur_rubrik": True, "vielfalt_egal": MEDIZIN_EGAL,
+     "stichwoerter": ["erektion", "erectile", "impotenz", "potenzmittel", "potenzprobleme", "libido", "samenerguss", "ejaculation",
+                      "sexuelle gesundheit", "sexualmedizin", "sexual health", "sexual function", "sexual dysfunction", "sexual desire", "testosteron",
+                      "genitalherpes", "genital herpes", "geschlechtskrankheit", "hiv-prophylaxe", "hiv prevention"],
+     "muss": MEDIZIN_MUSS,
+     "sperre": WERBUNG_SPERRE + ["porno", "porn", "missbrauch", "abuse", "vergewalt", "rape", "assault", "sextoy", "sex toy", "doping", "gummies"],
+     "feeds": [F(gnews("Erektionsstörung OR Erektionsprobleme Studie OR Therapie OR Medikament", tage=14), True),
+               F(gnews("Libido OR Testosteron Studie OR Forschung OR Arzt", tage=14), True),
+               F(gnews("sexuelle Gesundheit Medizin OR Studie", tage=14), True),
+               F(gnews("erectile dysfunction gene therapy OR \"stem cell\" OR trial OR study", "en", tage=14), True),
+               F(gnews("low libido OR \"sexual dysfunction\" treatment OR study", "en", tage=7), True)]},
+    {"id": "magen", "dach": "MAGEN & DARM", "titel": "Magen & Darm: Neues aus Medizin & Gentherapie", "stil": "forschung",
+     "max": 9, "vielfalt": True, "max_alter_selten": 24 * 14, "vielfalt_egal": MEDIZIN_EGAL,
+     "stichwoerter": [" magen ", "magen-", "magenschmerz", "magenkrebs", "magenproblem", "magenschleimhaut", "magengeschwür", "magensäure",
+                      "gastritis", "reflux", "sodbrennen", "helicobacter", "h. pylori", "reizdarm", "reizmagen", "irritable bowel", "heartburn",
+                      "gastric cancer", "stomach cancer", "stomach ulcer", "colitis", "crohn", "zöliakie", "celiac", "coeliac"],
+     "muss": MEDIZIN_MUSS, "sperre": WERBUNG_SPERRE,
+     "feeds": [F(gnews("Magen Studie OR Therapie OR Forschung", tage=7), True),
+               F(gnews("Sodbrennen OR Reflux OR Gastritis OR Reizdarm", tage=7), True),
+               F(gnews("Helicobacter OR Magenkrebs OR Zöliakie Therapie OR Studie", tage=14), True),
+               F(gnews("gastric cancer gene therapy OR \"CAR-T\" OR CRISPR", "en", tage=14), True),
+               F(gnews("reflux OR gastritis OR \"irritable bowel\" OR celiac new treatment OR trial", "en", tage=7), True)]},
     {"id": "kimedizin", "dach": "KI & MEDIZIN", "titel": "Was sich in der Medizin dank KI tut", "stil": "forschung",
      "max": 12, "vielfalt": True, "max_alter": 24 * 14,
      "stichwoerter": [" ki ", "ki-", "künstliche intelligenz", " ai ", "ai-", "artificial intelligence", "machine learning",
@@ -534,13 +582,13 @@ YOUTUBE_TUEFTLER = ["AndreasSpiess", "GreatScottLab", "JeffGeerling", "DroneBotW
 # Reihenfolge der Rubriken auf der Webseite
 WEB_REIHENFOLGE = ["lokal", "welt", "technik", "erfinder", "visionen", "galvanik", "druck3d", "kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart",
                    "claude", "ki", "nachgebaut", "community", "tueftler",
-                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvlook", "tvpi", "angebote", "diabetes", "kimedizin", "gesundheit", "forschung",
+                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvlook", "tvpi", "angebote", "haare", "sexualitaet", "magen", "diabetes", "kimedizin", "gesundheit", "forschung",
                    "creami", "gs", "bundesliga", "formel1", "europa", "national", "boxen"]
 
 # Aufbau der PDF-Zeitung: Seite 1 = Titelseite, danach je Seite eine oder zwei Rubriken
 PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["erfinder"], ["galvanik"], ["druck3d"], ["kineu", "prompts"], ["kialltag", "appbau"],
               ["werkstatt"], ["claudesmart", "claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
-              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["tvlook", "angebote"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
+              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["tvlook", "angebote"], ["haare", "sexualitaet", "magen"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
               ["creami"], ["gs"], ["bundesliga"], ["europa", "formel1", "national", "boxen"]]
 
 SPRUECHE = [  # Sprichwörter (gemeinfrei)
@@ -706,6 +754,8 @@ def punkte(a: dict, jetzt: dt.datetime) -> float:
         p += 2
     if a.get("stadt"):          # Mitteilungen der Stadt Ebersbach
         p += 9
+    if a.get("studie"):         # Fachstudien sind nie ganz frisch, sollen aber jeden Tag dabei sein
+        p += 8
     return p
 
 
@@ -780,6 +830,34 @@ def vielfalt(liste, ortsnamen):
     return out
 
 
+def studien_holen(rid: str, status: dict, jetzt: dt.datetime):
+    """Neue Fachstudien von Europe PMC. Liefert nur so viele, wie gezeigt werden, damit für die nächsten Tage welche übrig bleiben."""
+    out, gewaehlt = [], set()
+    von, bis = (jetzt - dt.timedelta(days=60)).date(), jetzt.date()
+    for art, suche, anzahl in lifestyle.STUDIEN[rid]:
+        q = f"{suche} AND FIRST_PDATE:[{von} TO {bis}] NOT SRC:PPR NOT TITLE:protocol NOT TITLE:retracted sort_date:y"
+        url = ("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=60&query="
+               + urllib.parse.quote(q, safe=""))
+        n = 0
+        for x in json.loads(laden(url)[0].decode("utf-8")).get("resultList", {}).get("result", []):
+            titel, text = saeubern(x.get("title")).rstrip("."), saeubern(x.get("abstractText"))
+            k = schluessel(titel)
+            h = hashlib.sha1(k.encode()).hexdigest()[:16]
+            if not text or not x.get("doi") or k in gewaehlt:
+                continue
+            if h in status and jetzt.timestamp() - status[h] > MAX_GEZEIGT_STUNDEN * 3600:
+                continue                                   # stand schon einen Tag in der Zeitung
+            m = re.search(r"\bconclusions?\b\W*(.{60,})", text, re.I)      # das Ergebnis ist wichtiger als die Einleitung
+            zeitschrift = ((x.get("journalInfo") or {}).get("journal") or {}).get("title") or "Europe PMC"
+            gewaehlt.add(k)
+            out.append({"titel": titel, "link": f"https://doi.org/{x['doi']}", "teaser": m.group(1) if m else text,
+                        "datum": datum_lesen(x.get("firstPublicationDate")), "quelle": f"{art} · {zeitschrift}", "bild": "", "studie": True})
+            n += 1
+            if n == anzahl:
+                break
+    return out
+
+
 def zeitung_sammeln():
     jetzt = dt.datetime.now(dt.timezone.utc)
     auftraege = [(r, f) for r in RESSORTS for f in r["feeds"]]
@@ -809,6 +887,13 @@ def zeitung_sammeln():
     except Exception as ex:
         fehler.append(f"Ebersbach & Göppingen: www.ebersbach.de ({type(ex).__name__})")
     status = status_laden()
+    for rid in (lifestyle.STUDIEN if lifestyle else {}):
+        try:
+            studien = studien_holen(rid, status, jetzt)
+            ergebnisse.setdefault(rid, []).append((F("https://europepmc.org"), studien))
+            print(f"  Fachstudien {rid}: {len(studien)}")
+        except Exception as ex:
+            fehler.append(f"Fachstudien {rid}: www.ebi.ac.uk ({type(ex).__name__})")
     gesehen_global = set()
     ausgabe = []
     for r in RESSORTS:
@@ -820,12 +905,12 @@ def zeitung_sammeln():
                     continue
                 if feed["filtern"] and r["stichwoerter"] and not any(s in text for s in r["stichwoerter"]):
                     continue
-                if r.get("muss") and not any(m in text for m in r["muss"]):
+                if r.get("muss") and not a.get("studie") and not any(m in text for m in r["muss"]):
                     continue
                 if r.get("angebot_nur") and (ist_angebot(a) or any(w in text for w in DEAL_WOERTER)) \
                         and not re.search(r"\b(" + "|".join(r["angebot_nur"]) + r")(s|n|e|en|er)?\b", a["titel"].lower()):
                     continue          # z. B. Angebote für die Maschine selbst
-                if a["datum"] and (jetzt - a["datum"]).total_seconds() > r.get("max_alter_selten", MAX_ALTER_STUNDEN) * 3600:
+                if a["datum"] and not a.get("studie") and (jetzt - a["datum"]).total_seconds() > r.get("max_alter_selten", MAX_ALTER_STUNDEN) * 3600:
                     continue
                 kandidaten.append(a)
         auswahl = []
@@ -843,7 +928,7 @@ def zeitung_sammeln():
             auswahl.append(a)
         auswahl.sort(key=lambda x: x["punkte"], reverse=True)
         if r.get("vielfalt"):                       # jedes Thema nur einmal (z. B. nicht 3× dasselbe Spiel)
-            auswahl = vielfalt(auswahl, r["stichwoerter"])
+            auswahl = vielfalt(auswahl, r["stichwoerter"] + r.get("vielfalt_egal", []))
         ausgabe.append((r, auswahl[:r.get("max", MAX_PRO_RESSORT)]))
     status_speichern(status, jetzt)
     return ausgabe, fehler
@@ -1165,7 +1250,7 @@ def mymemory_uebersetzen(text: str, sprache: str) -> str:
 
 
 UEBERSETZ_CACHE = BASIS / "uebersetzt_cache.json"
-UEBERSETZ_VORRANG = ["galvanik", "druck3d", "kialltag", "erfinder", "appbau", "tvlook", "kineu", "prompts", "gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
+UEBERSETZ_VORRANG = ["galvanik", "druck3d", "kialltag", "erfinder", "appbau", "tvlook", "kineu", "prompts", "haare", "sexualitaet", "magen", "gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
 
 
 def maschinell_uebersetzen(ausgabe):
@@ -1832,6 +1917,10 @@ try:
     import druck3d           # 3D-Druck mit KI: täglich mehrere Projekte (Aziz 24.12.)
 except ImportError:
     druck3d = None
+try:
+    import lifestyle         # Haarausfall, Sexualität, Magen: Beitrag des Tages und Fachstudien (Aziz 24.12.)
+except ImportError:
+    lifestyle = None
 
 
 def werkstatt_heute():
@@ -2109,11 +2198,13 @@ AKZENT = {"gs": "#a90432", "national": "#0ea5e9", "bundesliga": "#e11d48", "euro
           "welt": "#2563eb", "werkstatt": "#8b5cf6", "claude": "#d97757", "ki": "#14b8a6", "smarthome": "#0891b2",
           "tv": "#db2777", "gesundheit": "#16a34a", "balkon": "#eab308", "solar": "#f59e0b", "smartideen": "#0d9488", "tueftler": "#0891b2", "neuheiten": "#9333ea", "claudesmart": "#c2410c", "formel1": "#ff1801", "nachgebaut": "#4f46e5", "kimedizin": "#0e7490", "creami": "#db2777", "tvpi": "#be185d", "geraete": "#0369a1", "diabetes": "#15803d", "lokal": "#0f766e", "community": "#9333ea", "forschung": "#059669", "technik": "#64748b", "visionen": "#7c3aed",
           "erfinder": "#ea580c", "galvanik": "#0e7490", "kineu": "#0d9488", "prompts": "#7c3aed", "kialltag": "#2563eb", "appbau": "#db2777",
-          "tvlook": "#9333ea", "angebote": "#dc2626", "druck3d": "#ea580c"}
+          "tvlook": "#9333ea", "angebote": "#dc2626", "druck3d": "#ea580c",
+          "haare": "#b45309", "sexualitaet": "#be123c", "magen": "#0f766e"}
 ICONS = {"gs": "🦁", "national": "🌍", "bundesliga": "⚽", "europa": "🏆", "boxen": "🥊", "welt": "🌐",
          "werkstatt": "🛠️", "claude": "✳️", "ki": "🤖", "smarthome": "🏠", "gesundheit": "🩺", "smartideen": "💡", "tueftler": "🔧", "neuheiten": "✨", "claudesmart": "🏠", "formel1": "🏎️", "nachgebaut": "🧩", "kimedizin": "🧠", "creami": "🍦", "tvpi": "🍓", "geraete": "🔌", "diabetes": "🩸", "lokal": "📍", "community": "🧑‍💻", "solar": "🌞", "balkon": "🏷️", "tv": "📽️", "forschung": "🧬",
          "technik": "⚙️", "visionen": "🚀", "erfinder": "💡", "galvanik": "🏭", "kineu": "🤖", "prompts": "✍️", "kialltag": "🔌",
-         "appbau": "📱", "tvlook": "📺", "angebote": "🏷️", "druck3d": "🧊"}
+         "appbau": "📱", "tvlook": "📺", "angebote": "🏷️", "druck3d": "🧊",
+         "haare": "💇", "sexualitaet": "❤️", "magen": "🍽️"}
 
 
 def bild_einbetten(ausgabe):
@@ -2375,7 +2466,7 @@ NAV = [("entdecken", "Entdecken", None), ("nachrichten", "Nachrichten", ["lokal"
        ("solar", "Solar", ["solar", "balkon"]), ("smarthome", "Smart Home", ["claudesmart", "geraete", "smartideen", "smarthome"]),
        ("tv", "TV & Beamer", ["neuheiten", "tv", "tvlook", "tvpi"]),
        ("angebote", "🏷️ Angebote", ["angebote"]),
-       ("gesundheit", "Gesundheit", ["diabetes", "kimedizin", "gesundheit", "forschung"]),
+       ("gesundheit", "Gesundheit & Lifestyle", ["haare", "sexualitaet", "magen", "diabetes", "kimedizin", "gesundheit", "forschung"]),
        ("creami", "🍦 Ninja CREAMi", ["creami"]),
        ("sport", "Sport", ["gs", "bundesliga", "formel1", "europa", "national", "boxen"]),
        ("zeitung", "📰 Zeitung", "zeitung")]
@@ -2861,8 +2952,37 @@ def druck3d_seite(kopf, r_d, news) -> str:
     return "\n".join(s)
 
 
+def lifestyle_html(rid: str) -> str:
+    """Gesundheit > Lifestyle: Beitrag des Tages, Vorschau auf morgen und alle Beiträge zum Thema."""
+    if not lifestyle:
+        return ""
+    tag, f, name = dt.date.today().toordinal(), AKZENT[rid], lifestyle.THEMEN[rid]
+    kopf = ""
+    if rid == next(iter(lifestyle.THEMEN)):
+        sprung = "".join(f'<button class="wbtn" style="background:{AKZENT[i]};color:#fff" onclick="document.getElementById(\'ls-{i}\')'
+                         f'.scrollIntoView({{behavior:\'smooth\'}})">{ICONS[i]} {e(n)}</button>' for i, n in lifestyle.THEMEN.items())
+        kopf = (f'<div class="rkopf2"><span class="sicon" style="--c:#be123c">🌿</span><h2>Lifestyle</h2></div>'
+                f'<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 2px 12px">{sprung}</div>'
+                f'<p class="ms" style="white-space:normal;margin:10px 4px">🩺 {e(lifestyle.HINWEIS)}</p>')
+    t, m = lifestyle.heute(rid, tag), lifestyle.heute(rid, tag + 1)
+    alle = "".join(f'<div class="tkarte"><i>{e(x[0])}</i><br><b>{e(x[1])}</b><p>{e(x[2])}</p><p><a href="{e(x[4])}" target="_blank" rel="noopener" '
+                   f'style="color:{f};font-weight:700">{e(x[3])} →</a></p></div>' for x in lifestyle.WISSEN[rid])
+    return (f'{kopf}<div id="ls-{rid}" style="scroll-margin-top:130px"><h3 class="czw">{ICONS[rid]} {e(name)}</h3>'
+            f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt mitbild">{aussehen.titelbild(rid)}<div class="kt">'
+            f'<span class="eyebrow" style="--c:{f}">{e(t[0])}</span><h3>{e(t[1])}</h3><p>{e(t[2])}</p>'
+            f'<p style="margin-top:8px"><a href="{e(t[4])}" target="_blank" rel="noopener" style="color:{f};font-weight:700">Quelle: {e(t[3])} →</a></p>'
+            f'</div></article><div class="wside"><article class="wcard tipp" style="background:linear-gradient(135deg,{f},#7c3aed)">'
+            f'<span class="eyebrow">💡 Morgen kommt</span><h3>{e(m[1])}</h3><p>{e(m[0])}</p></article></div></div>'
+            f'<details class="wcard aufklapp"><summary>{ICONS[rid]} Alle {len(lifestyle.WISSEN[rid])} Beiträge zu {e(name)}</summary>'
+            f'<div class="tgrid">{alle}</div></details></div>')
+
+
 def kuratiert_pdf(rid: str) -> str:
     """PDF: Tipp des Tages, wenn eine Rubrik heute keine Meldungen hat (sonst stünde dort nur „keine Meldungen“)."""
+    if lifestyle and rid in lifestyle.WISSEN:
+        t = lifestyle.heute(rid, dt.date.today().toordinal())
+        return (f'<div class="kasten"><div class="kk">{e(t[0])}</div><div class="ki"><h4 class="H">{e(t[1])}</h4>'
+                f'<p>{e(t[2])}</p><p><b>Quelle:</b> {e(t[3])}</p></div></div>')
     if not ideen:
         return ""
     tag = dt.date.today().toordinal()
@@ -3054,7 +3174,7 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
         return x[1]["punkte"] + (4 if x[1]["bild"] else 0)
     mix, rub_zahl = [], {}
     for r, a in sorted(alle, key=wert, reverse=True):
-        if rub_zahl.get(r["id"], 0) >= 4 or r["id"] == "lokal":
+        if rub_zahl.get(r["id"], 0) >= 4 or r["id"] == "lokal" or r.get("nur_rubrik"):
             continue
         rub_zahl[r["id"]] = rub_zahl.get(r["id"], 0) + 1
         mix.append((r, a))
@@ -3072,7 +3192,7 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                  f'<button class="hpfeil r" aria-label="weiter">›</button><div class="punkte">{punkte}</div></div>') if hero else ""
     top = "".join(f'<a href="{e(link(a))}" target="_blank" rel="noopener"><span><span class="ms">{quelle_symbol(a, r)}'
                   f'<b>{e(a.get("quelle") or "")}</b> · {e(rel_zeit(a.get("datum")))}</span><b>{e(schlagzeile(a))}</b></span>{bild_kachel(a, r)}</a>'
-                  for r, a in sorted(alle, key=lambda x: x[1]["datum"] or dt.datetime.min.replace(tzinfo=dt.timezone.utc), reverse=True)[:6])
+                  for r, a in sorted((x for x in alle if not x[0].get("nur_rubrik")), key=lambda x: x[1]["datum"] or dt.datetime.min.replace(tzinfo=dt.timezone.utc), reverse=True)[:6])
     werk_w = (f'<div class="wg werkw">{aussehen.titelbild("werkstatt")}<h4>KI-Werkstatt · heute</h4><div class="t">{e(ws["titel"])}</div>'
               f'<p style="font-size:13px;opacity:.92">{e(ws["level"])} · {e(ws["dauer"])} · fertiger Prompt zum Kopieren</p>'
               f'<button class="wbtn" data-geh="ki">Zum Workshop →</button></div>') if ws else ""
@@ -3125,6 +3245,8 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                 teile.append(druck3d_html())
             if rid in ("prompts", "appbau", "tvlook"):
                 teile.append(ideen_karte(rid))
+            if lifestyle and rid in lifestyle.WISSEN:
+                teile.append(lifestyle_html(rid))
             if rid == "claudesmart" and werkstatt and hasattr(werkstatt, "claude_smart_heute"):
                 t = werkstatt.claude_smart_heute(dt.date.today().toordinal())
                 teile.append(f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt mitbild">{aussehen.titelbild("claudesmart")}<div class="kt"><span class="eyebrow" style="--c:#c2410c">'
@@ -3601,7 +3723,7 @@ def monat_kasten_druck() -> str:
 def druck_bauen(ausgabe, demo=False) -> str:
     heute = dt.datetime.now()
     r_nach_id = {r["id"]: (r, l) for r, l in ausgabe}
-    auf_r, auf = aufmacher_finden([(r, l) for r, l in ausgabe if r["id"] != "werkstatt"])
+    auf_r, auf = aufmacher_finden([(r, l) for r, l in ausgabe if r["id"] != "werkstatt" and not r.get("nur_rubrik")])
     benutzt = {id(auf)} if auf else set()
     nr = heute.timetuple().tm_yday
     seite_von = {}
@@ -3619,7 +3741,7 @@ def druck_bauen(ausgabe, demo=False) -> str:
                "entlassen", "insolvenz", "panne", "ausfall", "sperre", "teurer", "warnt", "blamage", "aus für"]
     pool = []
     for r, l in ausgabe:
-        if r["id"] == "werkstatt":
+        if r["id"] == "werkstatt" or r.get("nur_rubrik"):      # Sexualität steht nur in ihrer Rubrik, nicht auf der Titelseite
             continue
         pool += [(r, a) for a in l[:5] if a is not auf]
     pool.sort(key=lambda x: x[1]["punkte"] + (3 if x[1]["bild"] else 0), reverse=True)

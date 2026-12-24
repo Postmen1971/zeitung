@@ -104,3 +104,9 @@ Alle Meldungen verlinken auf die Originalquelle.
 
 Neue Rubrik mit Hackaday, Make:, heise Make, Bastel-Meldungen und YouTube-Kanälen von Tüftlern.
 Weitere Kanäle: Handle (ohne @) in `YOUTUBE_TUEFTLER` eintragen.
+
+## Gesundheit & Lifestyle
+
+Haarausfall, Sexualität und Magen & Darm, jeden Tag aus Gentherapie und Medizin. In `lifestyle.py` stehen die geprüften Beiträge
+(jeden Tag ein anderer pro Thema, mit Quelle) und die Suchanfragen für neue Fachstudien bei Europe PMC. Die Nachrichten-Feeds
+stehen wie immer in `RESSORTS`. Rubriken mit `"nur_rubrik": True` (Sexualität) erscheinen nicht auf Start- und Titelseite.

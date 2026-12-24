@@ -19,6 +19,8 @@ TITELBILDER = {
     "tvlook": ("📺", "🍿", "🎬", "#7e22ce", "#f9a8d4"), "claudesmart": ("🏠", "💡", "🔌", "#c2410c", "#fcd34d"),
     "werkstatt": ("🛠️", "💻", "🤖", "#6d28d9", "#f9a8d4"), "automatisierung": ("⚡", "🔁", "🤖", "#0369a1", "#7dd3fc"),
     "tueftler": ("🔧", "🔋", "💡", "#0e7490", "#c4b5fd"), "solar": ("☀️", "🔋", "🌱", "#d97706", "#fde68a"),
+    "haare": ("💇", "🧬", "🔬", "#b45309", "#fcd34d"), "sexualitaet": ("❤️", "🧬", "🩺", "#be123c", "#fda4af"),
+    "magen": ("🍽️", "🧬", "🌿", "#0f766e", "#99f6e4"),
 }
 
 
