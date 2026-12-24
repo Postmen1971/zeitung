@@ -110,7 +110,8 @@ MEDIZIN_MUSS = ["studie", "study", "forsch", "research", "therap", "treatment", 
                 "trial", "fda", "zulassung", "zugelassen", "approv", "arzt", "ärzt", "doctor", "patient", "klinik", "clinic", "crispr", "stammzell",
                 "stem cell", "leitlinie", "impf", "vaccine"]
 WERBUNG_SPERRE = ["aktie", "shares", "stock", "börse", "kursziel", "market size", "market report", "marktbericht", "cagr", "forecast", "openpr",
-                  "testsieger", "coupon", "layoff", "entlassung", "best supplements", "nahrungsergänzungsmittel im test"]
+                  "testsieger", "coupon", "layoff", "entlassung", "nasdaq", "yahoo finance", "class action", "lawsuit", "lizenzvertrag", "license agreement", "licensing deal",
+                  "i tested", "we tested", "tried and tested", "my no. 1", "#1 pick", "best supplements", "nahrungsergänzungsmittel im test"]
 MEDIZIN_EGAL = ["studie", "studien", "study", "forscher", "forschung", "research", "researchers", "therapie", "therapy", "treatment", "treatments",
                 "behandlung", "medikament", "medizin", "medical", "medicine", "patient", "patienten", "patients", "clinical", "disease",
                 "wirkstoff", "neue", "neuer", "neues", "with", "from", "hilft", "gene", "cell", "cells", "trial", "phase", "loss", "hair",
@@ -449,7 +450,7 @@ RESSORTS = [
      "stichwoerter": ["haarausfall", "alopezie", "alopecia", "hair loss", "haarwuchs", "hair growth", "hair regrowth", "haarfollikel",
                       "hair follicle", "haarwurzel", "minoxidil", "finasterid", "baldness", "glatze"],
      "muss": MEDIZIN_MUSS,
-     "sperre": WERBUNG_SPERRE + ["haartransplantation", "hair transplant", "perücke", "shampoo"],
+     "sperre": WERBUNG_SPERRE + ["haartransplantation", "hair transplant", "john cena", "red light therapy device", "perücke", "shampoo"],
      "feeds": [F(gnews("Haarausfall Studie OR Forschung OR Wirkstoff OR Medikament", tage=14), True),
                F(gnews("Alopezie Therapie OR Zulassung", tage=14), True),
                F(gnews("hair loss gene therapy OR \"stem cells\" OR siRNA OR CRISPR", "en", tage=14), True),
@@ -835,7 +836,7 @@ def studien_holen(rid: str, status: dict, jetzt: dt.datetime):
     out, gewaehlt = [], set()
     von, bis = (jetzt - dt.timedelta(days=120)).date(), jetzt.date()
     for art, suche, anzahl in lifestyle.STUDIEN[rid]:
-        q = f"{suche} AND FIRST_PDATE:[{von} TO {bis}] NOT SRC:PPR NOT TITLE:protocol NOT TITLE:retracted sort_date:y"
+        q = f"{suche} AND FIRST_PDATE:[{von} TO {bis}] NOT SRC:PPR NOT TITLE:protocol NOT TITLE:retracted NOT TITLE:hematopoietic NOT TITLE:haematopoietic NOT TITLE:chemotherapy sort_date:y"
         url = ("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=60&query="
                + urllib.parse.quote(q, safe=""))
         n = 0
