@@ -18,6 +18,10 @@ Deine persönliche Tageszeitung im Boulevard-Look. Ein Python-Skript holt morgen
 | 9 | **Solar:** Rechenbeispiele mit und ohne Speicher für Ebersbach/Göppingen, Solar-Tipp, Angebote, Meldungen aus der Region |
 | 10 | Forschung & Gentherapie · Technik & Erfindungen · Visionen |
 
+### 3D-Druck mit KI
+
+Eigener Reiter „3D-Druck“: jeden Tag sechs andere KI-Projekte mit Quelle, ein Prompt zum Selbermachen und aktuelle Meldungen. Neue Projekte in `druck3d.py` ergänzen.
+
 ### Artikel schreibt Claude – alles auf Deutsch
 
 Claude schreibt aus jeder Meldung einen eigenen deutschen Artikel. Englische und türkische Meldungen werden dabei übersetzt, auf der Webseite genauso wie im PDF. Die Originaltexte werden nur gelesen und nie abgedruckt. Dafür brauchst du **einen** der zwei Wege, jeweils als Secret unter **Settings → Secrets and variables → Actions → New repository secret**:

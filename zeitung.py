@@ -150,6 +150,28 @@ RESSORTS = [
      "feeds": [F("https://www.tagesschau.de/xml/rss2/"),
                F("https://rss.dw.com/rdf/rss-de-all")]},
     # ── DIGITAL ──
+    # Aziz 24.12.: viel mehr 3D-Druck – was mit Claude 3D Builds und anderen KIs hergestellt wurde (dazu Projekte aus druck3d.py)
+    {"id": "druck3d", "dach": "3D-DRUCK MIT KI", "titel": "3D-Druck mit KI: Neues & Projekte aus dem Netz", "stil": "digital",
+     "max": 15,
+     "stichwoerter": [" ki ", " ki-", "künstliche intelligenz", " ai ", " ai-", "ai-", "claude", "chatgpt", "gpt", "gemini", "openai",
+                      "llm", "3d builds", "text-to-cad", "text to cad", "text-to-3d", "text to 3d", "meshy", "tripo", "makerlab",
+                      "generative", "generativ"],
+     "muss": ["3d build", "3d-druck", "3d druck", "3d-gedruckt", "3d print", "3d-print", "3d-modell", "3d model", "text-to-cad",
+              "text to cad", "text-to-3d", "text to 3d", "openscad", "build123d", "cadquery", "bambu", "makerworld", "meshy", "stl"],
+     "sperre": ["aktie", "shares", "stock", "börse", "kursziel", "market size", "marktgröße", "market report", "marktbericht", "cagr",
+                "forecast", "openpr", "gaussian", "waffe", "ghost gun", "firearm", "3d-printed gun", "3d printed gun"],
+     "max_alter_selten": 24 * 14,     # bis 2 Wochen alt, jede Meldung steht trotzdem nur einen Tag
+     "feeds": [F(gnews("\"Claude 3D Builds\"", "en", tage=14), True), F(gnews("Claude \"3D Builds\"", tage=14), True),
+               F(gnews("Claude OR ChatGPT OR Gemini designed \"3D printed\"", "en", tage=14), True),
+               F(gnews("\"3D print\" AI designed OR generated project OR part OR toy", "en", tage=14), True),
+               F(gnews("text-to-CAD OR \"text to 3D\" 3D printing", "en", tage=14), True),
+               F(gnews("Meshy OR Tripo OR MakerLab AI 3D printing", "en", tage=14), True),
+               F(gnews("KI 3D-Druck Projekt OR Modell OR entworfen", tage=14), True),
+               F(gnews("3D-Drucker Claude OR ChatGPT OR Gemini OR KI-generiert", tage=14), True),
+               F("https://hnrss.org/newest?q=%223D+Builds%22+OR+%223D+print%22+OR+OpenSCAD+OR+CAD&count=60", True),
+               F("https://hackaday.com/category/3d-printer-hacks/feed/", True), F("https://dev.to/feed/tag/3dprinting", True),
+               F("https://3druck.com/feed/", True), F("https://www.fabbaloo.com/feed", True),
+               F("https://www.xda-developers.com/feed/", True)]},
     {"id": "werkstatt", "dach": "WERKSTATT", "titel": "KI-Werkstatt", "stil": "werkstatt",
      "stichwoerter": ["claude", "anthropic", "tutorial", "anleitung", "guide", "how to", "how i", "workflow",
                       "automat", "prompt", "tipps", "tips", "mcp", "agent", "skill", "hook"],
@@ -508,13 +530,13 @@ QUELLEN = {"fotomac": "Fotomaç", "aspor": "A Spor", "hurriyet": "Hürriyet", "h
 YOUTUBE_TUEFTLER = ["AndreasSpiess", "GreatScottLab", "JeffGeerling", "DroneBotWorkshop", "WorthMaking", "TechnikTueftler"]
 
 # Reihenfolge der Rubriken auf der Webseite
-WEB_REIHENFOLGE = ["lokal", "welt", "technik", "erfinder", "visionen", "galvanik", "kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart",
+WEB_REIHENFOLGE = ["lokal", "welt", "technik", "erfinder", "visionen", "galvanik", "druck3d", "kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart",
                    "claude", "ki", "nachgebaut", "community", "tueftler",
                    "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvlook", "tvpi", "angebote", "diabetes", "kimedizin", "gesundheit", "forschung",
                    "creami", "gs", "bundesliga", "formel1", "europa", "national", "boxen"]
 
 # Aufbau der PDF-Zeitung: Seite 1 = Titelseite, danach je Seite eine oder zwei Rubriken
-PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["erfinder"], ["galvanik"], ["kineu", "prompts"], ["kialltag", "appbau"],
+PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["erfinder"], ["galvanik"], ["druck3d"], ["kineu", "prompts"], ["kialltag", "appbau"],
               ["werkstatt"], ["claudesmart", "claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
               ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["tvlook", "angebote"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
               ["creami"], ["gs"], ["bundesliga"], ["europa", "formel1", "national", "boxen"]]
@@ -1086,7 +1108,7 @@ def mymemory_uebersetzen(text: str, sprache: str) -> str:
 
 
 UEBERSETZ_CACHE = BASIS / "uebersetzt_cache.json"
-UEBERSETZ_VORRANG = ["galvanik", "kialltag", "erfinder", "appbau", "tvlook", "kineu", "prompts", "gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
+UEBERSETZ_VORRANG = ["galvanik", "druck3d", "kialltag", "erfinder", "appbau", "tvlook", "kineu", "prompts", "gesundheit", "gs", "national", "werkstatt", "claudesmart", "neuheiten", "tueftler", "community", "nachgebaut", "kimedizin", "diabetes", "geraete", "tvpi", "creami", "claude", "smartideen", "balkon", "solar"]
 
 
 def maschinell_uebersetzen(ausgabe):
@@ -1629,7 +1651,7 @@ DEMO_FARBEN = {"werkstatt": ("#8b5cf6", "#ec4899"), "balkon": ("#eab308", "#f973
                "technik": ("#333", "#999"), "visionen": ("#3a0ca3", "#b5179e"),
                "erfinder": ("#ea580c", "#facc15"), "galvanik": ("#0e7490", "#64748b"), "kineu": ("#0d9488", "#2563eb"),
                "prompts": ("#7c3aed", "#ec4899"), "kialltag": ("#2563eb", "#0891b2"), "appbau": ("#db2777", "#f97316"),
-               "tvlook": ("#9333ea", "#db2777"), "angebote": ("#eab308", "#dc2626")}
+               "tvlook": ("#9333ea", "#db2777"), "druck3d": ("#ea580c", "#7c3aed"), "angebote": ("#eab308", "#dc2626")}
 
 
 def demo_bild(stil: str, nr: int) -> str:
@@ -1749,6 +1771,10 @@ try:
     import ideen             # Prompt-Tipp, App-Idee, TV-Tipp des Tages (Aziz 08.12.)
 except ImportError:
     ideen = None
+try:
+    import druck3d           # 3D-Druck mit KI: täglich mehrere Projekte (Aziz 24.12.)
+except ImportError:
+    druck3d = None
 
 
 def werkstatt_heute():
@@ -2026,11 +2052,11 @@ AKZENT = {"gs": "#a90432", "national": "#0ea5e9", "bundesliga": "#e11d48", "euro
           "welt": "#2563eb", "werkstatt": "#8b5cf6", "claude": "#d97757", "ki": "#14b8a6", "smarthome": "#0891b2",
           "tv": "#db2777", "gesundheit": "#16a34a", "balkon": "#eab308", "solar": "#f59e0b", "smartideen": "#0d9488", "tueftler": "#0891b2", "neuheiten": "#9333ea", "claudesmart": "#c2410c", "formel1": "#ff1801", "nachgebaut": "#4f46e5", "kimedizin": "#0e7490", "creami": "#db2777", "tvpi": "#be185d", "geraete": "#0369a1", "diabetes": "#15803d", "lokal": "#0f766e", "community": "#9333ea", "forschung": "#059669", "technik": "#64748b", "visionen": "#7c3aed",
           "erfinder": "#ea580c", "galvanik": "#0e7490", "kineu": "#0d9488", "prompts": "#7c3aed", "kialltag": "#2563eb", "appbau": "#db2777",
-          "tvlook": "#9333ea", "angebote": "#dc2626"}
+          "tvlook": "#9333ea", "angebote": "#dc2626", "druck3d": "#ea580c"}
 ICONS = {"gs": "🦁", "national": "🌍", "bundesliga": "⚽", "europa": "🏆", "boxen": "🥊", "welt": "🌐",
          "werkstatt": "🛠️", "claude": "✳️", "ki": "🤖", "smarthome": "🏠", "gesundheit": "🩺", "smartideen": "💡", "tueftler": "🔧", "neuheiten": "✨", "claudesmart": "🏠", "formel1": "🏎️", "nachgebaut": "🧩", "kimedizin": "🧠", "creami": "🍦", "tvpi": "🍓", "geraete": "🔌", "diabetes": "🩸", "lokal": "📍", "community": "🧑‍💻", "solar": "🌞", "balkon": "🏷️", "tv": "📽️", "forschung": "🧬",
          "technik": "⚙️", "visionen": "🚀", "erfinder": "💡", "galvanik": "🏭", "kineu": "🤖", "prompts": "✍️", "kialltag": "🔌",
-         "appbau": "📱", "tvlook": "📺", "angebote": "🏷️"}
+         "appbau": "📱", "tvlook": "📺", "angebote": "🏷️", "druck3d": "🧊"}
 
 
 def bild_einbetten(ausgabe):
@@ -2287,6 +2313,7 @@ MSN_JS = """
 NAV = [("entdecken", "Entdecken", None), ("nachrichten", "Nachrichten", ["lokal", "welt"]),
        ("wissen", "Technik & Erfinder", ["technik", "erfinder", "visionen"]),
        ("galvanik", "⚙️ Bandgalvanik", ["galvanik"]),
+       ("druck3d", "🧊 3D-Druck", ["druck3d"]),
        ("ki", "KI", ["kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart", "claude", "ki", "nachgebaut", "community", "tueftler"]),
        ("solar", "Solar", ["solar", "balkon"]), ("smarthome", "Smart Home", ["claudesmart", "geraete", "smartideen", "smarthome"]),
        ("tv", "TV & Beamer", ["neuheiten", "tv", "tvlook", "tvpi"]),
@@ -2619,6 +2646,71 @@ def ideen_karte(rid: str) -> str:
     return ""
 
 
+STAND_3D = {"Gedruckt": ("✅ Wirklich gedruckt", "#16a34a"), "Entwurf": ("🖥️ Bisher nur Entwurf", "#2563eb"),
+            "Offen": ("❔ Druck nicht bestätigt", "#64748b")}
+
+
+def druck3d_html() -> str:
+    """Rubrik 3D-Druck auf der Webseite: jeden Tag 6 andere KI-Projekte, dazu ein Prompt zum Nachbauen."""
+    if not druck3d:
+        return ""
+    p = druck3d.tagesprogramm(dt.date.today().toordinal())
+
+    def projekt(x):
+        text, f = STAND_3D[x[4]]
+        return (f'<article class="wcard" style="border-top:5px solid {f}"><span class="eyebrow" style="--c:{f}">{text}</span>'
+                f'<h3>{e(x[0])}</h3><p>{e(x[1])}</p><p style="margin-top:8px;font-size:13.5px"><b>Von:</b> {e(x[2])} · <b>Mit:</b> {e(x[3])}</p>'
+                f'<p style="margin-top:8px"><a href="{e(x[5])}" target="_blank" rel="noopener" style="color:{f};font-weight:700">Projekt ansehen →</a></p></article>')
+    n = p["nachbau"]
+    alle = "".join(f'<div class="tkarte"><b><a href="{e(x[5])}" target="_blank" rel="noopener">{e(x[0])}</a></b> <i>({e(STAND_3D[x[4]][0])})</i>'
+                   f'<p>{e(x[1])}</p></div>' for x in druck3d.PROJEKTE)
+    return f"""<section class="druck3d" style="display:flex;flex-direction:column;gap:18px;margin:6px 0 10px">
+<h3 class="czw">🧊 Heute {len(p["projekte"])} Projekte: Das haben andere mit KI gebaut</h3>
+<div class="rgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">{"".join(projekt(x) for x in p["projekte"])}</div>
+<article class="wcard haupt"><span class="eyebrow" style="--c:#ea580c">🛠️ Zum Selbermachen · Idee des Tages</span><h3>{e(n[0])}</h3><p>{e(n[1])}</p>
+{prompt_box(n[2], "Prompt für Claude 3D Builds")}</article>
+<details class="wcard aufklapp"><summary>🧊 Alle {len(druck3d.PROJEKTE)} Projekte</summary><div class="tgrid">{alle}</div></details>
+</section>"""
+
+
+def druck3d_widget() -> str:
+    """Kachel auf der Startseite: die Projekte von heute."""
+    if not druck3d:
+        return ""
+    p = druck3d.tagesprogramm(dt.date.today().toordinal())["projekte"]
+    return ('<div class="wg werkw" style="background:linear-gradient(135deg,#ea580c,#7c3aed)"><h4>🧊 3D-Druck mit KI · heute</h4>'
+            f'<div class="t">{e(p[0][0])}</div><p style="font-size:13px;opacity:.92">und {len(p) - 1} weitere Projekte</p>'
+            '<button class="wbtn" data-geh="druck3d">Alle ansehen →</button></div>')
+
+
+def druck3d_seite(kopf, r_d, news) -> str:
+    """PDF-Seite 3D-Druck: Projekte des Tages, Prompt zum Nachbauen, Meldungen."""
+    if not druck3d:
+        return ""
+    p = druck3d.tagesprogramm(dt.date.today().toordinal())
+    x0, n = p["projekte"][0], p["nachbau"]
+
+    def kasten(x):
+        return (f'<div class="kasten"><div class="kk">{e(STAND_3D[x[4]][0].split(" ", 1)[1])}</div><div class="ki"><h4 class="H">{e(x[0])}</h4>'
+                f'<p>{e(x[1])}</p><p><b>Von:</b> {e(x[2])} · <b>Mit:</b> {e(x[3])}</p></div></div>')
+    rest = p["projekte"][1:]
+    s = [f"""<div class="seite">{kopf}<div class="dach" style="margin-bottom:2.5mm">3D-Druck mit KI · Projekt des Tages · {e(STAND_3D[x0[4]][0].split(" ", 1)[1])}</div>
+{hl(x0[0], 'rot', 26, 'h1')}
+<p class="ziel" style="margin-top:3mm">{e(x0[1])} <b>Von:</b> {e(x0[2])} · <b>Mit:</b> {e(x0[3])}</p>
+<div class="wgrid" style="margin-top:3mm"><div>{"".join(kasten(x) for x in rest[::2])}</div>
+<div>{"".join(kasten(x) for x in rest[1::2])}
+<div class="kasten gelb"><div class="kk">Zum Selbermachen</div><div class="ki"><h4 class="H">{e(n[0])}</h4><p>{e(n[1])}</p>
+<div class="prompt"><span class="pk">Prompt für Claude 3D Builds</span>{e(n[2])}</div></div></div></div></div>"""]
+    if news:
+        s.append('<section class="wnews">')
+        for a in news[:3]:
+            s.append(f'<article><div class="dach">{neu_tag(a)}{e(dachzeile(a, r_d))}</div>'
+                     f'<h4 class="H">{e(schlagzeile(a))}</h4>{text_html(a, 80)}</article>')
+        s.append("</section>")
+    s.append("</div>")
+    return "\n".join(s)
+
+
 def kuratiert_pdf(rid: str) -> str:
     """PDF: Tipp des Tages, wenn eine Rubrik heute keine Meldungen hat (sonst stünde dort nur „keine Meldungen“)."""
     if not ideen:
@@ -2848,7 +2940,7 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
         kacheln.append(mkarte(a, r, ov=(i in (7, 18)), spaeter=i >= 26))
     # Widgets an MSN-typische Stellen einsetzen
     for pos, w in sorted([(1, f'<div class="wg topst"><h4>🔥 Top-Storys</h4>{top}</div>'),
-                          (5, werk_w), (8, creami_widget()), (10, zeit_w)], reverse=True):
+                          (3, druck3d_widget()), (5, werk_w), (8, creami_widget()), (10, zeit_w)], reverse=True):
         if w:
             kacheln.insert(min(pos, len(kacheln)), w)
     r_lok, l_lok = nach_id.get("lokal", (None, []))
@@ -2879,6 +2971,8 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                 teile.append(creami_html())
             if rid == "galvanik":
                 teile.append(galvanik_html())
+            if rid == "druck3d":
+                teile.append(druck3d_html())
             if rid in ("prompts", "appbau", "tvlook"):
                 teile.append(ideen_karte(rid))
             if rid == "claudesmart" and werkstatt and hasattr(werkstatt, "claude_smart_heute"):
@@ -3503,6 +3597,10 @@ def druck_bauen(ausgabe, demo=False) -> str:
         if ids == ["galvanik"]:
             r_g, news = r_nach_id.get("galvanik", ({"titel": "Bandgalvanik", "dach": "BANDGALVANIK", "id": "galvanik"}, []))
             s.append(galvanik_seite(seitennr, kopf, r_g, news))
+            continue
+        if ids == ["druck3d"]:
+            r_d, news = r_nach_id.get("druck3d", ({"titel": "3D-Druck mit KI", "dach": "3D-DRUCK MIT KI", "id": "druck3d"}, []))
+            s.append(druck3d_seite(kopf, r_d, news))
             continue
         if ids == ["solar", "balkon"]:
             r_s, sn = r_nach_id.get("solar", ({"titel": "Solar", "dach": "SOLAR", "id": "solar"}, []))
