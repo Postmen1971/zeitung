@@ -2560,8 +2560,8 @@ def creami_html() -> str:
 # ════════════════════════════════════════════════════════════════════
 
 def galvanik_html() -> str:
-    """Rubrik Bandgalvanik auf der Webseite – jeden Tag andere Inhalte: Tipp des Tages, 4 weitere Tipps aus
-    anderen Stationen, Fehlersuche, Grundmaterial, Sicherheit, Wartung, 2 Neuheiten, Station des Tages."""
+    """Rubrik Bandgalvanik auf der Webseite – jeden Tag andere Inhalte: Tipp des Tages, 9 weitere Tipps aus
+    anderen Stationen, je 2 zu Fehlersuche, Grundmaterial, Wartung, Labor, Kosten, Team, Sicherheit, 2 Neuheiten, Station des Tages."""
     if not galvanik or not hasattr(galvanik, "tagesprogramm"):
         return ""
     p = galvanik.tagesprogramm(dt.date.today().toordinal())
@@ -2574,9 +2574,10 @@ def galvanik_html() -> str:
         return (f'<div class="tkarte" style="border-left:4px solid {farbe_}"><span class="eyebrow" style="--c:{farbe_}">{symbol} {e(t[0])}</span>'
                 f'<b style="display:block;margin-top:3px">{e(t[1])}</b><p>{e(t[2])}</p></div>')
     weitere = "".join(karte_t(t, "💡", "#0e7490") for t in p["weitere"])
-    spezial = (karte_t(p["fehler"], "🔍", "#7c3aed") + karte_t(p["material"], "🧱", "#b45309")
-               + karte_t(p["wartung"], "🔧", "#475569") + karte_t(p.get("labor"), "🧪", "#0891b2")
-               + karte_t(p.get("kosten"), "💶", "#15803d") + karte_t(p.get("team"), "🤝", "#c2410c") + karte_t(p["sicherheit"], "⚠️", "#dc2626"))
+    themen = [("fehler", "🔍", "#7c3aed"), ("material", "🧱", "#b45309"), ("wartung", "🔧", "#475569"), ("labor", "🧪", "#0891b2"),
+              ("kosten", "💶", "#15803d"), ("team", "🤝", "#c2410c"), ("sicherheit", "⚠️", "#dc2626")]
+    zweite = p.get("zweite", {})
+    spezial = "".join(karte_t(p.get(k), sym, f) + karte_t(zweite.get(k), sym, f) for k, sym, f in themen)
     art_farbe = {"Praxis": "#16a34a", "Neu": "#2563eb", "Forschung": "#9333ea"}
     neu_html = "".join(
         f'<article class="wcard" style="border-top:5px solid {art_farbe.get(x[3], "#2563eb")}"><span class="eyebrow" style="--c:{art_farbe.get(x[3], "#2563eb")}">'
@@ -2604,7 +2605,7 @@ def galvanik_html() -> str:
 <div class="rgrid">{neu_html}</div>
 <h3 class="czw">🔍 Heute: Fehlersuche, Material, Wartung, Labor, Kosten, Team & Sicherheit</h3>
 <div class="tgrid">{spezial}</div>
-<h3 class="czw">💡 Heute noch 4 Tipps aus anderen Stationen</h3>
+<h3 class="czw">💡 Heute noch {len(p["weitere"])} Tipps aus anderen Stationen</h3>
 <div class="tgrid">{weitere}</div>
 <details class="wcard aufklapp"><summary>🔁 Unsere Linie – von der Vorbehandlung bis zum Zinn</summary><div class="pgrid">{linie}</div></details>
 <details class="wcard aufklapp" style="border-left:6px solid #dc2626"><summary>⚠️ Sicherheit beim Gold-Stripper (Cyanid)</summary><ol class="schritte">{sicher}</ol></details>
@@ -2745,12 +2746,13 @@ def galvanik_seite(seitennr, kopf, r_g, news) -> str:
             return ""
         return (f'<div class="kasten"><div class="kk">{e(titel)}</div><div class="ki"><h4 class="H">{e(t[1])}</h4>'
                 f'<p>{e(t[2])}</p></div></div>')
-    weitere = "".join(f'<p><b>{e(t[0])}: {e(t[1])}.</b> {e(kuerzen(t[2], 150))}</p>' for t in p["weitere"][:3])
+    weitere = "".join(f'<p><b>{e(t[0])}: {e(t[1])}.</b> {e(t[2])}</p>' for t in p["weitere"][:2])
     s = [f"""<div class="seite">{kopf}<div class="dach">Bandgalvanik · Tipp des Tages · {e(haupt[0])}</div>
 {hl(haupt[1], 'rot', 26, 'h1')}
 <div class="wgrid" style="margin-top:3mm"><div><p class="ziel">{e(haupt[2])}</p>
 <div class="kasten gelb"><div class="kk">Neu & außergewöhnlich · {e(nx[3])}</div><div class="ki"><h4 class="H">{e(nx[0])}</h4><p>{e(nx[1])}</p><p><b>Für uns:</b> {e(nx[2])}</p></div></div>
-{kasten(p["fehler"], "Fehlersuche des Tages")}</div>
+{kasten(p["fehler"], "Fehlersuche des Tages")}
+{kasten(p.get("labor"), "Labor & Analytik")}</div>
 <div><div class="kasten"><div class="kk">Station des Tages: {e(station[0])}</div><div class="ki"><p>{e(station[1])}</p><ol class="schritte">{pruef_html}</ol></div></div>
 {kasten(p["material"], "Grundmaterial CuNi2Si / CuSn6")}
 <div class="kasten"><div class="kk">Noch mehr Tipps</div><div class="ki">{weitere}</div></div></div></div>"""]

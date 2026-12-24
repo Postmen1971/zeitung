@@ -1538,6 +1538,678 @@ TIPPS += [
 ]
 
 # Sicherheit beim cyanidischen Gold-Stripper – steht jeden Tag in der Rubrik
+
+# ── 197 Vertiefungs-Tipps (Aziz 24.12.2026: „noch mehr, aber nur wirklich nützliche“) ──
+# Mit Rechenbeispielen, Schnelltests und klaren Entscheidungen, nichts doppelt zu den Tipps oben.
+VERTIEFUNG = [
+    # ── Band & Strom ──
+    ("Band & Strom", "Benetzte Fläche richtig rechnen",
+     "Ein 30 mm breites Vollband hat pro Meter auf beiden Seiten zusammen 6 dm². Sind 40 % ausgestanzt, bleiben nur 3,6 dm². "
+     "Wer mit dem Vollband rechnet, fährt fast die 1,7-fache Stromdichte und wundert sich über Anbrennungen."),
+    ("Band & Strom", "Rechenbeispiel Nickel für die Linie",
+     "12 Zellen mit je 1 m aktiver Länge sind 12 m. Bei 6 m/min bleibt das Band 2 Minuten im Nickel. Bei 5 A/dm² ergibt das "
+     "rund 2 µm (5 × 0,2 µm × 2 min). Eigene Zellenlänge einsetzen, dann passt die Rechnung für euch."),
+    ("Band & Strom", "Das Band selbst ist ein Widerstand",
+     "CuSn6 leitet nur etwa ein Drittel so gut wie CuNi2Si (rund 9 statt 25 MS/m). Bei 30 × 0,2 mm und 50 A fallen auf CuSn6 "
+     "etwa 0,9 V pro Meter ab, auf CuNi2Si etwa 0,3 V. Deshalb braucht CuSn6 bei gleichem Strom mehr Spannung, ohne dass ein "
+     "Fehler vorliegt."),
+    ("Band & Strom", "Dünnes Band kann heiß werden",
+     "50 A in einem CuSn6-Band von 30 × 0,2 mm erzeugen rund 45 Watt Wärme pro Meter. Im Bad ist das egal, an der Luft "
+     "zwischen Kontaktrolle und Bad trocknet die Oberfläche an. Freie Strecke kurz halten und den Strom auf mehr Kontakte "
+     "verteilen."),
+    ("Band & Strom", "Eine ausgefallene Zelle rechnen",
+     "Fällt eine von 12 gleich belasteten Nickelzellen aus, fehlen rund 8 % Schicht. Die übrigen 11 müssten je etwa 9 % mehr "
+     "Strom fahren. Das geht nur, solange sie unter der erlaubten Stromdichte bleiben. Sonst das Band langsamer fahren."),
+    ("Band & Strom", "Tempo 10 % hoch heißt nicht Strom 10 % hoch, wenn das Bad am Limit ist",
+     "Kurz unter der Anbrenngrenze bringt mehr Strom nur Wasserstoff und raue Kanten. Vor jeder Tempoerhöhung prüfen, wie "
+     "weit die am stärksten belastete Zelle noch von ihrer Grenze entfernt ist. Diese eine Zelle bestimmt das Tempo der "
+     "Linie."),
+    ("Band & Strom", "Kontaktwiderstand mit Millivolt finden",
+     "Bei laufendem Strom den Spannungsabfall zwischen Stromschiene und Kontaktrolle messen lassen. 1 Milliohm zu viel macht "
+     "bei 300 A schon 0,3 V und 90 Watt Wärme. Gleiche Messstellen an allen Zellen vergleichen, der Ausreißer ist die "
+     "schlechte Verbindung. Nur durch Elektrofachkraft."),
+    ("Band & Strom", "Spannung hoch oder Spannung runter?",
+     "Höhere Spannung bei gleichem Strom: schlechter Kontakt, passive Anode, kaltes Bad oder zu wenig Leitsalz. Niedrigere "
+     "Spannung bei gleichem Strom: Nebenschluss, Anode zu nah oder Bad zu warm. Die Richtung halbiert die Fehlersuche."),
+    ("Band & Strom", "Band zwischen den Zellen wirkt bipolar",
+     "Haben benachbarte Zellen sehr unterschiedliche Spannungen, kann das Band an einer Stelle kurz zur Anode werden. "
+     "Frisches Nickel wird dort passiv und die nächste Lage haftet schlecht. Zeichen dafür: Nickel blättert von Nickel ab, "
+     "wie Glimmer. Ströme benachbarter Zellen nicht grundlos stark unterschiedlich einstellen."),
+    ("Band & Strom", "Mit Strom ins Edelmetallbad",
+     "Gold und Palladium können sich auf unedlerem Nickel auch ohne Strom abscheiden. Diese Tauchschicht haftet schlecht und "
+     "bringt Nickel ins Bad. Darum muss schon beim Eintauchen Strom anliegen, auch beim Anfahren und beim Spleiß."),
+    ("Band & Strom", "Lichtbogen erkennen",
+     "Kleine Schmelzperlen oder dunkle Punkte mit Krater kommen vom Funken an der Kontaktrolle, nicht vom Bad. Ursache sind "
+     "Druck, Belag oder ein springendes Band. Badkorrekturen helfen dann nicht, sie verschlechtern nur ein gesundes Bad."),
+    ("Band & Strom", "Restlänge auf dem Coil ausrechnen",
+     "Länge in Metern = 0,785 × (D² − d²) ÷ Dicke ÷ 1000, alles in mm. Beispiel: außen 1000, Kern 400, Band 0,2 plus Papier "
+     "0,05 ergibt rund 2640 m. Bei 10 m/min sind das etwa 4,4 Stunden bis zum Wechsel."),
+    ("Band & Strom", "Speicher vor dem Spleiß durchrechnen",
+     "Speicherlänge geteilt durch Bandgeschwindigkeit ist die Zeit für den Spleiß. 30 m bei 10 m/min sind genau 3 Minuten. "
+     "Dauert euer Spleiß länger, vorher das Tempo senken und die Ströme mitnehmen, statt das Band in den Bädern stehen zu "
+     "lassen."),
+    ("Band & Strom", "Bandzug in Newton pro mm²",
+     "Der Zug muss zum Querschnitt passen. 60 N auf 30 × 0,2 mm sind 10 N/mm², auf 30 × 0,1 mm schon 20 N/mm². Bei "
+     "gestanztem Band zählt nur der schmalste Steg, dort steigt die Belastung am schnellsten."),
+    ("Band & Strom", "Rollenabdruck am Abstand erkennen",
+     "Wiederholt sich ein Fehler, Abstand messen und mit dem Rollenumfang vergleichen: 80 mm Durchmesser = 251 mm, 100 mm = "
+     "314 mm, 150 mm = 471 mm, 200 mm = 628 mm. Eine Liste aller Rollendurchmesser an der Anlage spart langes Suchen."),
+    ("Band & Strom", "Zwei Rampen statt einer",
+     "Beim Anfahren erst das Band auf Kriechgang bringen, dann den Strom, dann beides gemeinsam hochfahren. Beim Anhalten "
+     "umgekehrt: gemeinsam herunter, Strom zuletzt aus. So entstehen weder Brandstellen noch stromlose Strecken."),
+    # ── Spülen ──
+    ("Spülen", "Was eine zweite Spülstufe bringt",
+     "Schleppt das Band 1 Liter pro Stunde ein und laufen 100 Liter Wasser zu, verdünnt eine Spüle etwa 100-fach. Zwei "
+     "Stufen im Gegenstrom schaffen mit denselben 100 Litern rund 10.000-fach. Mehr Stufen schlagen immer mehr Wasser."),
+    ("Spülen", "Ausschleppung selbst messen",
+     "Standspüle frisch ansetzen, Volumen und gefahrene Bandfläche notieren, nach einer Schicht das Metall analysieren. "
+     "Metallmenge geteilt durch Badkonzentration und Fläche ergibt die Ausschleppung in Milliliter pro m². Danach sieht man, "
+     "ob neue Abquetschrollen wirklich etwas bringen."),
+    ("Spülen", "Nicht nur den Leitwert der letzten Spüle ansehen",
+     "Der Leitwert zeigt Salze und Säuren, aber keine Öle, Tenside oder organischen Zusätze. Flecken trotz gutem Leitwert? "
+     "Dann die Spülprobe schütteln: Bleibt Schaum stehen, werden Tenside verschleppt."),
+    ("Spülen", "Leitwert ohne Band als Nullpunkt",
+     "Den Leitwert jeder Spüle einmal mit laufendem Wasser, aber ohne Band aufschreiben. Ist dieser Wert schon hoch, liegt "
+     "es am Wasser oder an der Regeneration der VE-Anlage. Steigt er erst mit Band, ist es Verschleppung."),
+    ("Spülen", "Saure Spüle nach alkalischem Reiniger",
+     "Alkalische Filme lassen sich mit reinem Wasser nur zäh abspülen, vor allem in Stanzecken. Eine schwach saure "
+     "Zwischenspüle nach Vorgabe des Lieferanten neutralisiert sie schneller. Niemals im Bereich der cyanidischen Station."),
+    ("Spülen", "Die Innenseite der Stanzkontur spült am schlechtesten",
+     "Umgebogene Laschen und enge Schlitze halten Lösung zurück wie ein Schwamm. Zur Kontrolle ein Stück Band nach der "
+     "letzten Spüle abschneiden, in wenig VE-Wasser legen und den Leitwert messen. Gutes und schlechtes Band unterscheiden "
+     "sich deutlich."),
+    ("Spülen", "Düse von schräg unten",
+     "Sprühwasser senkrecht auf ein gestanztes Band schießt durch die Löcher, ohne die Kanten zu treffen. Düsen leicht gegen "
+     "die Laufrichtung anstellen und beide Seiten versetzt anordnen. So wird der Film vom Band geschoben statt mitgenommen."),
+    ("Spülen", "Standspüle hat ein Verfallsdatum",
+     "Eine Sparspüle sammelt nicht nur Edelmetall, sondern auch Fremdmetalle und Abbauprodukte. Vor der Rückführung ins Bad "
+     "immer auf Kupfer, Nickel und Eisen prüfen. Ist sie belastet, gehört sie in die Rückgewinnung und nicht ins Bad."),
+    ("Spülen", "Spülwasser im Winter",
+     "Kaltes Stadtwasser spült zäher und nimmt Borsäure schlechter auf. Tauchen im Winter weiße Kristalle hinter dem Nickel "
+     "auf, zuerst die Spültemperatur messen und nicht das Nickelbad ändern."),
+    # ── Vorbehandlung ──
+    ("Vorbehandlung", "Fettfrei prüfen nach dem sauren Schritt",
+     "Der Wasserbruchtest direkt nach dem alkalischen Reiniger kann täuschen, weil Tensidreste den Wasserfilm halten. "
+     "Aussagekräftiger ist er nach Spüle und Aktivator. Reißt der Film erst dort auf, war das Band nie wirklich sauber."),
+    ("Vorbehandlung", "Reiniger oder Aktivator schuld?",
+     "Ein Stück Band von Hand gründlich entfetten, ein zweites Stück normal nehmen und beide durch die Linie laufen lassen. "
+     "Haftet nur das handgereinigte Stück, liegt es an der Reinigung. Platzen beide ab, bei Aktivator oder Nickel suchen."),
+    ("Vorbehandlung", "Neues Stanzöl erst im Becherglas testen",
+     "Ein Tropfen des neuen Öls auf ein Blech, einen Tag warten, dann mit dem eigenen Reiniger bei Betriebstemperatur "
+     "reinigen und den Wasserfilm ansehen. Chlorierte, geschwefelte oder silikonhaltige Öle gehen oft viel schwerer herunter "
+     "als das alte."),
+    ("Vorbehandlung", "Silikon ist der Albtraum jeder Haftung",
+     "Silikonspray, manche Handcremes und Dichtmassen hinterlassen einen Film, den normale Reiniger kaum lösen. An der Linie "
+     "und in der Stanzerei silikonfreie Produkte vorschreiben. Typisches Bild: runde Fehlstellen ohne Partikel in der Mitte."),
+    ("Vorbehandlung", "Freie und gesamte Alkalität vergleichen",
+     "Ist die freie Alkalität niedrig, die gesamte aber hoch, hat der Reiniger Öl und Kohlensäure aufgenommen. Nachdosieren "
+     "bringt dann kaum noch etwas. Das Verhältnis der beiden Werte zeigt besser als das Datum, wann ein Neuansatz fällig "
+     "ist."),
+    ("Vorbehandlung", "Abstand Stanzen bis Galvanik",
+     "Stanzöl verharzt mit der Zeit und lässt sich nach Wochen schwerer entfernen als am ersten Tag. Stanzdatum auf den "
+     "Coilzettel schreiben und ältere Coils am Anfang der Schicht prüfen, solange der Reiniger frisch beobachtet wird."),
+    ("Vorbehandlung", "Heißes Alkali und Kupferlegierungen",
+     "Zu lange Kontaktzeit im heißen Reiniger lässt CuNi2Si und CuSn6 anlaufen. Bei Bandstillstand hilft kein Strom mehr. "
+     "Diese Meter markieren und getrennt prüfen, auch wenn sie nach dem Aktivator wieder hell aussehen."),
+    ("Vorbehandlung", "Schmutzige Mitte, saubere Ränder",
+     "Ist die Bandmitte schlechter gereinigt, fehlt meist die Anströmung, weil Düsen verstopft sind oder das Band an einer "
+     "Stütze anliegt. Sind die Ränder schlechter, kommt der Schmutz oft vom Ölfilm auf dem Bad. Das Muster zeigt die Stelle."),
+    # ── U-Cleaner ──
+    ("U-Cleaner", "Folientest vergleichbar machen",
+     "Immer gleiche Folie, gleiche Tiefe, gleiche Zeit, zum Beispiel 30 Sekunden. Folie mit Datum und Position ins "
+     "Schichtbuch kleben. Der Vergleich mit dem letzten Monat zeigt schleichenden Leistungsverlust. Danach Folienreste aus "
+     "dem Bad holen, Aluminium löst sich im alkalischen Reiniger auf."),
+    ("U-Cleaner", "Schatten im Ultraschall",
+     "Führungen, Gitter und Halter zwischen Schwinger und Band werfen einen Schallschatten. Nach jedem Umbau prüfen, ob "
+     "etwas im Weg steht. Ein schlecht gereinigter Längsstreifen, der immer an derselben Stelle liegt, ist das typische "
+     "Zeichen."),
+    ("U-Cleaner", "Ultraschall und dünne Stege",
+     "Feine Laschen können im Ultraschall mitschwingen und sich verbiegen oder ermüden. Bei neuen, filigranen Artikeln Teile "
+     "vor und nach dem U-Cleaner unter der Lupe vergleichen, bevor die ganze Rolle läuft."),
+    ("U-Cleaner", "Tenside bestimmen die Temperatur",
+     "Viele nichtionische Tenside werden oberhalb ihres Trübungspunkts unlöslich und schwimmen auf. Wird der heiße Reiniger "
+     "plötzlich trüb oder fettig, kann er einfach zu warm sein. Nach dem Abkühlen wird er wieder klar."),
+    ("U-Cleaner", "Erst Strömung, dann Schall",
+     "Starke Umwälzung direkt vor dem Schwinger bringt Luftblasen in das Schallfeld und schwächt es. Die Pumpe so führen, "
+     "dass die Lösung ausgetauscht wird, ohne dass Blasen vor den Schwingern ziehen."),
+    ("U-Cleaner", "Ablösen heißt noch nicht abtransportieren",
+     "Ultraschall löst Schmutz vom Band, wegtragen müssen ihn Filter und Überlauf. Kommt das Band sauber aus dem Bad, wird "
+     "aber nach kurzer Zeit fleckig, ist oft die Filtration das Problem und nicht der Schall."),
+    # ── E-Cleaner ──
+    ("E-Cleaner", "Letzter Schritt möglichst anodisch, wenn das Datenblatt es erlaubt",
+     "Kathodisch gelöste Metalle können sich als Schmutzfilm auf dem Band absetzen. Ein kurzer anodischer Abschluss löst "
+     "diesen Film wieder. Bei Kupferlegierungen aber nur kurz, sonst läuft das Band an. Zeit und Strom vom Lieferanten "
+     "festlegen lassen."),
+    ("E-Cleaner", "Wasserstoffmenge ausrechnen",
+     "Pro 1000 Amperestunden entstehen an der Kathode rund 420 Normliter Wasserstoff, in der warmen Halle noch etwas mehr. "
+     "Ab 4 % in der Luft ist das Gemisch zündfähig. Fällt die Absaugung aus, muss deshalb der Gleichrichter aus."),
+    ("E-Cleaner", "Schaumdecke kann knallen",
+     "Eine dichte Schaumdecke auf dem E-Cleaner hält Wasserstoff und Sauerstoff fest. Ein Funke an der Kontaktrolle reicht "
+     "dann für eine Verpuffung. Tenside passend zum E-Cleaner wählen, nie Reiniger aus dem Tauchbad einfüllen."),
+    ("E-Cleaner", "Dunkler Film sofort nach dem E-Cleaner",
+     "Mit weißem, feuchtem Tuch abwischen. Färbt es sich schwarz, liegt loser Belag auf dem Band, oft aus gelösten Metallen "
+     "oder angegriffenem Grundmaterial. Bleibt das Tuch sauber, ist es eher eine feste Oxidschicht und Sache des Aktivators."),
+    ("E-Cleaner", "Strom aus als Test",
+     "Platzt die Schicht ab, einige Meter ohne E-Cleaner-Strom fahren und die Haftung vergleichen. Haftet es ohne Strom "
+     "besser, kommt der Fehler aus dieser Station: falsche Polung, zu viel Strom oder Metalle im Bad. Diese Meter danach "
+     "aussondern."),
+    ("E-Cleaner", "Edelstahl-Elektroden im Blick",
+     "Anodisch betriebene Edelstahlplatten können Eisen und Chrom abgeben, vor allem wenn Chlorid im Bad ist. Raue, dünne "
+     "Platten rechtzeitig tauschen. Chrom ist besonders unangenehm, weil es im Nickel schon in kleinen Mengen Abplatzer "
+     "macht."),
+    ("E-Cleaner", "Reiniger mit hartem Wasser",
+     "Hartes Wasser bindet Bestandteile des Reinigers und bildet einen Belag auf Band und Elektroden. Beim Ansatz und beim "
+     "Nachfüllen die vom Lieferanten verlangte Wasserqualität nehmen. Weißer, fester Belag auf den Platten ist das sichtbare "
+     "Zeichen."),
+    # ── Nickelaktivator ──
+    ("Nickelaktivator", "Nageltest auf Kupfer",
+     "Einen blanken Stahlnagel eine Minute in eine Probe des sauren Aktivators im Becherglas halten. Wird er kupferfarben, "
+     "ist gelöstes Kupfer drin. Das ersetzt keine Analyse, zeigt aber am Wochenende schnell, ob der Aktivator belastet ist. "
+     "Nie den Nagel in die Wanne halten."),
+    ("Nickelaktivator", "Zeit bis zum Nickel ausrechnen",
+     "Liegt zwischen Aktivator und erster Nickelzelle 1 m, sind das bei 10 m/min 6 Sekunden, bei 2 m/min schon 30 Sekunden. "
+     "Langsames Fahren ist hier das größere Risiko. Bei Kriechgang das Band mit VE-Wasser feucht halten."),
+    ("Nickelaktivator", "Erste Nickelzelle hilft mit",
+     "Ein guter Start gelingt mit sofortigem Strom beim Eintauchen und nicht mit einer stromlosen Strecke im Nickelbad. Ist "
+     "die erste Zelle ausgefallen, startet das Band passiv in Zelle zwei. Dann lieber anhalten als weiterfahren."),
+    ("Nickelaktivator", "Fluorid im Aktivator",
+     "Manche Aktivatoren für siliziumhaltige Legierungen enthalten Fluorid. Das greift Titan und Glas an und ist giftig für "
+     "Haut und Knochen. Vor dem Einsatz klären: Materialien der Wanne, passende Handschuhe und Calciumgluconat-Gel "
+     "griffbereit."),
+    ("Nickelaktivator", "Oxidierende Aktivatoren verhalten sich anders",
+     "Aktivatoren mit Persulfat oder Peroxid tragen Metall ab und verbrauchen sich auch ohne Band. Kupfer beschleunigt den "
+     "Zerfall. Behälter nie dicht verschließen, weil Sauerstoff entsteht und sich Druck aufbaut."),
+    ("Nickelaktivator", "Abtrag mit der Waage messen",
+     "Ein sauberes Blech mit bekannter Fläche wiegen, so lange tauchen wie das Band in der Linie, spülen, trocknen, wieder "
+     "wiegen. 1 µm Abtrag sind bei Kupferlegierungen rund 90 mg pro dm². So erkennt man, ob der Aktivator zu schwach oder zu "
+     "scharf ist."),
+    ("Nickelaktivator", "Mehr Säure löst nicht jedes Problem",
+     "Nicht Säuremangel, sondern gelöstes Metall bremst einen alten Aktivator oft. Wird er nach dem Nachschärfen nur für "
+     "wenige Stunden besser, ist Neuansatz billiger als weiter zuzugeben und Ausschuss zu fahren."),
+    # ── Nickel (12 Bäder) ──
+    ("Nickel (12 Bäder)", "Zusatzmenge richtig ausrechnen",
+     "Fehlende Gramm pro Liter × Badvolumen in Litern ÷ 1000 = Kilogramm. Fehlen 5 g/l Borsäure in 1000 Litern, sind das 5 "
+     "kg. Bei Konzentraten durch den Gehalt teilen: 5 g/l Nickel aus einem Konzentrat mit 180 g/l brauchen rund 28 Liter."),
+    ("Nickel (12 Bäder)", "Korrektur in zwei Hälften",
+     "Erst die halbe Menge zugeben, gut umwälzen, neu messen, dann den Rest. Zu viel lässt sich fast nie herausholen, zu "
+     "wenig jederzeit ergänzen. Das gilt besonders für Glanzbildner, Netzmittel und Säure."),
+    ("Nickel (12 Bäder)", "Sulfamat: 5 Grad machen den Unterschied",
+     "Bei Sulfamat-Nickel nimmt die Zersetzung über 60 °C stark zu. Versuche mit pH 4 zeigen von 65 auf 70 °C ungefähr die "
+     "240-fache Geschwindigkeit. Das entstehende Ammonium lässt sich praktisch nicht entfernen. Übertemperatur muss deshalb "
+     "die Heizung sicher abschalten."),
+    ("Nickel (12 Bäder)", "Heizstab ist heißer als das Bad",
+     "Das Thermometer zeigt 55 °C, direkt am Heizer können es viel mehr sein. Ohne Umwälzung zersetzt sich Sulfamat genau "
+     "dort. Heizung mit Pumpe und Füllstand verriegeln: keine Strömung, keine Heizung."),
+    ("Nickel (12 Bäder)", "pH mit Nickelcarbonat anheben",
+     "Zum Anheben des pH eignet sich Nickelcarbonat, weil es kein fremdes Metall einbringt. Es löst sich langsam und gehört "
+     "in einen Rührbehälter mit Filter, nie direkt ins Bad. Natronlauge fällt an der Eintropfstelle Nickelhydroxid aus und "
+     "macht die Schicht rau."),
+    ("Nickel (12 Bäder)", "Blinder pH-Anstieg sagt etwas aus",
+     "Steigt der pH plötzlich schneller als sonst, entsteht mehr Wasserstoff als üblich. Dann zuerst Stromausbeute, "
+     "Temperatur und Stromdichte prüfen und nicht nur Säure zugeben. Der Säureverbrauch pro Amperestunde ist ein guter "
+     "Kennwert."),
+    ("Nickel (12 Bäder)", "Fällt der pH, die Anoden ansehen",
+     "Im normalen Betrieb steigt der pH im Nickelbad. Fällt er, arbeiten Anoden oft nicht mehr löslich, sondern entwickeln "
+     "Sauerstoff. Dabei entsteht Säure. Anodenkörbe füllen, Chlorid oder Bromid messen und Kontakte prüfen."),
+    ("Nickel (12 Bäder)", "Welche Zelle macht den Fehler?",
+     "Zellen einzeln nacheinander stromlos schalten und jeweils ein markiertes Bandstück prüfen. Verschwindet der Fehler bei "
+     "Zelle 7, liegt er dort. Bei 12 Zellen erst Gruppen von 6, dann 3 abschalten: nach vier Versuchen ist die Zelle "
+     "gefunden. Schichtdicke dabei als Ausschuss einplanen."),
+    ("Nickel (12 Bäder)", "Nickel blättert von Nickel",
+     "Liegt unter dem Abplatzer wieder Nickel, war nicht die Vorbehandlung schuld. Der Strom war zwischendurch weg oder "
+     "umgepolt, oder das Band ist zwischen zwei Zellen angetrocknet. Gleichrichter-Protokoll und Kontaktrollen dieser Zellen "
+     "prüfen."),
+    ("Nickel (12 Bäder)", "Dummy bei zwei Stromdichten",
+     "Kupfer geht bevorzugt bei sehr kleiner Stromdichte heraus, oft um 0,2 bis 0,5 A/dm². Zink braucht meist etwas mehr. "
+     "Ein gewelltes Blech bietet beide Bereiche zugleich. Danach mit der Hull-Zelle prüfen, ob die dunkle Zone verschwunden "
+     "ist."),
+    ("Nickel (12 Bäder)", "Dummy bewerten statt nur fahren",
+     "Vor und nach dem Selektivreinigen Kupfer analysieren und die Amperestunden dazuschreiben. Sinkt der Wert nicht, kommt "
+     "weiter Kupfer nach: ein Stück Band in der Wanne, blanke Stromschiene über dem Bad oder schlechte Spüle."),
+    ("Nickel (12 Bäder)", "Stromschiene tropft Kupfer",
+     "Grüne Salze an Kupferschienen über der Wanne fallen irgendwann ins Bad. Schienen beschichten oder abdecken und Beläge "
+     "bei Stillstand trocken abnehmen, nie mit dem Schlauch in die Wanne spülen."),
+    ("Nickel (12 Bäder)", "Chrom ist der heimlichste Feind",
+     "Schon wenige Milligramm sechswertiges Chrom pro Liter können Nickel abplatzen lassen. Es kommt aus geliehenen Pumpen, "
+     "Körben oder Schläuchen, die vorher im Chrombad waren. Fremde Geräte nie ungeprüft ins Nickel hängen."),
+    ("Nickel (12 Bäder)", "Netzmittel passend zur Bewegung",
+     "Für luftbewegte Bäder gibt es andere Netzmittel als für mechanisch bewegte. Das falsche schäumt stark oder wirkt nicht "
+     "gegen Pits. Beim Umbau der Badbewegung immer das Netzmittel mit dem Lieferanten abstimmen."),
+    ("Nickel (12 Bäder)", "Pits oben, Rauigkeit unten",
+     "Knospen auf der nach oben zeigenden Bandseite entstehen durch absinkende Partikel: Filter und Anodensäcke prüfen. Pits "
+     "an nach unten zeigenden Flächen entstehen durch hängende Gasblasen: Anströmung und Netzmittel prüfen."),
+    ("Nickel (12 Bäder)", "Neuen Anodensack auskochen",
+     "Neue Säcke enthalten Schlichte und Appretur, die im Bad Schaum und Pits machen. Vor dem Einsatz nach Vorgabe "
+     "auswaschen, mit VE-Wasser spülen und in verdünnter Badlösung einweichen. Danach erst einhängen."),
+    ("Nickel (12 Bäder)", "Korb nicht nur oben füllen",
+     "Nickelpellets verkeilen sich und bilden Hohlräume, die von oben nicht zu sehen sind. Körbe beim Nachfüllen mit einem "
+     "Kunststoffstab vorsichtig verdichten. Ein Loch im Korb zeigt sich als dünner Streifen auf gleicher Bandhöhe."),
+    ("Nickel (12 Bäder)", "Titankorb ohne Nickel ist in Gefahr",
+     "Ist der Korb leer, geht der Strom über das blanke Titan. Das isoliert erst und kann bei hoher Spannung durchbrechen "
+     "und sich auflösen. Steigende Spannung bei leeren Körben also nie mit mehr Volt überfahren."),
+    ("Nickel (12 Bäder)", "Biegedehnung ausrechnen",
+     "Dehnung außen = Dicke ÷ (2 × Innenradius + Dicke). Biegt der Kunde 0,2 mm Band um einen Radius von 0,2 mm, sind das 33 "
+     "%. Glanznickel reißt da fast sicher. Bei engen Radien duktiles Nickel wählen und die Biegung schon beim Muster "
+     "nachstellen."),
+    ("Nickel (12 Bäder)", "Riss bis ins Grundmaterial?",
+     "Nach der Biegeprobe unter dem Mikroskop schauen: Sieht man in den Rissen Kupferrot, geht der Riss durchs Nickel, und "
+     "dort beginnt später die Korrosion. Feine Risse nur in der Deckschicht sind anders zu bewerten. Kundengrenze gilt."),
+    ("Nickel (12 Bäder)", "Schwefel im Nickel und Wärme",
+     "Glanzbildner bauen Schwefel in die Schicht ein. Beim starken Erwärmen kann solches Nickel spröde werden. Für Bänder, "
+     "die geschweißt, reflowt oder heiß eingesetzt werden, schwefelarmes Mattnickel mit dem Kunden klären."),
+    ("Nickel (12 Bäder)", "Aktivkohle hat eine Aufnahmegrenze",
+     "Bleibt eine Kohlepatrone zu lange im Kreislauf, nimmt sie nichts mehr auf und kann feinen Kohlestaub abgeben. "
+     "Einsatzdatum auf das Gehäuse schreiben und immer eine feine Filterstufe dahinter setzen."),
+    ("Nickel (12 Bäder)", "Badvolumen nach Verschlammung neu bestimmen",
+     "Schlamm, Einbauten und falscher Füllstand machen das echte Volumen kleiner als auf dem Schild. Bei bekannter Zugabe "
+     "den Anstieg messen: 5 kg Salz, Anstieg 6 g/l, dann sind es rund 830 Liter. Genau diese Zahl für Dosierungen nehmen."),
+    # ── Palladium-Strike ──
+    ("Palladium-Strike", "Strike heißt wenig Metall und viel Strom",
+     "Ein Strike hat bewusst wenig Palladium, damit das Nickel nicht ohne Strom überzogen wird. Beim Wiederansatz deshalb "
+     "nie einfach das Hauptbad einfüllen. Metallgehalt und Zeit aus dem Datenblatt nehmen."),
+    ("Palladium-Strike", "Wann der Strike wieder an sollte",
+     "Vorher Grenzen festlegen: zum Beispiel ein Abplatzer bei der Biegeprobe, ein neuer Artikel mit engem Biegeradius oder "
+     "ein längerer Weg nach dem Nickel. Dann entscheidet nicht jede Schicht anders."),
+    ("Palladium-Strike", "Leere Strike-Wanne als Falle",
+     "Läuft das Band durch eine abgeschaltete, leere Station, trocknet Nickel dort an der Luft an und wird passiv. "
+     "Feuchthalten mit VE-Wasser oder schwach sauer nach Vorgabe. Diese Strecke in Sekunden ausrechnen und im Schichtbuch "
+     "vermerken."),
+    # ── Palladium ──
+    ("Palladium", "Palladium in Gramm rechnen",
+     "1 Amperestunde scheidet bei voller Ausbeute knapp 2 g Palladium ab. 1 µm auf 1 m² sind 12 g. Mit beiden Zahlen lässt "
+     "sich in einer Minute prüfen, ob Dosierung, Strom und gemessene Schicht zusammenpassen."),
+    ("Palladium", "Faustregel Palladium: knapp 0,3 µm pro Minute",
+     "Bei 1 A/dm² und voller Ausbeute wachsen rund 0,28 µm pro Minute. Liegt der Messwert deutlich darunter, geht Strom in "
+     "Wasserstoff. Der steckt dann auch in der Schicht und macht Risse wahrscheinlicher."),
+    ("Palladium", "Risse erst nach Stunden",
+     "Palladium nimmt Wasserstoff auf und gibt ihn später wieder ab. Dabei schrumpft die Schicht. Biegeprobe und Mikroskop "
+     "deshalb nicht nur direkt nach der Linie, sondern bei neuen Einstellungen auch am nächsten Tag machen."),
+    ("Palladium", "Kupfer und Ammoniak vertragen sich nicht",
+     "Ammoniakalische Bäder lösen Kupfer. Offene Stellen im Nickel, blanke Schnittkanten oder ein stehendes Band bringen "
+     "dort Kupfer ins Palladium. Bei Bandstillstand Band herausheben oder Wanne ablassen, wie die Betriebsanweisung es "
+     "vorgibt."),
+    ("Palladium", "Chlorid wandert ins Palladium",
+     "Viele Palladiumbäder vertragen fremde Salze nur begrenzt. Nach Wechsel des Aktivators oder des Ammoniaksalzes darauf "
+     "achten, ob sich Farbe oder Spannung der Schicht ändern. Den Wechsel mit Datum ins Schichtbuch schreiben."),
+    ("Palladium", "Kristalle am Beckenrand sind bares Geld",
+     "Salzkrusten an Palladiumwannen, Pumpen und Anoden enthalten Edelmetall. Mit wenig VE-Wasser lösen und in den "
+     "Edelmetallkreislauf geben, nie mit dem Schlauch in den Boden spülen."),
+    ("Palladium", "PdNi-Dicke hängt an der Legierung",
+     "Das XRF rechnet mit einer angenommenen Dichte. Verschiebt sich der Nickelanteil, stimmt auch die angezeigte Dicke "
+     "nicht mehr. Bei PdNi immer Dicke und Zusammensetzung zusammen messen und dokumentieren."),
+    ("Palladium", "Nickel unter PdNi misst sich schwer",
+     "Das XRF sieht Nickel aus der Legierung und aus der Sperrschicht zugleich. Ohne passendes Messprogramm werden beide "
+     "Schichten falsch verteilt. Einmal pro Artikel mit einem Querschliff gegenprüfen."),
+    ("Palladium", "Gelöster Filter statt gelöstes Problem",
+     "Ammoniakalische Bäder greifen manche Kleber und Kunststoffe von Filterkerzen an. Das gibt organische Verunreinigung "
+     "ohne sichtbaren Grund. Nur Filter mit Freigabe für das Bad verwenden und neue Kerzen vorspülen."),
+    # ── Goldaktivator ──
+    ("Goldaktivator", "Test mit und ohne Verzögerung",
+     "Ein Muster normal fahren, ein zweites nach dem Goldaktivator bewusst eine Minute an der Luft lassen. Platzt nur das "
+     "zweite ab, ist die Zeit bis zum Gold kritisch. So kennt ihr die echte Reserve bei Bandstillstand."),
+    ("Goldaktivator", "Nickel im Goldaktivator verfolgen",
+     "Ist die Palladiumschicht löchrig oder zu dünn, löst der Aktivator Nickel darunter heraus. Steigt der Nickelgehalt "
+     "schneller als sonst, ist das ein Hinweis auf ein Problem beim Palladium, nicht beim Aktivator."),
+    ("Goldaktivator", "Cyanid ist in der Nähe",
+     "Der Goldaktivator ist sauer, das Goldbad enthält Goldcyanid und der Stripper Cyanid. Eimer, Pumpen, Schläuche und "
+     "Messbecher müssen je Bereich fest zugeordnet und farblich markiert sein. Ein vertauschter Eimer kann Blausäure "
+     "freisetzen."),
+    ("Goldaktivator", "Metallfreie Säure verwenden",
+     "Billige technische Säure kann Eisen, Blei oder Kupfer mitbringen. Vor dem Goldbad lohnt sich die reinere Qualität. Die "
+     "Mehrkosten sind klein gegen eine Reinigung des Goldbads."),
+    # ── Gold ──
+    ("Gold", "Gold in Gramm ausrechnen",
+     "1 µm Gold auf 1 m² sind rund 19 g. 0,1 µm zu viel auf einem 10 mm breiten Streifen über 1000 m kosten also etwa 19 g "
+     "Gold. Diese Rechnung mit dem Tagespreis neben das Messgerät hängen."),
+    ("Gold", "Streuung kostet mehr als der Mittelwert",
+     "Wer 0,8 µm Mindestdicke garantiert und ±0,15 µm streut, muss im Mittel 0,95 µm fahren. Mit ±0,05 µm reichen 0,85 µm. "
+     "Das spart rund 10 % Gold, ohne eine einzige Stelle zu dünn zu machen."),
+    ("Gold", "Stromausbeute beim Gold selbst bestimmen",
+     "Blech wiegen, mit bekanntem Strom und bekannter Zeit vergolden, wieder wiegen. 1 Amperestunde ergäbe bei 100 % etwa "
+     "7,35 g Gold. Kommen 2,6 g heraus, sind es 35 %. Monatlich gemacht zeigt der Wert früh, wenn das Bad altert."),
+    ("Gold", "Goldsalz richtig umrechnen",
+     "Kaliumgoldcyanid enthält rund 68 % Gold. Für 100 g Gold im Bad braucht man also etwa 146 g Salz. Immer das Zertifikat "
+     "der Charge nehmen und zu zweit abwiegen und unterschreiben."),
+    ("Gold", "Ausbeute fällt über Tage, erholt sich nach Pause",
+     "Steigt der nötige Strom über Tage, obwohl Gold, Kobalt, pH und Temperatur stimmen, und ist nach einem Ruhetag alles "
+     "wieder gut, kann gelöstes Gas oder Goldbelag auf den Anoden mitspielen. Anoden ansehen und den Verlauf notieren, bevor "
+     "man Chemie zugibt."),
+    ("Gold", "Kobalt: zwei Zahlen gehören zusammen",
+     "Steigt der pH, wird meist weniger Kobalt eingebaut und die Schicht weicher. Nur Kobalt nachzudosieren überdeckt das. "
+     "Bei falscher Härte erst pH messen, dann Kobalt analysieren, dann entscheiden."),
+    ("Gold", "Blei macht Gold schlecht, schon in Spuren",
+     "Kleine Mengen Blei stören die Abscheidung bei niedriger Stromdichte und machen das Gold dunkel. Quellen sind Bleilot, "
+     "alte Rohre, Messingteile und unreine Säure. Bei dunklen, stromschwachen Bereichen Blei mit analysieren lassen."),
+    ("Gold", "Goldspritzer außerhalb der Zone messen",
+     "Mit dem XRF gezielt auch dort messen, wo kein Gold sein soll. 0,03 µm auf der großen Restfläche können mehr Gold "
+     "verbrauchen als die Kontaktzone selbst. Das ist oft der schnellste Weg zum Sparen."),
+    ("Gold", "Maske und Dichtung nach Metern tauschen",
+     "Eine verschlissene Maske macht den Goldrand unscharf, bevor man sie undicht sieht. Randbreite über die gelaufenen "
+     "Meter auftragen. Daraus ergibt sich der richtige Tauschzeitpunkt, statt auf den ersten Ausschuss zu warten."),
+    ("Gold", "Anoden trocken lagern reicht nicht",
+     "Platiniertes Titan verliert seine Schicht durch Kratzer, falsche Polung und Fluorid. Vor dem Einbau unter der Lupe "
+     "ansehen. Graue, matte Stellen sind blankes Titan und leiten kaum noch."),
+    ("Gold", "Farbe unter gleichem Licht vergleichen",
+     "Goldfarbe wirkt unter Hallenlicht anders als im Büro. Grenzmuster in dunkler Schachtel aufheben und immer unter "
+     "derselben Lampe vergleichen. Muster einmal im Jahr erneuern, weil auch sie sich verändern."),
+    ("Gold", "Gold löst sich im Zinn",
+     "Beim Löten geht Gold ins Lot über. Wird der Goldanteil in der Lötstelle zu hoch, wird sie spröde. Als grobe Grenze "
+     "gelten 3 Gewichtsprozent. Soll eine vergoldete Zone gelötet werden, muss das Gold dort dünn sein. Mit dem Kunden "
+     "klären."),
+    ("Gold", "Goldfilter nicht wegwerfen",
+     "Filterkerzen, Wischtücher, Handschuhe und Harze aus dem Goldbereich enthalten messbar Gold. Getrennt sammeln, "
+     "beschriften und in die Scheideanstalt geben. Behälter mit cyanidhaltigem Material nie mit saurem Abfall mischen."),
+    # ── Gold-Stripper ──
+    ("Gold-Stripper", "Nickel als Warnzeichen im Stripper",
+     "Steigt der Nickel- oder Kupfergehalt im Stripper, wird die Unterschicht angegriffen. Dann sind Zeit, Temperatur oder "
+     "Strom zu hoch. Nickel und Gold gemeinsam analysieren, das Verhältnis sagt mehr als der Goldwert allein."),
+    ("Gold-Stripper", "Strippzeit bei Tempoänderung",
+     "Läuft das Band langsamer, bleibt es länger im Stripper und die Unterschicht leidet. Läuft es schneller, bleibt Gold "
+     "stehen. Die Station muss in jede Rezeptänderung mit eingerechnet werden."),
+    ("Gold-Stripper", "Zone vor und nach dem Strippen messen",
+     "Mit dem XRF an derselben Stelle vor und nach dem Stripper messen. Die Differenz ist die Stripprate. Fällt sie, nähert "
+     "sich die Lösung dem Wechsel. Zugleich sieht man, ob die Kontaktzone unbeabsichtigt Gold verliert."),
+    ("Gold-Stripper", "Blausäure warnt nicht verlässlich",
+     "Den Geruch nach Bittermandel können viele Menschen nicht wahrnehmen, er taugt nicht als Warnung. Es zählt nur das "
+     "Gaswarngerät. Bei Alarm: sofort raus, andere warnen, Notruf, niemals allein zurückgehen."),
+    ("Gold-Stripper", "Erste Hilfe ohne Selbstgefährdung",
+     "Verletzte nur mit passendem Atemschutz bergen. Keine Mund-zu-Mund-Beatmung, benetzte Kleidung ausziehen, Haut mit viel "
+     "Wasser spülen. Beim Notruf sofort Cyanid sagen, damit der Rettungsdienst das Gegenmittel mitbringt. Vorgehen mit dem "
+     "Betriebsarzt festlegen."),
+    ("Gold-Stripper", "pH-Messgerät überwacht die Gefahr",
+     "Unterhalb von etwa pH 10 bis 11 geht Cyanid zunehmend als Blausäure in die Luft. Deshalb muss der Bereich stark "
+     "alkalisch bleiben. Fällt der pH, ist das ein Alarm und keine normale Badkorrektur. Betriebsanweisung befolgen und "
+     "Vorgesetzte holen."),
+    ("Gold-Stripper", "Entgiftung nur nach festem Ablauf",
+     "Bei der Entgiftung mit Chlorbleichlauge kann giftiges Chlorcyan entstehen, wenn der pH zu niedrig ist. Darum sind pH- "
+     "Überwachung und richtige Reihenfolge Pflicht. Niemals von Hand abkürzen."),
+    # ── Zinnaktivator ──
+    ("Zinnaktivator", "Nickel nach Lagerung ist schwieriger",
+     "Wurde vernickeltes Band zwischengelagert, ist die Oxidschicht dicker als im direkten Durchlauf. Für solches Band ein "
+     "eigenes Rezept mit Biege- und Löttest festlegen, statt den normalen Aktivator stärker zu machen."),
+    ("Zinnaktivator", "Test auf passives Nickel",
+     "Lässt sich verzinntes Band beim Löten stellenweise gut benetzen und zieht sich das Lot wieder zurück, war das Nickel "
+     "darunter passiv. Das Zinn sieht dabei völlig normal aus. Ursache also vor dem Zinnbad suchen."),
+    ("Zinnaktivator", "Säuretropfen aus dem Goldbereich",
+     "Der Zinnaktivator sitzt hinter der cyanidischen Station. Hier muss die Trennung durch Spülen, Spritzschutz und "
+     "getrennte Absaugung und Abläufe jeden Tag stimmen. Ein verstopfter Ablauf reicht, damit sich beides mischt."),
+    ("Zinnaktivator", "Rückstrom beim Umpumpen vermeiden",
+     "Beim Ansetzen eines Aktivators hängt oft ein Schlauch in der Lösung. Fällt der Druck, kann er zurücksaugen. Freien "
+     "Auslauf über dem Badspiegel lassen oder Rückflussverhinderer einbauen."),
+    # ── Zinn ──
+    ("Zinn", "Zinn in Gramm rechnen",
+     "1 Amperestunde ergibt bei voller Ausbeute etwa 2,2 g Zinn. 1 µm auf 1 m² sind 7,3 g. Verbrauchen die Anoden deutlich "
+     "mehr als das Band aufnimmt, geht Zinn über Ausschleppung und Schlamm verloren."),
+    ("Zinn", "Gesamtzinn und Zinn(II) unterscheiden",
+     "Eine Titration erfasst oft nur Zinn(II). Den Gesamtgehalt liefert zum Beispiel die AAS oder das XRF. Die Differenz ist "
+     "Zinn(IV), also verlorenes Metall und künftiger Schlamm. Wächst sie, kommt irgendwo Luft hinein."),
+    ("Zinn", "Luft kommt meist von der Pumpe",
+     "Zieht die Pumpe des Zinnbads über Dichtung oder Wirbel Luft, oxidiert das Bad rund um die Uhr. Rücklauf unter dem "
+     "Badspiegel enden lassen und nie frei hineinplätschern lassen. Das spart oft mehr Zinn als jedes Antioxidans."),
+    ("Zinn", "Zinnanoden im Stillstand schwarz",
+     "Ist Kupfer im Bad, scheidet es sich ohne Strom auf den Zinnanoden als dunkler Film ab. Schwarze Anoden am Montag sind "
+     "also ein Hinweis auf Kupfer. Anoden reinigen, Bad analysieren und die Quelle suchen."),
+    ("Zinn", "Stromloses Zinnbad greift Kupfer an",
+     "Steht Band ohne Strom im Zinnbad, lösen sich an offenen Stellen Kupfer und Nickel. Diese Meter sind schlecht lötbar "
+     "und das Bad nimmt Fremdmetall auf. Beim Stillstand Band herausfahren oder den vorgegebenen Haltestrom nutzen."),
+    ("Zinn", "Mattzinn richtig messen",
+     "Raues Mattzinn streut beim XRF von Punkt zu Punkt mehr als glattes Gold. Einzelwerte sagen wenig. Mindestens fünf "
+     "Punkte pro Stelle mitteln und die Streuung mit aufschreiben."),
+    ("Zinn", "Kohlenstoff im Zinn verrät Whisker- und Lötprobleme",
+     "Viel eingebaute Organik macht Zinn härter, spannungsreicher und schlechter lötbar. Nach langer Badlaufzeit den "
+     "Kohlenstoff der Schicht im Labor bestimmen lassen, nicht nur das Bad. Fragt den Lieferanten nach seinem Grenzwert."),
+    ("Zinn", "Zinnpest oder nur Oxid?",
+     "Grauer Zinnstaub nach kalter Lagerung wird gern Zinnpest genannt. Bei dünnen Schichten ist es fast immer Abrieb, Oxid "
+     "oder Feuchte. Erst wischen und unter dem Mikroskop ansehen, dann die Lagerung prüfen."),
+    ("Zinn", "Druck macht Whisker",
+     "Whisker wachsen bevorzugt dort, wo Zinn unter Druck steht: Biegungen, Klemmstellen, Kratzer. Beim Prüfen nach Lagerung "
+     "deshalb genau diese Stellen ansehen und nicht die glatte Fläche."),
+    ("Zinn", "Steckkraft hängt an der freien Zinndicke",
+     "Dickes weiches Zinn erhöht die Steckkraft, zu dünnes verschlechtert die Lötbarkeit. Klagt der Kunde über schwergängige "
+     "Stecker, Zinndicke und Glanzgrad der letzten Chargen vergleichen, bevor man das Bad ändert."),
+    ("Zinn", "Zinn wächst mit dem Nickel zusammen",
+     "Auch auf Nickel bildet sich mit Zeit und Wärme eine Zwischenschicht, nur langsamer als auf Kupfer. Nach langer heißer "
+     "Lagerung bleibt deshalb weniger lötbares Zinn übrig, als das XRF insgesamt anzeigt."),
+    ("Zinn", "Tensidreste machen gelbes Zinn",
+     "Verfärbt sich Zinn erst im Trockner oder beim Kunden im Ofen gelblich, sind es oft Badreste. Ein Muster zusätzlich in "
+     "warmem VE-Wasser spülen, beide erwärmen und vergleichen. Bleibt das gespülte hell, ist es die Endspüle."),
+    # ── Sicherheit ──
+    ("Sicherheit", "Chlorbleichlauge und Säure ergeben Chlorgas",
+     "Bleichlauge aus der Entgiftung, manche Sanitärreiniger und jede Säure müssen streng getrennt bleiben. Auch Lappen und "
+     "Eimer nicht gemischt verwenden. Bei stechendem Geruch nicht nachsehen, sondern raus und Alarm geben."),
+    ("Sicherheit", "Fluoride brauchen eigenes Gel",
+     "Kontakt mit Flusssäure oder sauren Fluoriden tut anfangs oft kaum weh und zerstört trotzdem tiefes Gewebe. Sofort "
+     "spülen, Calciumgluconat-Gel auftragen und zum Arzt, auch bei kleinen Flecken. Vorher klären, ob ein Produkt an der "
+     "Linie Fluorid enthält."),
+    ("Sicherheit", "Nickel nicht einatmen",
+     "Lösliche Nickelsalze können beim Einatmen Krebs erzeugen. Sprühnebel über den Bädern und Staub beim Einwiegen sind "
+     "deshalb das eigentliche Risiko. Absaugung an, beim Umgang mit Pulver passender Atemschutz, trockene Krusten feucht "
+     "aufnehmen statt fegen."),
+    ("Sicherheit", "Borsäure staubarm zugeben",
+     "Borsäure gilt als fortpflanzungsgefährdend. Beim Zugeben Staub vermeiden, Handschuhe und Atemschutz nach "
+     "Betriebsanweisung tragen. Schwangere dürfen solche Arbeiten nicht machen und sollten früh Bescheid geben."),
+    ("Sicherheit", "Handschuh hat eine Durchbruchzeit",
+     "Auch ein dichter Handschuh lässt Chemie nach einer bestimmten Zeit durch. Diese Zeit steht beim Hersteller für jede "
+     "Chemikalie. Dünne Einweghandschuhe sind Spritzschutz: nach dem Spritzer sofort wechseln."),
+    ("Sicherheit", "Feste Farbe für jeden Eimer",
+     "Für Cyanid, Säure, Lauge und Edelmetall je eine feste Farbe für Eimer, Pumpe, Schlauch und Trichter. Farbcode als Bild "
+     "an jede Station hängen. So passieren Verwechslungen auch nachts und bei neuen Kollegen nicht."),
+    ("Sicherheit", "Erst freischalten, dann greifen",
+     "Beim Reinigen von Kontaktrollen und Einfädeln reicht Strom aus am Bedienpult nicht. Gleichrichter und Antrieb gegen "
+     "Wiedereinschalten sichern, am besten mit eigenem Schloss. Nur wer das Schloss angebracht hat, nimmt es ab."),
+    ("Sicherheit", "Wasser im Schuh ist ein Notfall",
+     "Läuft Säure oder Lauge in Stiefel oder Handschuh, brennt es oft erst spät. Sofort ausziehen und mindestens 10 Minuten "
+     "spülen, dann Arzt oder Ersthelfer. Hosenbeine über den Stiefeln tragen, nicht darin."),
+    ("Sicherheit", "Schnittgefahr am laufenden Band",
+     "Dünnes Band schneidet wie ein Messer, besonders an Spaltkanten und am Coilanfang. Schnittschutzhandschuhe beim Umgang "
+     "mit trockenem Band, aber niemals in der Nähe drehender Rollen, wo sie eingezogen werden können."),
+    ("Sicherheit", "Umreifungsband unter Spannung",
+     "Beim Öffnen springt das Coil auf. Seitlich stehen, Schutzbrille tragen, das äußere Bandende vorher sichern und erst "
+     "dann schneiden. Schmale, hohe Coils zusätzlich gegen Kippen sichern."),
+    # ── Qualität ──
+    ("Qualität", "Messunsicherheit gehört zur Grenze",
+     "Verlangt der Kunde mindestens 0,8 µm und streut das Messgerät ±0,03 µm, ist ein Messwert von 0,81 µm noch kein "
+     "sicheres Gut. Interne Eingriffsgrenze festlegen, die diese Unsicherheit schon enthält."),
+    ("Qualität", "Cpk in einem Satz",
+     "Abstand vom Mittelwert zur nächsten Grenze geteilt durch drei Standardabweichungen. Mittel 1,0 µm, Grenze 0,8 µm, "
+     "Standardabweichung 0,04 µm ergibt 1,67. Unter 1,33 lieber erst die Streuung senken, bevor man dicker beschichtet."),
+    ("Qualität", "Eingreifen nach Regeln",
+     "Sieben Werte hintereinander auf einer Seite des Mittelwerts oder sieben Werte, die stetig steigen, sind kein Zufall. "
+     "Dann nach der Ursache suchen, auch wenn alles noch in der Toleranz liegt."),
+    ("Qualität", "Muster von Anfang, Mitte und Ende",
+     "Nur der Coilanfang sagt nichts über Drift im Lauf. Je ein Stück von Anfang, Mitte und Ende aufheben und mit "
+     "Meterangabe beschriften. Bei einer Reklamation lässt sich der betroffene Bereich eng eingrenzen."),
+    ("Qualität", "Zwei Leute messen dasselbe Teil",
+     "Einmal im Quartal messen zwei Kollegen dieselben zehn Teile, ohne die Werte des anderen zu sehen. Weichen sie stärker "
+     "ab als ein Zehntel der Toleranz, liegt das Problem beim Messen und nicht im Bad."),
+    ("Qualität", "Fehlerstelle am Coil markieren",
+     "Ein Fähnchen am Coilrand mit Meterzahl und Fehlerart spart dem Nächsten das Umspulen. Beim Kunden darf kein "
+     "ungekennzeichneter Spleiß ankommen, wenn er im Stanz- oder Montageautomaten Schaden macht."),
+    ("Qualität", "Reaktionsplan neben den Prüfplan",
+     "Ein Prüfplan sagt, was gemessen wird. Der Reaktionsplan sagt, was bei einer Abweichung passiert: Band sperren ab "
+     "letzter guter Messung, wen anrufen, was prüfen. Eine halbe Seite pro Station genügt."),
+    # ── Grundmaterial ──
+    ("Grundmaterial", "CuNi2Si verfälscht die Nickelmessung",
+     "Im Grundmaterial stecken rund 2 % Nickel, die das XRF mitsieht. Deshalb unbeschichtetes Band derselben Legierung als "
+     "Grundwert einmessen. Mit reinem Kupfer als Grundwert wird die Nickelschicht zu dick angezeigt."),
+    ("Grundmaterial", "CuSn6 verfälscht die Zinnmessung",
+     "CuSn6 enthält rund 6 % Zinn. Bei dünnen Zinnschichten wird dieses Signal leicht der Schicht zugerechnet. Je Legierung "
+     "ein eigenes Messprogramm anlegen und beim Materialwechsel wirklich umschalten."),
+    ("Grundmaterial", "Schwarzer Belag nach dem Beizen von CuNi2Si",
+     "Die Beize löst Kupfer schneller als die feinen Nickelsilizid-Teilchen. Die bleiben als dunkler, wischbarer Belag "
+     "zurück, und darauf haftet Nickel schlecht. Wischtest mit weißem Tuch machen. Länger beizen macht es oft schlimmer, "
+     "eine passende Nachbehandlung hilft."),
+    ("Grundmaterial", "Materialverwechslung schnell erkennen",
+     "CuSn6 leitet Strom viel schlechter als CuNi2Si. Mit einem Wirbelstrom-Leitfähigkeitsmesser sind etwa 9 gegen rund 25 "
+     "MS/m sofort zu unterscheiden, bei dünnem Band Mindestdicke des Geräts beachten. Das XRF sieht den Unterschied am Zinn."),
+    ("Grundmaterial", "Rückwärts vom Fehler zum Coil",
+     "Tritt ein Haftungsfehler nur bei einem Coil auf, zuerst Rohband desselben Coils unbeschichtet sichern. Ohne dieses "
+     "Stück kann weder der Bandhersteller noch ein Labor die Ursache klären. Mindestens einen Meter trocken verpacken."),
+    ("Grundmaterial", "Klebebandtest am Rohband",
+     "Klaren Klebestreifen auf das rohe Band drücken, abziehen und auf weißes Papier kleben. Graue oder schwarze Spuren "
+     "zeigen Walzabrieb, Oxid oder Staub, bevor das Material überhaupt in der Linie ist."),
+    ("Grundmaterial", "Walzrichtung bei der Biegeprobe",
+     "Parallel zur Walzrichtung gebogen reißt Band leichter als quer dazu. Biegeproben immer mit Angabe der Richtung "
+     "dokumentieren. Sonst vergleicht man zwei Coils, die in Wahrheit gleich gut sind."),
+    ("Grundmaterial", "Wärme löst Federkraft",
+     "Phosphorbronze verliert bei dauerhaft über etwa 100 °C spürbar Federspannung, CuNi2Si hält mehr aus. Beim Trocknen "
+     "kurze Zeiten einhalten und bei Stillstand Trockner abschalten, damit nicht einzelne Meter weich werden."),
+    # ── Fehlersuche ──
+    ("Fehlersuche", "Fünf Fragen vor der ersten Änderung",
+     "Seit wann? Welche Artikel? Welche Bandseite und Position? Dauernd oder in Abständen? Was wurde vorher geändert? Wer "
+     "diese fünf Antworten aufschreibt, findet die Station meistens, bevor die erste Chemie zugegeben wird."),
+    ("Fehlersuche", "Fehler mit Stopp-Muster einfrieren",
+     "Band anhalten, an jeder Station mit wasserfestem Stift markieren, wieder anfahren und die markierten Stücke "
+     "nebeneinanderlegen. Man sieht genau, nach welcher Station der Fehler zum ersten Mal auftritt."),
+    ("Fehlersuche", "Abplatzer von beiden Seiten ansehen",
+     "Nicht nur das Band prüfen, sondern auch die Unterseite des abgelösten Stücks. Kupferfarben unten: Riss im "
+     "Grundmaterial oder Oxid. Metallisch blank: oft fehlende Aktivierung. Dunkel: Belag aus der Vorbehandlung."),
+    ("Fehlersuche", "Magnet trennt Nickel von Rest",
+     "Ein abgelöstes Schichtstück mit dem Magneten prüfen. Wird es angezogen, ist Nickel dabei und die Trennung liegt unter "
+     "oder im Nickel. Wird es nicht angezogen, hat sich nur Palladium, Gold oder Zinn gelöst. Dauert fünf Sekunden."),
+    ("Fehlersuche", "Becherglas gegen Linie",
+     "Frisches Bad vom Lieferanten im Becherglas mit eurem Band beschichten und daneben euer Bad mit demselben Band. Ist nur "
+     "euer Bad schlecht, liegt es an der Chemie. Sind beide schlecht, liegt es an Band oder Vorbehandlung."),
+    ("Fehlersuche", "Fleck wischen, spülen, erwärmen",
+     "Geht der Fleck mit VE-Wasser weg, ist es Salz aus der Spüle. Geht er nur mit Alkohol weg, ist es Organik. Bleibt er, "
+     "ist er in der Schicht oder darunter. Diese Reihenfolge klärt die meisten Fleckenfälle ohne Labor."),
+    ("Fehlersuche", "Punkt mit oder ohne Kern",
+     "Unter dem Mikroskop: Krater mit glattem Boden kommt von einer Gasblase, Krater mit Fremdkörper von Schmutz, Hügel von "
+     "einem eingebauten Partikel. Erst danach entscheiden, ob Netzmittel oder Filter dran ist."),
+    ("Fehlersuche", "Pause bringt Besserung?",
+     "Ist der Fehler nach dem Wochenende weg und kommt nach Stunden wieder, hängt er am Betrieb: Temperatur, Gasblasen, "
+     "Filterdruck. Ist er direkt am Montag da und verschwindet dann, hängt er am Stillstand: Bodensatz, Belag, abgekühltes "
+     "Bad."),
+    ("Fehlersuche", "Fehler wandert mit oder bleibt stehen",
+     "Zwei Gleichrichter oder zwei Kontaktrollen tauschen. Wandert der Fehler mit, ist das Bauteil schuld. Bleibt er an der "
+     "Zelle, liegt es an Bad, Anode oder Strömung. Ein Tausch ersetzt lange Diskussionen."),
+    ("Fehlersuche", "Dünn an einer Stelle, dick an der anderen",
+     "Stimmt der Mittelwert, ist die Strommenge richtig und nur die Verteilung falsch: Blende, Anode, Bandlage. Ist überall "
+     "gleich viel zu wenig, fehlt Strom, Zeit oder Ausbeute. Diese Trennung zuerst machen."),
+    ("Fehlersuche", "Haftung schlecht nur nach Tempowechsel",
+     "Läuft das Band langsam, wächst die Zeit an der Luft. Läuft es schnell, fehlt Zeit in Reiniger und Aktivator. Beide "
+     "Richtungen als Muster fahren, dann ist klar, welche Seite des Fensters zu eng ist."),
+    ("Fehlersuche", "Rauigkeit mit Filterpapier beweisen",
+     "Einen Liter Badprobe durch weißes Filterpapier laufen lassen und trocknen. Schwarze Körnchen sind meist Anodenschlamm "
+     "oder Kohle, magnetische sind Eisen oder Nickel, weiße oft Borsäure oder Kalk. Papier mit Datum aufheben."),
+    ("Fehlersuche", "Fehlermeldung vom Kunden übersetzen",
+     "Der Kunde schreibt „Schicht löst sich“, gemeint ist vielleicht Abrieb oder ein Fleck. Vor der Suche immer Foto, Teile "
+     "und Chargennummer anfordern und fragen, was vorher damit gemacht wurde: gestanzt, gebogen, gelötet, gelagert?"),
+    ("Fehlersuche", "Wenn zwei Werte gleichzeitig weglaufen",
+     "Sinken alle Konzentrationen im gleichen Verhältnis, ist Wasser ins Bad gekommen. Steigen alle, ist Wasser verdunstet. "
+     "Fällt nur ein Wert, wird genau dieser Stoff verbraucht oder ausgefällt. Vor jeder Dosierung diesen Vergleich machen."),
+    # ── Wartung ──
+    ("Wartung", "Druckdifferenz statt Datum",
+     "Filterkerzen nach dem Druckunterschied vor und hinter dem Filter wechseln, nicht stur nach Kalender. Steigt der Druck "
+     "ungewöhnlich schnell, liefert jemand Partikel nach. Fällt er plötzlich, ist eine Kerze gerissen oder sitzt schief."),
+    ("Wartung", "Umwälzung nachrechnen",
+     "Badvolumen × gewünschte Umwälzungen pro Stunde ergibt die nötige Pumpenleistung. 1000 Liter bei 5 Umwälzungen sind "
+     "5000 l/h. Die Zahl auf dem Typenschild gilt aber ohne Gegendruck, mit vollem Filter bleibt oft viel weniger."),
+    ("Wartung", "Heizleistung prüfen",
+     "1000 Liter um 10 Grad zu erwärmen braucht rund 12 kWh. Ein Heizer mit 12 kW schafft das also in etwa einer Stunde, mit "
+     "Verlusten etwas länger. Dauert es doppelt so lange, sind Belag oder ein defekter Stab wahrscheinlich."),
+    ("Wartung", "Pumpe klingt nach Kies",
+     "Prasseln in der Pumpe ist Kavitation: verstopfter Saugkorb, zu heißes Bad, geschlossener Schieber oder zu niedriger "
+     "Badstand. Dauert das an, frisst es das Laufrad an und bringt feine Partikel ins Bad."),
+    ("Wartung", "Nach der Wartung ein Freigabelauf",
+     "Nach Arbeiten an Rollen, Anoden oder Pumpen erst Vorlaufband fahren und Schichtdicke, Haftung und Aussehen prüfen. "
+     "Freigabe mit Unterschrift und Uhrzeit. Viele Fehler entstehen in den ersten Metern nach einer gut gemeinten Reparatur."),
+    ("Wartung", "Nie Fett dort, wo Band läuft",
+     "Schmierfett von Lagern wandert über Rollen auf das Band. Sparsam schmieren, Überschuss abwischen und nach dem "
+     "Schmieren einige Meter Vorlaufband fahren. Nur silikonfreie Fette zulassen."),
+    ("Wartung", "Kontaktrollen nicht mit Schmirgel zerkratzen",
+     "Tiefe Kratzer füllen sich mit Metall und drücken sich ins Band. Feines Vlies oder das freigegebene Mittel nehmen, "
+     "längs zur Drehrichtung arbeiten und den Abrieb vollständig entfernen, bevor er ins Bad fällt."),
+    ("Wartung", "Ersatz-pH-Elektrode ist auch gealtert",
+     "Elektroden altern auch in der Schublade. Kaufdatum notieren, nass in der vorgeschriebenen Lösung lagern und nie in VE- "
+     "Wasser. Vor dem Einbau kalibrieren, eine träge Elektrode gleich aussortieren."),
+    ("Wartung", "Teile zählen vor und nach der Arbeit",
+     "Schrauben, Muttern und Werkzeug vor Arbeiten über Bädern zählen und danach noch einmal. Eine Stahlmutter im Nickel "
+     "löst sich über Wochen auf und kostet mehr als die zwei Minuten Zählen."),
+    # ── Labor & Analytik ──
+    ("Labor & Analytik", "pH 0,3 daneben ist doppelt so sauer",
+     "Der pH ist logarithmisch: 0,3 Einheiten Unterschied bedeuten rund die doppelte Menge freier Säure, 1,0 das Zehnfache. "
+     "Ein Messfehler von 0,2 ist im Nickel- oder Goldbad also nicht klein."),
+    ("Labor & Analytik", "Hull-Zelle in A/dm² ablesen",
+     "Bei der 267-ml-Zelle gilt ungefähr: Strom × (5,1 − 5,24 × log Abstand in cm von der starken Kante). Bei 1 A sind das "
+     "bei 1 cm rund 5,1, bei 2 cm 3,5 und bei 5 cm 1,4 A/dm². So lässt sich der Fehlerbereich in echte Anlagenwerte "
+     "übersetzen."),
+    ("Labor & Analytik", "Hull-Blech biegen für die Spannung",
+     "Das Blech am Ende mit hoher Stromdichte umbiegen. Splittert das Nickel dort, ist die Schicht spröde oder "
+     "spannungsreich. Dieser Zusatzschritt dauert Sekunden und zeigt mehr als das Aussehen allein."),
+    ("Labor & Analytik", "Hull-Zelle bei Bandbewegung",
+     "Eine ruhende Hull-Zelle brennt viel früher an als das schnell angeströmte Band. Die Werte also nie direkt übertragen, "
+     "sondern mit einem guten Referenzblech unter gleichen Bedingungen vergleichen. Badbewegung immer gleich einstellen."),
+    ("Labor & Analytik", "Zusatz erst in der Hull-Zelle probieren",
+     "Vor der Zugabe ins Bad die gleiche Menge in 267 ml testen. 1 ml/l entspricht 0,27 ml in der Zelle. Mit einer kleinen "
+     "Spritze oder Pipette dosieren. Das Bad bekommt erst dann etwas, wenn das Blech besser wurde."),
+    ("Labor & Analytik", "XRF: Messzeit vervierfachen halbiert die Streuung",
+     "Statt 10 Sekunden einmal 40 Sekunden messen, und die zufällige Streuung sinkt etwa auf die Hälfte. Bei dünnem Gold "
+     "lohnt das. Ein falscher Kalibrierstandard wird dadurch aber nicht richtig."),
+    ("Labor & Analytik", "XRF-Standard passend zur Schicht",
+     "Der Standard muss Dicke, Reihenfolge und Grundmaterial eurer Schicht ähneln. Ein Goldstandard auf Nickel prüft nicht, "
+     "ob Gold auf Palladium auf Nickel stimmt. Nach jedem Röhren- oder Programmwechsel neu prüfen."),
+    ("Labor & Analytik", "Analysenfehler vor Badkorrektur ausschließen",
+     "Weicht ein Wert plötzlich stark ab, gleiche Probe noch einmal und eine alte Rückstellprobe mitmessen. Ist auch die "
+     "alte Probe falsch, liegt es an Titrierlösung oder Gerät. Das verhindert die teuerste Sorte Badkorrektur."),
+    ("Labor & Analytik", "Kristalle in der Probe verfälschen",
+     "Kühlt eine Nickelprobe ab, kann Borsäure auskristallisieren. Bei 20 °C lösen sich nur rund 50 g/l in Wasser, warm "
+     "deutlich mehr. Vor dem Titrieren wieder erwärmen und mischen, sonst misst man zu wenig Borsäure."),
+    # ── Schicht & Team ──
+    ("Schicht & Team", "Drei Sätze für die Übergabe",
+     "Was läuft gerade nicht normal? Was habe ich verändert und warum? Worauf musst du in den nächsten zwei Stunden achten? "
+     "Wer diese drei Sätze sagt und aufschreibt, vergisst kaum noch etwas Wichtiges."),
+    ("Schicht & Team", "Zurück auf den alten Wert",
+     "Zu jeder Änderung den alten Wert dazuschreiben. Bringt sie nach der vereinbarten Zeit nichts, wird sie zurückgestellt. "
+     "Sonst stapeln sich über Wochen Änderungen, deren Grund keiner mehr kennt."),
+    ("Schicht & Team", "Einspringer-Karte je Station",
+     "Eine laminierte Karte mit fünf Punkten: Sollwerte, häufigster Fehler, erste Reaktion, Gefahren, Telefonnummer. Damit "
+     "kann ein Kollege aushelfen, ohne raten zu müssen. BandG kann dabei die Tipps der Station liefern."),
+    ("Schicht & Team", "Wer darf was ändern?",
+     "Klar festlegen, welche Werte die Schicht selbst ändern darf und ab wann die Technik gefragt wird. Zum Beispiel Strom "
+     "um 5 % ja, pH-Korrektur im Goldbad nein. Das schützt Bad und Mitarbeiter."),
+    ("Schicht & Team", "Einmal im Monat die beste Panne",
+     "Jede Schicht erzählt einen Fehler, den sie gefunden hat, und wie. Fünf Minuten reichen. Der Fall kommt mit Foto in den "
+     "Fehlerkatalog, so lernt auch die Nachtschicht mit."),
+    ("Schicht & Team", "Vier Augen bei teuren Zugaben",
+     "Goldsalz, Palladium und große Säuremengen immer zu zweit: Einer rechnet, der andere prüft Behälter, Einheit und Komma. "
+     "Ein verrutschtes Komma im Goldbad ist einer der teuersten Fehler an der Linie."),
+    # ── Kosten & Sparen ──
+    ("Kosten & Sparen", "1 Volt weniger spart echtes Geld",
+     "Ein Gleichrichter mit 500 A spart pro Volt 0,5 kW. Bei 6000 Betriebsstunden sind das 3000 kWh im Jahr, je Zelle. "
+     "Saubere Kontakte und richtiger Anodenabstand zahlen sich also direkt aus."),
+    ("Kosten & Sparen", "Verdunstung kostet mehr als Wärmeverlust",
+     "Ein Liter verdunstetes Wasser nimmt rund 0,65 kWh mit. Schwimmkugeln oder Abdeckungen auf warmen Bädern sparen deshalb "
+     "viel, vor allem nachts. Vorher prüfen, dass Kugeln nicht ins Band oder in die Pumpe geraten."),
+    ("Kosten & Sparen", "Goldverlust in der Spüle beziffern",
+     "Beispiel: 20 ml Ausschleppung pro m² bei 8 g/l Gold sind 0,16 g Gold pro m². Bei 500 m² im Monat sind das 80 g. Mit "
+     "euren Zahlen gerechnet ist sofort klar, ob sich bessere Abquetschrollen lohnen."),
+    ("Kosten & Sparen", "Ausschuss an der teuersten Stelle vermeiden",
+     "Ein Meter Ausschuss nach dem Nickel kostet wenig, nach dem Gold viel. Darum Haftung und Nickeldicke möglichst vor dem "
+     "Edelmetall prüfen. Schlechtes Band darf kein Palladium oder Gold mehr sehen."),
+    ("Kosten & Sparen", "Anfahrmeter zählen",
+     "Vier Wochen lang notieren, wie viele Meter nach jedem Start bis zur ersten guten Messung laufen. Meist fallen ein oder "
+     "zwei Artikel stark auf. Dort lohnt ein festes Startrezept am meisten."),
+    ("Kosten & Sparen", "Badwechsel nach Kosten je Meter",
+     "Ein Neuansatz wirkt teuer, verteilt sich aber auf viele Kilometer Band. Den Ausschuss der letzten Tage vor dem Wechsel "
+     "dagegenrechnen. Oft wäre der Wechsel eine Woche früher billiger gewesen."),
+]
+
+
+def _gemischt(liste):
+    """Reihum aus jeder Station ein Tipp – so kommt beim Blättern (Zeitung und BandG) jedes Mal ein anderes Thema."""
+    gruppen = {}
+    for t in liste:
+        gruppen.setdefault(t[0], []).append(t)
+    return [g[i] for i in range(max(map(len, gruppen.values()))) for g in gruppen.values() if i < len(g)]
+
+
+GRUNDTIPPS = TIPPS
+VERTIEFUNG = _gemischt(VERTIEFUNG)
+TIPPS = VERTIEFUNG + GRUNDTIPPS      # neue zuerst, damit sie auch in BandG gleich drankommen
+_START = 739974                      # 24.12.2026 (date.toordinal()): ab hier beginnt der Tipp des Tages mit den neuen
+
+
 SICHERHEIT = [
     "Cyanid nie mit Säure in Kontakt bringen: Dabei entsteht hochgiftige Blausäure (HCN-Gas). Getrennte Wannen, Leitungen und Abwasser.",
     "Die Absaugung muss laufen, der Gaswarner muss funktionieren – vor Arbeitsbeginn prüfen.",
@@ -1564,9 +2236,9 @@ PRUEFLISTE = {
 
 def heute(tag: int):
     """(Tipp, Station, Prüfliste, Tipp von morgen) für den Tag `tag` (date.toordinal())."""
-    tipp = TIPPS[tag % len(TIPPS)]
+    tipp = TIPPS[(tag - _START) % len(TIPPS)]
     station = LINIE[tag % len(LINIE)]
-    return tipp, station, PRUEFLISTE.get(station[0], []), TIPPS[(tag + 1) % len(TIPPS)]
+    return tipp, station, PRUEFLISTE.get(station[0], []), TIPPS[(tag + 1 - _START) % len(TIPPS)]
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -1688,27 +2360,27 @@ INNOVATIONEN = [
 
 
 def tagesprogramm(tag: int):
-    """Täglich wechselnde Inhalte: mehrere Tipps aus verschiedenen Stationen, Fehlersuche, Grundmaterial,
-    Sicherheit, Wartung und zwei Neuheiten."""
-    def aus(station, versatz=0):
-        liste = [t for t in TIPPS if t[0] == station]
+    """Täglich wechselnde Inhalte (24 Tipps am Tag): Tipp des Tages, je zwei Tipps zu Fehlersuche, Grundmaterial, Wartung,
+    Labor, Kosten, Team und Sicherheit (einer aus der Vertiefung, einer aus den Grundtipps), 9 weitere und zwei Neuheiten."""
+    haupt = TIPPS[(tag - _START) % len(TIPPS)]
+
+    def aus(station, quelle, versatz=0):
+        liste = [t for t in quelle if t[0] == station and t != haupt]
         return liste[(tag + versatz) % len(liste)] if liste else None
-    haupt = TIPPS[tag % len(TIPPS)]
-    besonders = {"Fehlersuche", "Grundmaterial", "Sicherheit", "Wartung", "Qualität"}
     stationen = [n for n, _, a in LINIE if a] + ["Band & Strom", "Spülen"]
     weitere = []
     for i in range(len(stationen)):
         st = stationen[(tag * 3 + i * 5) % len(stationen)]
-        if st == haupt[0] or any(w[0] == st for w in weitere):
-            continue
-        t = aus(st, versatz=i)
+        t = aus(st, GRUNDTIPPS if i % 2 else VERTIEFUNG, versatz=i) if st != haupt[0] else None
         if t:
             weitere.append(t)
-        if len(weitere) == 4:
+        if len(weitere) == 9:
             break
     aktiv = [x for x in LINIE if x[2]]
     neu = [INNOVATIONEN[(tag * 2) % len(INNOVATIONEN)], INNOVATIONEN[(tag * 2 + 1) % len(INNOVATIONEN)]]
-    return {"haupt": haupt, "weitere": weitere, "fehler": aus("Fehlersuche"), "material": aus("Grundmaterial"),
-            "sicherheit": aus("Sicherheit"), "wartung": aus("Wartung"), "neu": neu,
-            "labor": aus("Labor & Analytik"), "kosten": aus("Kosten & Sparen"), "team": aus("Schicht & Team"),
+    themen = {"fehler": "Fehlersuche", "material": "Grundmaterial", "wartung": "Wartung", "labor": "Labor & Analytik",
+              "kosten": "Kosten & Sparen", "team": "Schicht & Team", "sicherheit": "Sicherheit"}
+    programm = {k: aus(st, VERTIEFUNG) for k, st in themen.items()}
+    programm["zweite"] = {k: aus(st, GRUNDTIPPS) for k, st in themen.items()}
+    return {**programm, "haupt": haupt, "weitere": weitere, "neu": neu,
             "station": aktiv[tag % len(aktiv)], "pruef": PRUEFLISTE.get(aktiv[tag % len(aktiv)][0], [])}
