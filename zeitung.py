@@ -45,6 +45,8 @@ import webbrowser
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import aussehen          # Kartendesign und Titelbilder der Webseite (Aziz 24.12.)
+
 # ════════════════════════════════════════════════════════════════════
 #  EINSTELLUNGEN – hier anpassen
 # ════════════════════════════════════════════════════════════════════
@@ -933,6 +935,61 @@ def anreichern(ausgabe):
                 a["bild"] = bild
             if text and not a["teaser"] and not text.lower().startswith(a["titel"].lower()[:40]):
                 a["teaser"] = text
+
+
+MIN_BILDBREITE = 480         # schmalere Fotos wirken auf den großen Karten unscharf
+
+
+def bildbreite(url: str) -> int:
+    """Breite des Fotos in Pixeln (liest nur den Anfang der Datei). 0 = kein lesbares Bild."""
+    import io
+    from PIL import Image
+    daten, _, _ = laden(url, 300_000)
+    try:
+        return Image.open(io.BytesIO(daten)).width
+    except Exception:
+        return 0
+
+
+def bilder_pruefen(ausgabe):
+    """Tauscht winzige oder kaputte Vorschaubilder gegen das große Foto der Artikelseite und wirft
+    Bilder raus, die bei vielen verschiedenen Meldungen gleich sind (Logos statt Fotos)."""
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        return
+    alle = [a for _, liste in ausgabe for a in liste]
+    links = {}
+    for a in alle:
+        if a["bild"]:
+            links.setdefault(a["bild"], set()).add(a["link"])
+    logos = {b for b, l in links.items() if len(l) >= 3}
+    for a in alle:
+        if a["bild"] in logos:
+            a["bild"] = ""
+
+    def pruefe(a):
+        try:
+            breite = bildbreite(a["bild"])
+        except Exception:
+            return ""                 # Seite sperrt Skripte: Im Browser klappt das Foto oft trotzdem
+        if breite >= MIN_BILDBREITE:
+            return ""
+        if a["link"].startswith("http") and "news.google.com" not in a["link"]:
+            try:
+                daten, _, ziel = laden(a["link"], 400_000)
+                neu = meta_wert(daten.decode("utf-8", errors="replace"), "og:image", "og:image:url", "twitter:image")
+                neu = urllib.parse.urljoin(ziel, neu) if neu else ""
+                if neu and neu not in logos and bildbreite(neu) > max(breite, 120):
+                    a["bild"] = neu
+                    return "größer"
+            except Exception:
+                pass
+        return ""                     # unlesbar (z. B. SVG/AVIF) oder klein: der Browser entscheidet
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        erg = list(pool.map(pruefe, [a for a in alle if a["bild"].startswith("http")]))
+    print(f"  Fotos geprüft: {len(erg)}, durch größere ersetzt: {erg.count('größer')}, Logos entfernt: {len(logos)}")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -1965,15 +2022,15 @@ def werkstatt_html(r_werk, news) -> str:
     schritte = "".join(f"<li><span>{e(s)}</span></li>" for s in ws["schritte"])
     teile = [f"""<section class="werkstatt" id="r-werkstatt" style="--c:#8b5cf6">
 <div class="whead"><div><span class="eyebrow">🛠️ KI-Werkstatt · Workshop des Tages</span><h2>{e(ws['titel'])}</h2></div></div>
-<div class="wgrid"><article class="wcard haupt">
+<div class="wgrid"><article class="wcard haupt mitbild">{aussehen.titelbild("werkstatt")}<div class="kt">
 <div class="badges"><span class="badge lv">{e(ws['level'])}</span><span class="badge">⏱ {e(ws['dauer'])}</span><span class="badge">✳️ {e(ws['feature'])}</span></div>
 <h3>Das baust du heute</h3><p>{e(ws['ziel'])}</p>
 <ol class="schritte">{schritte}</ol>
 {prompt_box(ws['prompt'])}
-<a class="doku" href="{e(ws['link'])}" target="_blank" rel="noopener">Mehr dazu in der Anleitung →</a></article>
-<div class="wside"><article class="wcard" style="--c:#0891b2"><span class="eyebrow">⚡ Automatisierung des Tages</span>
+<a class="doku" href="{e(ws['link'])}" target="_blank" rel="noopener">Mehr dazu in der Anleitung →</a></div></article>
+<div class="wside"><article class="wcard mitbild" style="--c:#0891b2">{aussehen.titelbild("automatisierung")}<div class="kt"><span class="eyebrow">⚡ Automatisierung des Tages</span>
 <h3>{e(auto['titel'])}</h3><p>{e(auto['idee'])}</p><div class="werkzeug">Werkzeuge: {e(auto['werkzeuge'])}</div>
-{prompt_box(auto['prompt'], 'Prompt zum Loslegen')}</article>
+{prompt_box(auto['prompt'], 'Prompt zum Loslegen')}</div></article>
 <article class="wcard tipp"><span class="eyebrow">💡 Profi-Tipp</span><h3>{e(tipp[0])}</h3><p>{e(tipp[1])}</p></article></div></div>"""]
     if news:
         teile.append(f'<div class="shead" style="margin-top:24px;--c:#8b5cf6"><span class="sicon">📚</span><h2>Neu: Anleitungen & Ideen aus dem Netz</h2>'
@@ -2004,7 +2061,7 @@ def solar_html(r, liste, angebote=()) -> str:
 <div class="gruen"><small>Ersparnis / Jahr</small><b id="r3">–</b></div><div><small>hat sich bezahlt nach</small><b id="r4">–</b></div></div>
 <p class="werkzeug">Grobe Schätzung für den Raum Göppingen (ca. {basis} kWh pro kWp bei optimaler Lage, max. 800-W-Wechselrichter).
 Genauer für deine Adresse: <a href="https://re.jrc.ec.europa.eu/pvg_tools/de/" target="_blank" rel="noopener" style="text-decoration:underline">PVGIS-Rechner der EU</a>.</p></article>
-<div class="wside">{f'<article class="wcard tipp" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"><span class="eyebrow">🌞 Solar-Tipp des Tages</span><h3>{e(tipp[0])}</h3><p>{e(tipp[1])}</p></article>' if tipp else ''}
+<div class="wside">{f'<article class="wcard tipp mitbild" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">{aussehen.titelbild("solar")}<div class="kt"><span class="eyebrow">Solar-Tipp des Tages</span><h3>{e(tipp[0])}</h3><p>{e(tipp[1])}</p></div></article>' if tipp else ''}
 <article class="wcard"><span class="eyebrow" style="--c:#16a34a">🔌 Passt zu deinem EcoTracker</span><p style="margin-top:8px;font-size:13.5px">
 Angebote mit Speicher zeigt die Zeitung nur, wenn der Speicher den everHome EcoTracker am Stromzähler nutzen kann – ohne Smart Meter im Sicherungskasten.</p>
 <ul class="ecol">{"".join(f"<li><b>{'✅' if st == 'ja' else '⚠️' if st == 'beta' else '❌'} {e(n)}</b> – {e(h)}</li>" for _, n, st, h in ECOTRACKER)}</ul>
@@ -2287,7 +2344,7 @@ MSN_JS = """
 (function(){
  const tabs=[...document.querySelectorAll('.mtabs a')], panels=[...document.querySelectorAll('.tab')];
  function zeige(id){ if(!document.getElementById('t-'+id)) id='entdecken';
-  tabs.forEach(t=>t.classList.toggle('an',t.dataset.t===id)); panels.forEach(p=>p.classList.toggle('an',p.id==='t-'+id));
+  tabs.forEach(t=>{const an=t.dataset.t===id;t.classList.toggle('an',an);if(an)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2;}); panels.forEach(p=>p.classList.toggle('an',p.id==='t-'+id));
   window.scrollTo({top:0}); }
  tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+t.dataset.t);zeige(t.dataset.t);}));
  document.querySelectorAll('[data-geh]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+b.dataset.geh);zeige(b.dataset.geh);}));
@@ -2345,20 +2402,35 @@ def eco_kachel(a) -> str:
     return f'<span class="ecob {st[0]}" title="{e(st[2])}">{e(eco_badge(st[0]))}{" · " + e(st[1]) if st[1] else ""}</span>'
 
 
+def bild_kachel(a, r, sofort=False) -> str:
+    """Foto der Meldung; dahinter liegt ein farbiges Symbolbild, falls es fehlt oder nicht lädt."""
+    img = (f'<img src="{e(a["bild"])}" alt="" loading="{"eager" if sofort else "lazy"}" decoding="async" referrerpolicy="no-referrer">'
+           if a["bild"] else "")
+    return f'<div class="mi" data-i="{ICONS.get(r["id"], "📰")}" style="--c:{farbe(r)}">{img}</div>'
+
+
+def quelle_symbol(a, r) -> str:
+    """Rundes Logo der Quelle wie bei Google News, sonst der Anfangsbuchstabe."""
+    q = a.get("quelle") or r["titel"]
+    host = urllib.parse.urlparse(a["link"]).netloc
+    img = (f'<img src="https://www.google.com/s2/favicons?domain={e(host)}&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer">'
+           if host and "news.google." not in host else "")
+    return f'<span class="av" style="--c:{farbe(r)}">{e(q[:1].upper())}{img}</span>'
+
+
 def mkarte(a, r, ov=False, spaeter=False) -> str:
-    """Kachel im MSN-Stil."""
-    k = farbe(r)
-    q = e(a.get("quelle") or r["titel"])
-    bild_html = (f'<div class="mi" style="background-image:url(\'{e(a["bild"])}\')"></div>' if a["bild"]
-                 else f'<div class="mi leer">{ICONS.get(r["id"], "📰")}</div>')
+    """Meldung als Karte im Google-Stil: großes Bild, Schlagzeile, kurzer Text, Quelle."""
     such = e(f'{schlagzeile(a)} {a["titel"]} {r["titel"]} {a.get("quelle", "")}'.lower())
-    kl = "mc" + (" ov" if ov and a["bild"] else "") + (" spaeter versteckt" if spaeter else "")
+    kl = "mc" + (" ov" if ov else "") + (" spaeter versteckt" if spaeter else "")
     lk = lese_schluessel(a, r)
-    return (f'<a class="{kl}" style="--c:{k}" href="{e(link(a))}" target="_blank" rel="noopener" data-s="{such}"'
-            f'{f" data-k={lk}" if lk else ""}>{bild_html}'
-            f'{"<span class=neu>NEU</span>" if a.get("neu") else ""}<div class="mb"><div class="ms"><span class="av">{q[:1].upper()}</span>'
-            f'<b>{q}</b> · {e(rel_zeit(a.get("datum")))}{" · 🌐 übersetzt" if a.get("uebersetzt_aus") else ""}</div>'
-            f'<h3>{e(schlagzeile(a))}</h3>{eco_kachel(a)}{"<span class=kf>📖 Kurzfassung lesen</span>" if lk else ""}</div></a>')
+    text = anreisser(a, 260 if ov else 150)
+    return (f'<a class="{kl}" style="--c:{farbe(r)}" href="{e(link(a))}" target="_blank" rel="noopener" data-s="{such}"'
+            f'{f" data-k={lk}" if lk else ""}>{bild_kachel(a, r)}'
+            f'{"<span class=neu>NEU</span>" if a.get("neu") else ""}<div class="mb"><h3>{e(schlagzeile(a))}</h3>'
+            f'{f"<p class=mt>{e(text)}</p>" if text else ""}{eco_kachel(a)}'
+            f'<div class="ms">{quelle_symbol(a, r)}<b>{e(a.get("quelle") or r["titel"])}</b> · {e(rel_zeit(a.get("datum")))}'
+            f'{" · 🌐 übersetzt" if a.get("uebersetzt_aus") else ""}</div>'
+            f'{"<span class=kf>📖 Kurzfassung lesen</span>" if lk else ""}</div></a>')
 
 
 def wetter_widget() -> str:
@@ -2387,7 +2459,7 @@ def lokal_widget(liste, r) -> str:
         return ""
     zeilen = "".join(
         f'<a class="lz" href="{e(link(a))}" target="_blank" rel="noopener"><span class="ln">{i}</span>'
-        + (f'<span class="lb" style="background-image:url(\'{e(a["bild"])}\')"></span>' if a["bild"] else "")
+        + (f'<span class="lb"><img src="{e(a["bild"])}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>' if a["bild"] else "")
         + f'<span class="lt"><b>{e(schlagzeile(a))}</b><small>{e(a.get("quelle") or "")} · {e(rel_zeit(a.get("datum")))}</small></span></a>'
         for i, a in enumerate(liste[:5], start=1))
     return (f'<div class="wg lokalw"><h4>📍 Top 5 aus Ebersbach & Göppingen</h4>{zeilen}'
@@ -2568,21 +2640,23 @@ def galvanik_html() -> str:
     haupt, station = p["haupt"], p["station"]
     pruef_html = "".join(f"<li><span>{e(x)}</span></li>" for x in p["pruef"])
 
-    def karte_t(t, symbol, farbe_):
+    def karte_t(t, symbol, farbe_, thema="", variante=0):
         if not t:
             return ""
-        return (f'<div class="tkarte" style="border-left:4px solid {farbe_}"><span class="eyebrow" style="--c:{farbe_}">{symbol} {e(t[0])}</span>'
-                f'<b style="display:block;margin-top:3px">{e(t[1])}</b><p>{e(t[2])}</p></div>')
+        bild = aussehen.titelbild(thema, variante) if thema else ""
+        return (f'<div class="tkarte{" mitbild" if bild else ""}" style="border-left:4px solid {farbe_}">{bild}<div class="kt">'
+                f'<span class="eyebrow" style="--c:{farbe_}">{"" if bild else symbol + " "}{e(t[0])}</span>'
+                f'<b style="display:block;margin-top:3px">{e(t[1])}</b><p>{e(t[2])}</p></div></div>')
     weitere = "".join(karte_t(t, "💡", "#0e7490") for t in p["weitere"])
     themen = [("fehler", "🔍", "#7c3aed"), ("material", "🧱", "#b45309"), ("wartung", "🔧", "#475569"), ("labor", "🧪", "#0891b2"),
               ("kosten", "💶", "#15803d"), ("team", "🤝", "#c2410c"), ("sicherheit", "⚠️", "#dc2626")]
     zweite = p.get("zweite", {})
-    spezial = "".join(karte_t(p.get(k), sym, f) + karte_t(zweite.get(k), sym, f) for k, sym, f in themen)
+    spezial = "".join(karte_t(p.get(k), sym, f, k) + karte_t(zweite.get(k), sym, f, k, 1) for k, sym, f in themen)
     art_farbe = {"Praxis": "#16a34a", "Neu": "#2563eb", "Forschung": "#9333ea"}
     neu_html = "".join(
-        f'<article class="wcard" style="border-top:5px solid {art_farbe.get(x[3], "#2563eb")}"><span class="eyebrow" style="--c:{art_farbe.get(x[3], "#2563eb")}">'
-        f'🚀 {e(x[3])}</span><h3>{e(x[0])}</h3><p>{e(x[1])}</p><p style="margin-top:6px"><b>Für uns:</b> {e(x[2])}</p></article>'
-        for x in p["neu"])
+        f'<article class="wcard mitbild">{aussehen.titelbild("neuheit", i)}<div class="kt"><span class="eyebrow" style="--c:{art_farbe.get(x[3], "#2563eb")}">'
+        f'{e(x[3])}</span><h3>{e(x[0])}</h3><p>{e(x[1])}</p><p style="margin-top:6px"><b>Für uns:</b> {e(x[2])}</p></div></article>'
+        for i, x in enumerate(p["neu"]))
     linie = "".join(
         f'<div class="pchip" style="{"" if aktiv else "opacity:.55"}"><span>{i + 1}</span><b>{e(name)}</b>'
         f'<small>{e(rolle)}</small></div>'
@@ -2596,8 +2670,8 @@ def galvanik_html() -> str:
     alle_neu = "".join(f'<div class="tkarte"><b>{e(x[0])}</b> <i>({e(x[3])})</i><p>{e(x[1])} <b>Für uns:</b> {e(x[2])}</p></div>'
                        for x in galvanik.INNOVATIONEN)
     return f"""<section class="galvanik" style="display:flex;flex-direction:column;gap:18px;margin:6px 0 10px">
-<div class="wgrid"><article class="wcard haupt" style="background:linear-gradient(var(--fl),var(--fl)) padding-box,linear-gradient(135deg,#0e7490,#64748b,#0891b2) border-box">
-<span class="eyebrow" style="--c:#0e7490">🏭 Bandgalvanik · Tipp des Tages · {e(haupt[0])}</span><h3>{e(haupt[1])}</h3><p>{e(haupt[2])}</p></article>
+<div class="wgrid"><article class="wcard haupt mitbild">{aussehen.titelbild("galvanik")}<div class="kt">
+<span class="eyebrow" style="--c:#0e7490">Bandgalvanik · Tipp des Tages · {e(haupt[0])}</span><h3>{e(haupt[1])}</h3><p>{e(haupt[2])}</p></div></article>
 <div class="wside"><article class="wcard tipp" style="background:linear-gradient(135deg,#0e7490,#334155)">
 <span class="eyebrow">✅ Station des Tages: {e(station[0])}</span><p style="margin:4px 0 8px">{e(station[1])}</p>
 <ol class="schritte">{pruef_html}</ol></article></div></div>
@@ -2623,24 +2697,24 @@ def ideen_karte(rid: str) -> str:
     tag = dt.date.today().toordinal()
     if rid == "prompts":
         t = ideen.heute(ideen.PROMPT_TIPPS, tag)
-        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#7c3aed">'
+        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt mitbild">{aussehen.titelbild("prompts")}<div class="kt"><span class="eyebrow" style="--c:#7c3aed">'
                 f'✍️ Prompt-Tipp des Tages · für ChatGPT, Claude & Gemini</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p>'
-                f'{prompt_box(t[2], "Zum Ausprobieren")}</article><div class="wside"><article class="wcard tipp" '
+                f'{prompt_box(t[2], "Zum Ausprobieren")}</div></article><div class="wside"><article class="wcard tipp" '
                 f'style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><span class="eyebrow">💡 Morgen kommt</span>'
                 f'<h3>{e(ideen.heute(ideen.PROMPT_TIPPS, tag + 1)[0])}</h3><p>Jeden Tag ein neuer Tipp, wie du von jeder KI bessere Antworten bekommst.</p>'
                 f'</article></div></div>')
     if rid == "appbau":
         t = ideen.heute(ideen.APP_IDEEN, tag)
-        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#db2777">'
+        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt mitbild">{aussehen.titelbild("appbau")}<div class="kt"><span class="eyebrow" style="--c:#db2777">'
                 f'📱 App-Idee des Tages</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p>'
-                f'{prompt_box(t[2], "So lässt du sie dir von der KI bauen")}</article><div class="wside"><article class="wcard tipp" '
+                f'{prompt_box(t[2], "So lässt du sie dir von der KI bauen")}</div></article><div class="wside"><article class="wcard tipp" '
                 f'style="background:linear-gradient(135deg,#db2777,#f97316)"><span class="eyebrow">🚀 So geht es</span>'
                 f'<p>Prompt kopieren, in ChatGPT oder Claude einfügen, Fragen beantworten – die fertige Datei aufs Handy schicken '
                 f'und im Browser öffnen. Morgen: {e(ideen.heute(ideen.APP_IDEEN, tag + 1)[0])}.</p></article></div></div>')
     if rid == "tvlook":
         t = ideen.heute(ideen.TV_TIPPS, tag)
-        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#9333ea">'
-                f'📺 TV-Tipp des Tages · neuer Look für den Fernseher</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p></article>'
+        return (f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt mitbild">{aussehen.titelbild("tvlook")}<div class="kt"><span class="eyebrow" style="--c:#9333ea">'
+                f'📺 TV-Tipp des Tages · neuer Look für den Fernseher</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p></div></article>'
                 f'<div class="wside"><article class="wcard tipp" style="background:linear-gradient(135deg,#9333ea,#db2777)">'
                 f'<span class="eyebrow">💡 Morgen kommt</span><h3>{e(ideen.heute(ideen.TV_TIPPS, tag + 1)[0])}</h3>'
                 f'<p>Launcher, weniger Werbung, mehr Ordnung – für Google TV, Android TV und Fire TV.</p></article></div></div>')
@@ -2712,16 +2786,6 @@ def druck3d_bild(x) -> str:
     return f'<div class="kb">{medium}<span class="bq">Bild: {e(x[2])}</span></div>'
 
 
-DRUCK3D_CSS = """<style>
-.druck3d .mitbild{padding:0;overflow:hidden}
-.druck3d .kb{position:relative;aspect-ratio:16/9;background:var(--fl2)}
-.druck3d .kb.weg{display:none}
-.druck3d .kb img,.druck3d .kb video{display:block;width:100%;height:100%;object-fit:cover}
-.druck3d .bq{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
-.druck3d .kt{padding:16px 20px 20px}
-</style>"""
-
-
 def druck3d_html() -> str:
     """Rubrik 3D-Druck auf der Webseite: jeden Tag 6 andere KI-Projekte, dazu ein Prompt zum Nachbauen."""
     if not druck3d:
@@ -2744,7 +2808,7 @@ def druck3d_html() -> str:
     alle = "".join(f'<div class="tkarte" style="padding:0;overflow:hidden">{druck3d_bild(x)}<div style="padding:10px 14px 12px"><b><a href="{e(x[5])}" target="_blank" rel="noopener">{e(x[0])}</a></b> <i>({e(STAND_3D[x[4]][0])})</i>'
                    f'<p>{e(x[1])}</p></div></div>' for x in druck3d.PROJEKTE)
     return f"""<section class="druck3d" style="display:flex;flex-direction:column;gap:18px;margin:6px 0 10px">
-{DRUCK3D_CSS}<h3 class="czw">🧊 Heute {len(p["projekte"]) + len(p["x"])} Projekte: Das haben andere mit KI gebaut</h3>
+<h3 class="czw">🧊 Heute {len(p["projekte"]) + len(p["x"])} Projekte: Das haben andere mit KI gebaut</h3>
 <div class="rgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">{"".join(projekt(x) for x in p["projekte"])}</div>
 <h3 class="czw">📸 Direkt von den Machern auf X</h3>
 <div class="rgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">{"".join(beitrag(x) for x in p["x"])}</div>
@@ -2999,18 +3063,17 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
     ws, _, _ = werkstatt_heute()
 
     slides = "".join(
-        f'<a class="slide" href="{e(link(a))}" target="_blank" rel="noopener"><div class="mi" style="background-image:url(\'{e(a["bild"])}\')"></div>'
-        f'<div class="mb"><div class="ms"><span class="av" style="--c:{farbe(r)}">{e((a.get("quelle") or "?")[:1].upper())}</span>'
+        f'<a class="slide" href="{e(link(a))}" target="_blank" rel="noopener">{bild_kachel(a, r, sofort=n == 0)}'
+        f'<div class="mb"><div class="ms">{quelle_symbol(a, r)}'
         f'<b>{e(a.get("quelle") or "")}</b> · {e(rel_zeit(a.get("datum")))} · {ICONS.get(r["id"], "")} {e(r["titel"])}</div>'
-        f'<h2>{e(schlagzeile(a))}</h2></div></a>' for r, a in hero)
+        f'<h2>{e(schlagzeile(a))}</h2></div></a>' for n, (r, a) in enumerate(hero))
     punkte = "".join("<i></i>" for _ in hero)
     hero_html = (f'<div class="hero">{slides}<button class="hpfeil l" aria-label="zurück">‹</button>'
                  f'<button class="hpfeil r" aria-label="weiter">›</button><div class="punkte">{punkte}</div></div>') if hero else ""
-    top = "".join(f'<a href="{e(link(a))}" target="_blank" rel="noopener"><div class="ms"><span class="av" style="--c:{farbe(r)}">'
-                  f'{e((a.get("quelle") or "?")[:1].upper())}</span><b>{e(a.get("quelle") or "")}</b> · {e(rel_zeit(a.get("datum")))}</div>'
-                  f'<b>{e(schlagzeile(a))}</b></a>'
-                  for r, a in sorted(alle, key=lambda x: x[1]["datum"] or dt.datetime.min.replace(tzinfo=dt.timezone.utc), reverse=True)[:7])
-    werk_w = (f'<div class="wg werkw"><h4>🛠️ KI-Werkstatt · heute</h4><div class="t">{e(ws["titel"])}</div>'
+    top = "".join(f'<a href="{e(link(a))}" target="_blank" rel="noopener"><span><span class="ms">{quelle_symbol(a, r)}'
+                  f'<b>{e(a.get("quelle") or "")}</b> · {e(rel_zeit(a.get("datum")))}</span><b>{e(schlagzeile(a))}</b></span>{bild_kachel(a, r)}</a>'
+                  for r, a in sorted(alle, key=lambda x: x[1]["datum"] or dt.datetime.min.replace(tzinfo=dt.timezone.utc), reverse=True)[:6])
+    werk_w = (f'<div class="wg werkw">{aussehen.titelbild("werkstatt")}<h4>KI-Werkstatt · heute</h4><div class="t">{e(ws["titel"])}</div>'
               f'<p style="font-size:13px;opacity:.92">{e(ws["level"])} · {e(ws["dauer"])} · fertiger Prompt zum Kopieren</p>'
               f'<button class="wbtn" data-geh="ki">Zum Workshop →</button></div>') if ws else ""
     solar_w = solar_monat_widget()
@@ -3026,7 +3089,7 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
     for i, (r, a) in enumerate(rest):
         kacheln.append(mkarte(a, r, ov=(i in (7, 18)), spaeter=i >= 26))
     # Widgets an MSN-typische Stellen einsetzen
-    for pos, w in sorted([(1, f'<div class="wg topst"><h4>🔥 Top-Storys</h4>{top}</div>'),
+    for pos, w in sorted([(1, f'<div class="wg topst"><h4>🔥 Gerade eben</h4><div class="tl">{top}</div></div>'),
                           (3, druck3d_widget()), (5, werk_w), (8, creami_widget()), (10, zeit_w)], reverse=True):
         if w:
             kacheln.insert(min(pos, len(kacheln)), w)
@@ -3034,7 +3097,7 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
     heimat = (f'<div class="heimat"><div class="hw">{wetter_widget() or "<div class=wg>Wetter heute nicht verfügbar</div>"}</div>'
               f'<div class="hl5">{lokal_widget(l_lok, r_lok)}</div><div class="hm">{muell_widget()}</div><div class="hs">{solar_w}</div>'
               f'<div class="ht">{termine_widget()}</div></div>')
-    entdecken = (f'<section class="tab" id="t-entdecken">{heimat}<div class="mgrid">{hero_html}{"".join(kacheln)}</div>'
+    entdecken = (f'<section class="tab" id="t-entdecken">{hero_html}{heimat}<div class="mgrid">{"".join(kacheln)}</div>'
                  f'{"<button class=mehr>Mehr laden</button>" if len(rest) > 26 else ""}</section>')
 
     # ── Rubrik-Reiter ──
@@ -3064,9 +3127,9 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                 teile.append(ideen_karte(rid))
             if rid == "claudesmart" and werkstatt and hasattr(werkstatt, "claude_smart_heute"):
                 t = werkstatt.claude_smart_heute(dt.date.today().toordinal())
-                teile.append(f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt"><span class="eyebrow" style="--c:#c2410c">'
+                teile.append(f'<div class="wgrid" style="margin:10px 0"><article class="wcard haupt mitbild">{aussehen.titelbild("claudesmart")}<div class="kt"><span class="eyebrow" style="--c:#c2410c">'
                              f'🏠 Claude steuert dein Zuhause · Tipp des Tages</span><h3>{e(t[0])}</h3><p>{e(t[1])}</p>'
-                             f'{prompt_box(t[2], "Prompt für Claude")}</article><div class="wside"><article class="wcard tipp" '
+                             f'{prompt_box(t[2], "Prompt für Claude")}</div></article><div class="wside"><article class="wcard tipp" '
                              f'style="background:linear-gradient(135deg,#c2410c,#d97706)"><span class="eyebrow">💡 Morgen kommt</span>'
                              f'<h3>{e(werkstatt.claude_smart_heute(dt.date.today().toordinal() + 1)[0])}</h3>'
                              f'<p>Jeden Tag ein neuer Tipp für Tuya, SwitchBot, Home Assistant und deinen EcoTracker.</p></article></div></div>')
@@ -3086,7 +3149,7 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                              'von Claude zusammengefasst – keine medizinische Beratung. Neue Mittel und Studien bitte immer '
                              'mit dem Arzt besprechen.</p>')
             teile.append(f'<div class="rkopf2"><span class="sicon" style="--c:{farbe(r)}">{ICONS.get(rid, "•")}</span>'
-                         f'<h2>{e(r["titel"])}</h2><span class="linie"></span></div><div class="mgrid">'
+                         f'<h2>{e(r["titel"])}</h2><span class="linie"></span></div><div class="mgrid rub">'
                          + "".join(mkarte(a, r, ov=(j == 0)) for j, a in enumerate(liste)) + "</div>")
         tabs_html.append(f'<section class="tab" id="t-{tid}">{"".join(teile)}</section>')
     # Suche: alle Meldungen
@@ -3100,16 +3163,16 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
             len(fehler), "".join(f"<li>{e(x)}</li>" for x in fehler))
     return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<title>{e(ZEITUNG_NAME)} – {e(datum_heute())}</title>{FONTS}<style>{CSS}{MSN_CSS}</style></head><body>
+<title>{e(ZEITUNG_NAME)} – {e(datum_heute())}</title>{FONTS}<style>{CSS}{MSN_CSS}{aussehen.CSS}</style></head><body>
 <header class="mkopf"><div class="mkin"><a class="mlogo" href="#entdecken" data-geh="entdecken">{e(teil1)}<span class="b2">{e(teil2)}</span></a>
 <label class="suche">🔎<input id="q" type="search" placeholder="Meldungen durchsuchen …" autocomplete="off"></label>
 {'<a class="btn" href="lesen.html">📰 Zeitung lesen</a>' if leser else ''}</div>
 <nav class="mtabs">{nav}</nav></header>
-<main class="mpanel"><div class="ms" style="margin:0 4px 12px">{e(datum_heute())} · {len(alle)} Meldungen · {neu} neu{" · DEMO" if demo else ""}</div>
+<main class="mpanel"><div class="mstand">{e(datum_heute())} · {len(alle)} Meldungen · {neu} neu{" · DEMO" if demo else ""}</div>
 {entdecken}{"".join(tabs_html)}</main>
 <footer><div class="wrap">{e(ZEITUNG_NAME)} · erstellt {heute.strftime('%d.%m.%Y, %H:%M Uhr')} aus RSS-Feeds. Alle Meldungen führen zur Originalquelle.{fehl}</div></footer>
 <div class="leser" id="leser" hidden><div class="lkarte"><button class="lzu" aria-label="Schließen">✕</button><div id="linhalt"></div></div></div>
-<script>const LESE={json.dumps(LESE, ensure_ascii=False).replace("</", "<\\/")};{JS}{MSN_JS}{LESER_WEB_JS}</script></body></html>"""
+<script>const LESE={json.dumps(LESE, ensure_ascii=False).replace("</", "<\\/")};{JS}{MSN_JS}{LESER_WEB_JS}{aussehen.JS}</script></body></html>"""
 
 
 
@@ -4039,6 +4102,7 @@ def main():
                   "Ausgabe wird NICHT veröffentlicht, die letzte vollständige bleibt online.", *fehler[:5], sep="\n   ")
             return 1
         anreichern(ausgabe)
+        bilder_pruefen(ausgabe)
         artikel_schreiben(ausgabe)
         maschinell_uebersetzen(ausgabe)
     for i, (r, l) in enumerate(ausgabe):

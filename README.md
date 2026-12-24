@@ -22,6 +22,9 @@ Deine persönliche Tageszeitung im Boulevard-Look. Ein Python-Skript holt morgen
 
 Eigener Reiter „3D-Druck“: jeden Tag sechs andere KI-Projekte mit Quelle, ein Prompt zum Selbermachen und aktuelle Meldungen. Neue Projekte in `druck3d.py` ergänzen.
 
+## Aussehen
+Kartendesign und Titelbilder der Webseite stehen in `aussehen.py`. `bilder_pruefen` in `zeitung.py` ersetzt zu kleine Vorschaubilder durch das große Foto der Artikelseite (braucht Pillow).
+
 ### Artikel schreibt Claude – alles auf Deutsch
 
 Claude schreibt aus jeder Meldung einen eigenen deutschen Artikel. Englische und türkische Meldungen werden dabei übersetzt, auf der Webseite genauso wie im PDF. Die Originaltexte werden nur gelesen und nie abgedruckt. Dafür brauchst du **einen** der zwei Wege, jeweils als Secret unter **Settings → Secrets and variables → Actions → New repository secret**:
