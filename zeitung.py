@@ -2651,6 +2651,77 @@ STAND_3D = {"Gedruckt": ("✅ Wirklich gedruckt", "#16a34a"), "Entwurf": ("🖥�
             "Offen": ("❔ Druck nicht bestätigt", "#64748b")}
 
 
+DRUCK3D_FOTOS = {}    # Projekttitel -> Bildadresse (nur Bilder, die wirklich laden)
+
+
+def druck3d_fotos_holen():
+    """Sucht zu jedem 3D-Projekt (außer X-Beiträgen) das Bild und prüft, ob es lädt. Treffer werden 7 Tage gemerkt."""
+    global DRUCK3D_FOTOS
+    if not druck3d:
+        return
+    pfad = BASIS / "druck3d_fotos.json"
+    try:
+        alt = json.loads(pfad.read_text("utf-8"))
+    except Exception:
+        alt = {}
+    grenze = (dt.date.today() - dt.timedelta(days=7)).isoformat()
+
+    def hole(x):
+        fest, v = druck3d.BILDER.get(x[0], ""), alt.get(x[0])
+        if v and v["stand"] >= grenze and v.get("fest", "") == fest:
+            return v
+        yt = re.search(r"youtube\.com/watch\?v=([\w-]{11})", x[5])
+        url = fest or (f"https://i.ytimg.com/vi/{yt.group(1)}/hqdefault.jpg" if yt else
+                       meta_wert(laden(x[5], 400_000)[0].decode("utf-8", "replace"), "og:image", "twitter:image"))
+        if not url:
+            raise ValueError("kein Bild auf der Seite")
+        typ = laden(url, 2000)[1]
+        if not typ.startswith(("image/", "video/")):
+            raise ValueError(typ[:30])
+        return {"url": url, "stand": dt.date.today().isoformat(), "fest": fest}
+
+    liste, neu, fehlt = [x for x in druck3d.PROJEKTE if not druck3d.ist_x(x)], {}, []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        for x, fut in [(x, pool.submit(hole, x)) for x in liste]:
+            try:
+                neu[x[0]] = fut.result()
+            except Exception as ex:
+                if x[0] in alt:
+                    neu[x[0]] = alt[x[0]]      # kurzer Aussetzer: das alte Bild behalten
+                else:
+                    fehlt.append(f"{x[0]} ({type(ex).__name__} {ex})"[:110])
+    DRUCK3D_FOTOS = {k: v["url"] for k, v in neu.items()}
+    try:
+        pfad.write_text(json.dumps(neu, ensure_ascii=False), "utf-8")
+    except OSError:
+        pass
+    print(f"  3D-Druck-Bilder: {len(neu)} von {len(liste)} geladen" + "".join(f"\n    ohne Bild: {f}" for f in fehlt))
+
+
+def ist_video(url: str) -> bool:
+    return url.split("?")[0].endswith(".mp4")
+
+
+def druck3d_bild(x) -> str:
+    """Bild (oder kurzes Video) eines Projekts mit Nachweis; ohne Treffer leer."""
+    url = DRUCK3D_FOTOS.get(x[0], "")
+    if not url:
+        return ""
+    medium = (f'<video src="{e(url)}" autoplay muted loop playsinline preload="metadata"></video>' if ist_video(url) else
+              f'<img src="{e(url)}" alt="{e(x[0])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(\'weg\')">')
+    return f'<div class="kb">{medium}<span class="bq">Bild: {e(x[2])}</span></div>'
+
+
+DRUCK3D_CSS = """<style>
+.druck3d .mitbild{padding:0;overflow:hidden}
+.druck3d .kb{position:relative;aspect-ratio:16/9;background:var(--fl2)}
+.druck3d .kb.weg{display:none}
+.druck3d .kb img,.druck3d .kb video{display:block;width:100%;height:100%;object-fit:cover}
+.druck3d .bq{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+.druck3d .kt{padding:16px 20px 20px}
+</style>"""
+
+
 def druck3d_html() -> str:
     """Rubrik 3D-Druck auf der Webseite: jeden Tag 6 andere KI-Projekte, dazu ein Prompt zum Nachbauen."""
     if not druck3d:
@@ -2659,15 +2730,25 @@ def druck3d_html() -> str:
 
     def projekt(x):
         text, f = STAND_3D[x[4]]
-        return (f'<article class="wcard" style="border-top:5px solid {f}"><span class="eyebrow" style="--c:{f}">{text}</span>'
+        foto = druck3d_bild(x)
+        return (f'<article class="wcard{" mitbild" if foto else ""}">{foto}<div class="kt"><span class="eyebrow" style="--c:{f}">{text}</span>'
                 f'<h3>{e(x[0])}</h3><p>{e(x[1])}</p><p style="margin-top:8px;font-size:13.5px"><b>Von:</b> {e(x[2])} · <b>Mit:</b> {e(x[3])}</p>'
-                f'<p style="margin-top:8px"><a href="{e(x[5])}" target="_blank" rel="noopener" style="color:{f};font-weight:700">Projekt ansehen →</a></p></article>')
+                f'<p style="margin-top:8px"><a href="{e(x[5])}" target="_blank" rel="noopener" style="color:{f};font-weight:700">Projekt ansehen →</a></p></div></article>')
+
+    def beitrag(x):
+        # offizielle Einbettung von X: zeigt den Originalbeitrag mit Bild oder Video
+        return (f'<div><h3 style="font-size:18px">{e(x[0])}</h3><p style="font-size:14px;color:var(--tx2);margin:4px 0 0">{e(x[1])}</p>'
+                f'<blockquote class="twitter-tweet" data-lang="de" data-dnt="true" data-conversation="none">'
+                f'<a href="{e(x[5].replace("https://x.com/", "https://twitter.com/"))}">Beitrag von {e(x[2])} auf X ansehen →</a></blockquote></div>')
     n = p["nachbau"]
-    alle = "".join(f'<div class="tkarte"><b><a href="{e(x[5])}" target="_blank" rel="noopener">{e(x[0])}</a></b> <i>({e(STAND_3D[x[4]][0])})</i>'
-                   f'<p>{e(x[1])}</p></div>' for x in druck3d.PROJEKTE)
+    alle = "".join(f'<div class="tkarte" style="padding:0;overflow:hidden">{druck3d_bild(x)}<div style="padding:10px 14px 12px"><b><a href="{e(x[5])}" target="_blank" rel="noopener">{e(x[0])}</a></b> <i>({e(STAND_3D[x[4]][0])})</i>'
+                   f'<p>{e(x[1])}</p></div></div>' for x in druck3d.PROJEKTE)
     return f"""<section class="druck3d" style="display:flex;flex-direction:column;gap:18px;margin:6px 0 10px">
-<h3 class="czw">🧊 Heute {len(p["projekte"])} Projekte: Das haben andere mit KI gebaut</h3>
+{DRUCK3D_CSS}<h3 class="czw">🧊 Heute {len(p["projekte"]) + len(p["x"])} Projekte: Das haben andere mit KI gebaut</h3>
 <div class="rgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">{"".join(projekt(x) for x in p["projekte"])}</div>
+<h3 class="czw">📸 Direkt von den Machern auf X</h3>
+<div class="rgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">{"".join(beitrag(x) for x in p["x"])}</div>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 <article class="wcard haupt"><span class="eyebrow" style="--c:#ea580c">🛠️ Zum Selbermachen · Idee des Tages</span><h3>{e(n[0])}</h3><p>{e(n[1])}</p>
 {prompt_box(n[2], "Prompt für Claude 3D Builds")}</article>
 <details class="wcard aufklapp"><summary>🧊 Alle {len(druck3d.PROJEKTE)} Projekte</summary><div class="tgrid">{alle}</div></details>
@@ -2678,9 +2759,13 @@ def druck3d_widget() -> str:
     """Kachel auf der Startseite: die Projekte von heute."""
     if not druck3d:
         return ""
-    p = druck3d.tagesprogramm(dt.date.today().toordinal())["projekte"]
-    return ('<div class="wg werkw" style="background:linear-gradient(135deg,#ea580c,#7c3aed)"><h4>🧊 3D-Druck mit KI · heute</h4>'
-            f'<div class="t">{e(p[0][0])}</div><p style="font-size:13px;opacity:.92">und {len(p) - 1} weitere Projekte</p>'
+    prog = druck3d.tagesprogramm(dt.date.today().toordinal())
+    p = prog["projekte"]
+    x0 = next((x for x in p if DRUCK3D_FOTOS.get(x[0]) and not ist_video(DRUCK3D_FOTOS[x[0]])), None)
+    grund = (f"linear-gradient(rgba(20,10,40,.3),rgba(20,10,40,.85)),url('{e(DRUCK3D_FOTOS[x0[0]])}') center/cover" if x0
+             else "linear-gradient(135deg,#ea580c,#7c3aed)")
+    return (f'<div class="wg werkw" style="background:{grund}"><h4>🧊 3D-Druck mit KI · heute</h4>'
+            f'<div class="t">{e((x0 or p[0])[0])}</div><p style="font-size:13px;opacity:.92">und {len(p) + len(prog["x"]) - 1} weitere Projekte</p>'
             '<button class="wbtn" data-geh="druck3d">Alle ansehen →</button></div>')
 
 
@@ -3942,6 +4027,7 @@ def main():
     termine_demo() if args.demo else termine_holen()
     if not args.demo:
         creami_fotos_holen()
+        druck3d_fotos_holen()
     if args.demo:
         ausgabe, fehler = demo_sammeln()
     else:

@@ -131,6 +131,48 @@ PROJEKTE = [
      "Erratus", "Claude", "Offen", "https://www.youtube.com/watch?v=9yUfmRQe-Xg"),
 ]
 
+# Bild oder Video von der Seite der Macher (Titel -> Adresse). Ohne Eintrag: YouTube-Vorschaubild oder Titelbild der Seite.
+BILDER = {
+    "Handyhülle fürs iPhone 15":
+        "https://draftid.com.au/wp-content/uploads/2026/12/maxresdefault-5.jpg",
+    "Stopfen für ein Loch im Gehweg":
+        "https://www.paulsprogrammingnotes.com/generated/assets/images/sidewalk-plug-installed-800-0714589a0.jpg",
+    "Taschenhaken als Ersatzteil fürs Regal":
+        "https://devio2024-media.developers.io/image/upload/c_limit,w_1000,f_auto,q_auto/v1786435601/2026/08/11/tcl1jwddu9jpfk9dsozo.jpg",
+    "Testplatte für Lochgrößen":
+        "https://devio2024-media.developers.io/image/upload/c_limit,w_1000,f_auto,q_auto/v1786435590/2026/08/11/b2uf2xy5q8q8phc6g2yf.jpg",
+    "Kartenhalter fürs Brettspiel Power Grid":
+        "https://wiki.roshangeorge.dev/w/images/thumb/9/9a/3d_print_of_a_Power_Grid_Power_Plant_Card_Display.png/300px-3d_print_of_a_Power_Grid_Power_Plant_Card_Display.png",
+    "Gehäuse für einen Luftqualitäts-Sensor":
+        "https://dominic-boettger.com/_astro/claude-code-3d-final-open.OrTIuapA_Z2qD8Yg.webp",
+    "Neue Stuhlfüße":
+        "https://www.marius.digital/_astro/chair-shoes-on-legs.-MQRTsfJ_Z26jKEE.webp",
+    "Halter für den Schuhlöffel":
+        "https://www.marius.digital/_astro/shoe-horn-holder-mounted.CFcUSeNZ_Z2sL8z3.webp",
+    "Rucksack-Clip: drei KIs im Vergleich":
+        "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/10/3d-printed-replacement-parts-on-printer-buildplate.JPG",
+    "Wandgehäuse für eine LED-Anzeige":
+        "https://assets.claude.com/5f8e43799282d455ccef48b076d757967e30734d.png",
+    "Laufendes Einhorn mit Flügeln":
+        "https://assets.claude.com/1c470a6abee452f8d39790ae297e46a03d5d1f11.mp4",
+    "Kopfhörer-Halter ohne Schrauben":
+        "https://cdn.sanity.io/images/qajb7q5q/production/4d43bda9eaffea0465606f6d62f6f2b35424a8a3-1120x628.png?w=1000&q=75&auto=format&fit=max",
+    "Kugelbahn ohne Ende":
+        "https://cdn.sanity.io/images/qajb7q5q/production/74b13f5601ffc2e34f6605cbd63d7d1252f1ecbb-1120x647.png?w=1000&q=75&auto=format&fit=max",
+    "Fliegender Reiher zum Kurbeln":
+        "https://cdn.sanity.io/images/qajb7q5q/production/f2a35ca4df64ab1864baac7a7bd39bbb5523aed2-1344x699.png?w=1000&q=75&auto=format&fit=max",
+    "Sonne, Erde und Mond zum Kurbeln":
+        "https://cdn.sanity.io/images/qajb7q5q/production/2bca49ee5ebb01fa9a883c0d6d20177c4e4a5317-1000x638.png?w=1000&q=75&auto=format&fit=max",
+    "Lampe mit Blätter-Schatten":
+        "https://cdn.sanity.io/images/qajb7q5q/production/146db29d60a7fdd8cb9796a000ecf48c08554291-1080x647.png?w=1000&q=75&auto=format&fit=max",
+    "Raspberry-Pi-5-Gehäuse zum Einrasten":
+        "https://cdn.sanity.io/images/qajb7q5q/production/c37a86bffe008a068ba2f33655ea3d2f64c897be-1040x584.png?w=1000&q=75&auto=format&fit=max",
+    "Roboterarm für den Tisch":
+        "https://cdn.sanity.io/images/qajb7q5q/production/3803c605af075e641eca6696aa2b48346eecdc3f-960x647.png?w=1000&q=75&auto=format&fit=max",
+    "Katzenburg aus Karton":
+        "https://cdn.sanity.io/images/qajb7q5q/production/1cca1e877e076aabd841dca2af30a9774f571360-1020x647.png?w=1000&q=75&auto=format&fit=max",
+}
+
 # Allgemeine Prompts, selbst geschrieben – Maße in eckigen Klammern vor dem Abschicken eintragen
 NACHBAU = [
     ("Ersatzteil statt Neukauf", "Foto und Maße vom kaputten Teil reichen als Start. Erst ein Teststück drucken, dann das ganze Teil.",
@@ -160,9 +202,15 @@ def _auswahl(liste, start: int, anzahl: int):
     return [liste[(start + i) % len(liste)] for i in range(min(anzahl, len(liste)))]
 
 
-def tagesprogramm(tag_nr: int, gedruckt: int = 3, andere: int = 3) -> dict:
-    """Jeden Tag andere Projekte: erst wirklich gedruckte, dann Entwürfe. Alle kommen dran, bevor sich etwas wiederholt."""
-    a = [p for p in PROJEKTE if p[4] == "Gedruckt"]
-    b = [p for p in PROJEKTE if p[4] != "Gedruckt"]
+def ist_x(p) -> bool:
+    """Beitrag auf X – dort zeigt die Zeitung den Originalbeitrag samt Bild."""
+    return p[5].startswith("https://x.com/")
+
+
+def tagesprogramm(tag_nr: int, gedruckt: int = 4, andere: int = 2, beitraege: int = 2) -> dict:
+    """Jeden Tag andere Projekte: wirklich gedruckte, Entwürfe und Beiträge von X. Alle kommen dran, bevor sich etwas wiederholt."""
+    a = [p for p in PROJEKTE if not ist_x(p) and p[4] == "Gedruckt"]
+    b = [p for p in PROJEKTE if not ist_x(p) and p[4] != "Gedruckt"]
+    x = [p for p in PROJEKTE if ist_x(p)]
     return {"projekte": _auswahl(a, tag_nr * gedruckt, gedruckt) + _auswahl(b, tag_nr * andere, andere),
-            "nachbau": NACHBAU[tag_nr % len(NACHBAU)]}
+            "x": _auswahl(x, tag_nr * beitraege, beitraege), "nachbau": NACHBAU[tag_nr % len(NACHBAU)]}

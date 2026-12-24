@@ -49,6 +49,7 @@ jobs:
             wetter_cache.json
             termine_cache.json
             creami_fotos.json
+            druck3d_fotos.json
             fonts
           key: gelesen-${{ github.run_id }}
           restore-keys: gelesen-
