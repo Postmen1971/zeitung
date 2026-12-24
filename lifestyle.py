@@ -170,7 +170,7 @@ WISSEN = {
     ],
 }
 
-_GEN = ('("gene therapy" OR "gene editing" OR CRISPR OR siRNA OR mRNA OR "stem cell" OR "cell therapy" OR "CAR-T")')
+_GEN = ('("gene therapy" OR "gene editing" OR CRISPR OR siRNA OR mRNA OR "stem cell" OR "stem cells" OR "cell therapy" OR exosomes OR "CAR-T")')
 _KLINIK = ('(TITLE:"randomized" OR TITLE:"randomised" OR TITLE:"meta-analysis" OR TITLE:"clinical trial" OR TITLE:"phase 2" OR TITLE:"phase 3")')
 _HAAR = '(TITLE:"alopecia" OR TITLE:"hair loss" OR TITLE:"hair growth" OR TITLE:"hair regrowth")'
 _SEX = ('(TITLE:"erectile" OR TITLE:"sexual function" OR TITLE:"sexual dysfunction" OR TITLE:"sexual desire" OR TITLE:"premature ejaculation" '
@@ -180,7 +180,7 @@ _MAGEN = ('(TITLE:"gastritis" OR TITLE:"gastroesophageal reflux" OR TITLE:"Helic
 
 
 def _gen(thema: str) -> str:
-    return f"{thema} AND (TITLE:{_GEN} OR ABSTRACT:{_GEN})"
+    return f"{thema} AND TITLE:{_GEN}"      # nur im Titel: sonst kommen Studien, die Gene bloß nebenbei erwähnen
 
 
 # Rubrik -> [(Kennzeichnung, Suche, höchstens so viele pro Tag)]

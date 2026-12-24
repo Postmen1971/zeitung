@@ -110,7 +110,7 @@ MEDIZIN_MUSS = ["studie", "study", "forsch", "research", "therap", "treatment", 
                 "trial", "fda", "zulassung", "zugelassen", "approv", "arzt", "ärzt", "doctor", "patient", "klinik", "clinic", "crispr", "stammzell",
                 "stem cell", "leitlinie", "impf", "vaccine"]
 WERBUNG_SPERRE = ["aktie", "shares", "stock", "börse", "kursziel", "market size", "market report", "marktbericht", "cagr", "forecast", "openpr",
-                  "testsieger", "coupon", "best supplements", "nahrungsergänzungsmittel im test"]
+                  "testsieger", "coupon", "layoff", "entlassung", "best supplements", "nahrungsergänzungsmittel im test"]
 MEDIZIN_EGAL = ["studie", "studien", "study", "forscher", "forschung", "research", "researchers", "therapie", "therapy", "treatment", "treatments",
                 "behandlung", "medikament", "medizin", "medical", "medicine", "patient", "patienten", "patients", "clinical", "disease",
                 "wirkstoff", "neue", "neuer", "neues", "with", "from", "hilft", "gene", "cell", "cells", "trial", "phase", "loss", "hair",
@@ -833,14 +833,15 @@ def vielfalt(liste, ortsnamen):
 def studien_holen(rid: str, status: dict, jetzt: dt.datetime):
     """Neue Fachstudien von Europe PMC. Liefert nur so viele, wie gezeigt werden, damit für die nächsten Tage welche übrig bleiben."""
     out, gewaehlt = [], set()
-    von, bis = (jetzt - dt.timedelta(days=60)).date(), jetzt.date()
+    von, bis = (jetzt - dt.timedelta(days=120)).date(), jetzt.date()
     for art, suche, anzahl in lifestyle.STUDIEN[rid]:
         q = f"{suche} AND FIRST_PDATE:[{von} TO {bis}] NOT SRC:PPR NOT TITLE:protocol NOT TITLE:retracted sort_date:y"
         url = ("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=60&query="
                + urllib.parse.quote(q, safe=""))
         n = 0
         for x in json.loads(laden(url)[0].decode("utf-8")).get("resultList", {}).get("result", []):
-            titel, text = saeubern(x.get("title")).rstrip("."), saeubern(x.get("abstractText"))
+            titel, text = (saeubern(saeubern(x.get(f))) for f in ("title", "abstractText"))      # doppelt: Tags sind teils maskiert
+            titel = titel.rstrip(".")
             k = schluessel(titel)
             h = hashlib.sha1(k.encode()).hexdigest()[:16]
             if not text or not x.get("doi") or k in gewaehlt:
@@ -907,6 +908,8 @@ def zeitung_sammeln():
                     continue
                 if r.get("muss") and not a.get("studie") and not any(m in text for m in r["muss"]):
                     continue
+                if r.get("muss") is MEDIZIN_MUSS and re.search(r"\b(?=\w*\d)(?=\w*[a-z])(?=\w*[A-Z])\w{8,}$", a["titel"]):
+                    continue          # gekaperte Seiten hängen Zufallszeichen an die Überschrift
                 if r.get("angebot_nur") and (ist_angebot(a) or any(w in text for w in DEAL_WOERTER)) \
                         and not re.search(r"\b(" + "|".join(r["angebot_nur"]) + r")(s|n|e|en|er)?\b", a["titel"].lower()):
                     continue          # z. B. Angebote für die Maschine selbst
@@ -929,6 +932,10 @@ def zeitung_sammeln():
         auswahl.sort(key=lambda x: x["punkte"], reverse=True)
         if r.get("vielfalt"):                       # jedes Thema nur einmal (z. B. nicht 3× dasselbe Spiel)
             auswahl = vielfalt(auswahl, r["stichwoerter"] + r.get("vielfalt_egal", []))
+        studien = [a for a in auswahl if a.get("studie")]
+        if studien:                                 # verständliche Meldungen zuerst, Fachstudien gleich danach
+            news = [a for a in auswahl if not a.get("studie")][:r.get("max", MAX_PRO_RESSORT) - len(studien)]
+            auswahl = news[:3] + studien + news[3:]
         ausgabe.append((r, auswahl[:r.get("max", MAX_PRO_RESSORT)]))
     status_speichern(status, jetzt)
     return ausgabe, fehler
@@ -3859,7 +3866,7 @@ def druck_bauen(ausgabe, demo=False) -> str:
     for seitennr, ids in enumerate(PDF_SEITEN, start=2):
         erste = r_nach_id.get(ids[0], (None, None))[0]
         rubrik = ("KI-WERKSTATT" if ids == ["werkstatt"] else "SOLAR" if ids == ["solar", "balkon"]
-                  else "BANDGALVANIK" if ids == ["galvanik"] else (erste["dach"] if erste else ""))
+                  else "BANDGALVANIK" if ids == ["galvanik"] else "LIFESTYLE" if ids[0] == "haare" else (erste["dach"] if erste else ""))
         kopf = (f'<header class="kopf"><span class="rubrik H">{e(rubrik)}</span><span class="kname">{e(ZEITUNG_NAME)}</span>'
                 f'<span>{e(datum_heute())}</span><span class="snr H">{seitennr}</span></header>')
         if ids == ["werkstatt"]:
@@ -4276,7 +4283,7 @@ def main():
     for r, liste in ausgabe:   # kurze Inhaltsübersicht
         fotos = sum(1 for a in liste if a["bild"])
         print(f"\n■ {r['titel']} ({len(liste)} Meldungen, {fotos} mit Foto)")
-        for a in liste[:3]:
+        for a in liste[:9 if lifestyle and r["id"] in lifestyle.WISSEN else 3]:
             print(f"   {'NEU ' if a.get('neu') else ''}{schlagzeile(a)}  [{a.get('quelle', '')}]")
     if fehler:
         print(f"⚠ {len(fehler)} Feed(s) nicht erreichbar:", *fehler, sep="\n   ")
