@@ -22,6 +22,10 @@ Deine persönliche Tageszeitung im Boulevard-Look. Ein Python-Skript holt morgen
 
 Eigener Reiter „3D-Druck“: jeden Tag sechs andere KI-Projekte mit Quelle, ein Prompt zum Selbermachen und aktuelle Meldungen. Neue Projekte in `druck3d.py` ergänzen.
 
+### DJI Neo 2
+
+Ganz oben im Reiter „Angebote“ stehen die zwei günstigsten Preise und der Preisverlauf (`neo2.py`). Welche Händler zählen, steht dort in `HAENDLER`.
+
 ## Aussehen
 Kartendesign und Titelbilder der Webseite stehen in `aussehen.py`. `bilder_pruefen` in `zeitung.py` ersetzt zu kleine Vorschaubilder durch das große Foto der Artikelseite (braucht Pillow).
 

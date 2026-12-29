@@ -1929,6 +1929,10 @@ try:
     import lifestyle         # Haarausfall, Sexualität, Magen: Beitrag des Tages und Fachstudien (Aziz 24.12.)
 except ImportError:
     lifestyle = None
+try:
+    import neo2              # DJI Neo 2: zwei günstigste Preise und Preisverlauf (Aziz 30.12.)
+except ImportError:
+    neo2 = None
 
 
 def werkstatt_heute():
@@ -3251,6 +3255,8 @@ def html_bauen(ausgabe, fehler, demo=False, pdf_name="", leser=False, download_n
                 teile.append(galvanik_html())
             if rid == "druck3d":
                 teile.append(druck3d_html())
+            if rid == "angebote" and neo2:
+                teile.append(neo2.karte())
             if rid in ("prompts", "appbau", "tvlook"):
                 teile.append(ideen_karte(rid))
             if lifestyle and rid in lifestyle.WISSEN:
@@ -4221,6 +4227,8 @@ def main():
     if not args.demo:
         creami_fotos_holen()
         druck3d_fotos_holen()
+    if neo2:
+        neo2.demo() if args.demo else neo2.holen(BASIS / "neo2_preise.json")
     if args.demo:
         ausgabe, fehler = demo_sammeln()
     else:
@@ -4248,6 +4256,8 @@ def main():
     ordner = Path(args.ausgabe)
     ordner.mkdir(parents=True, exist_ok=True)
     tag = dt.date.today().isoformat()
+    if neo2 and not args.demo:     # Sicherung des Preisverlaufs, falls der Zwischenspeicher verloren geht
+        shutil.copyfile(BASIS / "neo2_preise.json", ordner / "neo2_preise.json")
 
     pdf_ok = False
     alle_m = [a for _, l in ausgabe for a in l]
