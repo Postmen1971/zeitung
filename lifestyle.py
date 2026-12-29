@@ -8,7 +8,7 @@ STUDIEN: Suchanfragen für neue Fachstudien bei Europe PMC (kostenlos, ohne Schl
 Eigene Beiträge einfach unten ergänzen: (Stand, Titel, Text, Quelle, Link)
 """
 
-THEMEN = {"haare": "Haarausfall", "sexualitaet": "Sexualität", "magen": "Magen & Darm"}
+THEMEN = {"magen": "Magen & Darm", "haare": "Haarausfall", "sexualitaet": "Sexualität"}      # Reihenfolge wie auf der Webseite
 
 HINWEIS = ("Meldungen und Studien aus Presse und Forschung, keine ärztliche Beratung. Studien an Mäusen oder mit wenigen "
            "Menschen beweisen noch keine Wirkung. Medikamente bitte nie ohne Arzt oder Apotheke beginnen oder absetzen.")

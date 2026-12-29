@@ -583,13 +583,13 @@ YOUTUBE_TUEFTLER = ["AndreasSpiess", "GreatScottLab", "JeffGeerling", "DroneBotW
 # Reihenfolge der Rubriken auf der Webseite
 WEB_REIHENFOLGE = ["lokal", "welt", "technik", "erfinder", "visionen", "galvanik", "druck3d", "kineu", "prompts", "kialltag", "appbau", "werkstatt", "claudesmart",
                    "claude", "ki", "nachgebaut", "community", "tueftler",
-                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvlook", "tvpi", "angebote", "haare", "sexualitaet", "magen", "diabetes", "kimedizin", "gesundheit", "forschung",
+                   "solar", "balkon", "claudesmart", "geraete", "smartideen", "smarthome", "neuheiten", "tv", "tvlook", "tvpi", "angebote", "diabetes", "kimedizin", "gesundheit", "forschung", "magen", "haare", "sexualitaet",
                    "creami", "gs", "bundesliga", "formel1", "europa", "national", "boxen"]
 
 # Aufbau der PDF-Zeitung: Seite 1 = Titelseite, danach je Seite eine oder zwei Rubriken
 PDF_SEITEN = [["lokal", "welt"], ["technik", "visionen"], ["erfinder"], ["galvanik"], ["druck3d"], ["kineu", "prompts"], ["kialltag", "appbau"],
               ["werkstatt"], ["claudesmart", "claude", "ki"], ["nachgebaut", "community"], ["tueftler"],
-              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["tvlook", "angebote"], ["haare", "sexualitaet", "magen"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"],
+              ["solar", "balkon"], ["geraete", "smartideen", "smarthome"], ["neuheiten", "tv", "tvpi"], ["tvlook", "angebote"], ["diabetes", "kimedizin"], ["gesundheit", "forschung"], ["magen", "haare", "sexualitaet"],
               ["creami"], ["gs"], ["bundesliga"], ["europa", "formel1", "national", "boxen"]]
 
 SPRUECHE = [  # Sprichwörter (gemeinfrei)
@@ -2474,7 +2474,7 @@ NAV = [("entdecken", "Entdecken", None), ("nachrichten", "Nachrichten", ["lokal"
        ("solar", "Solar", ["solar", "balkon"]), ("smarthome", "Smart Home", ["claudesmart", "geraete", "smartideen", "smarthome"]),
        ("tv", "TV & Beamer", ["neuheiten", "tv", "tvlook", "tvpi"]),
        ("angebote", "🏷️ Angebote", ["angebote"]),
-       ("gesundheit", "Gesundheit & Lifestyle", ["haare", "sexualitaet", "magen", "diabetes", "kimedizin", "gesundheit", "forschung"]),
+       ("gesundheit", "Gesundheit & Lifestyle", ["diabetes", "kimedizin", "gesundheit", "forschung", "magen", "haare", "sexualitaet"]),   # Aziz 29.12.: Haarausfall vorletzte, Sexualität letzte
        ("creami", "🍦 Ninja CREAMi", ["creami"]),
        ("sport", "Sport", ["gs", "bundesliga", "formel1", "europa", "national", "boxen"]),
        ("zeitung", "📰 Zeitung", "zeitung")]
@@ -3867,7 +3867,7 @@ def druck_bauen(ausgabe, demo=False) -> str:
     for seitennr, ids in enumerate(PDF_SEITEN, start=2):
         erste = r_nach_id.get(ids[0], (None, None))[0]
         rubrik = ("KI-WERKSTATT" if ids == ["werkstatt"] else "SOLAR" if ids == ["solar", "balkon"]
-                  else "BANDGALVANIK" if ids == ["galvanik"] else "LIFESTYLE" if ids[0] == "haare" else (erste["dach"] if erste else ""))
+                  else "BANDGALVANIK" if ids == ["galvanik"] else "LIFESTYLE" if "haare" in ids else (erste["dach"] if erste else ""))
         kopf = (f'<header class="kopf"><span class="rubrik H">{e(rubrik)}</span><span class="kname">{e(ZEITUNG_NAME)}</span>'
                 f'<span>{e(datum_heute())}</span><span class="snr H">{seitennr}</span></header>')
         if ids == ["werkstatt"]:
