@@ -1,0 +1,9 @@
+name: Preistest (temporär)
+on: {push: {branches: [preistest]}}
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/preistest.py
