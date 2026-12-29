@@ -185,9 +185,9 @@ def _gen(thema: str) -> str:
 
 # Rubrik -> [(Kennzeichnung, Suche, höchstens so viele pro Tag)]
 STUDIEN = {
-    "haare": [("Gen & Zellen", _gen(_HAAR), 2), ("Klinische Studie", f"{_HAAR} AND {_KLINIK}", 1)],
-    "sexualitaet": [("Gen & Zellen", _gen(_SEX), 1), ("Klinische Studie", f"{_SEX} AND {_KLINIK}", 2)],
-    "magen": [("Gen & Zellen", _gen(_MAGEN), 2), ("Klinische Studie", f"{_MAGEN} AND {_KLINIK}", 1)],
+    "haare": [("Gen & Zellen", _gen(_HAAR), 2), ("Klinische Studie", f"{_HAAR} AND {_KLINIK}", 2)],
+    "sexualitaet": [("Gen & Zellen", _gen(_SEX), 2), ("Klinische Studie", f"{_SEX} AND {_KLINIK}", 2)],
+    "magen": [("Gen & Zellen", _gen(_MAGEN), 2), ("Klinische Studie", f"{_MAGEN} AND {_KLINIK}", 2)],
 }
 
 

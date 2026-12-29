@@ -836,7 +836,7 @@ def studien_holen(rid: str, status: dict, jetzt: dt.datetime):
     out, gewaehlt = [], set()
     von, bis = (jetzt - dt.timedelta(days=120)).date(), jetzt.date()
     for art, suche, anzahl in lifestyle.STUDIEN[rid]:
-        q = f"{suche} AND FIRST_PDATE:[{von} TO {bis}] NOT SRC:PPR NOT TITLE:protocol NOT TITLE:retracted NOT TITLE:hematopoietic NOT TITLE:haematopoietic NOT TITLE:chemotherapy sort_date:y"
+        q = f"{suche} AND FIRST_PDATE:[{von} TO {bis}] NOT SRC:PPR NOT TITLE:protocol NOT TITLE:retracted NOT TITLE:hematopoietic NOT TITLE:haematopoietic NOT TITLE:chemotherapy NOT TITLE:correction NOT TITLE:corrigendum NOT TITLE:erratum sort_date:y"
         url = ("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=60&query="
                + urllib.parse.quote(q, safe=""))
         n = 0
@@ -927,17 +927,22 @@ def zeitung_sammeln():
                 continue          # stand schon einen Tag in der Zeitung (wichtig für Meldungen ohne Datum)
             gesehen_global.add(k)
             a["neu"] = h not in status
-            status.setdefault(h, jetzt.timestamp())
+            if not r.get("vielfalt_egal"):       # Lifestyle merkt sich nur, was wirklich gezeigt wird (siehe unten)
+                status.setdefault(h, jetzt.timestamp())
             a["punkte"] = punkte(a, jetzt)
             auswahl.append(a)
         auswahl.sort(key=lambda x: x["punkte"], reverse=True)
         if r.get("vielfalt"):                       # jedes Thema nur einmal (z. B. nicht 3× dasselbe Spiel)
-            auswahl = vielfalt(auswahl, r["stichwoerter"] + r.get("vielfalt_egal", []))
+            auswahl = (vielfalt([a for a in auswahl if not a.get("studie")], r["stichwoerter"] + r.get("vielfalt_egal", []))
+                       + [a for a in auswahl if a.get("studie")])      # Fachstudien sind schon ausgewählt
         studien = [a for a in auswahl if a.get("studie")]
         if studien:                                 # verständliche Meldungen zuerst, Fachstudien gleich danach
             news = [a for a in auswahl if not a.get("studie")][:r.get("max", MAX_PRO_RESSORT) - len(studien)]
             auswahl = news[:3] + studien + news[3:]
         ausgabe.append((r, auswahl[:r.get("max", MAX_PRO_RESSORT)]))
+        if r.get("vielfalt_egal"):
+            for a in ausgabe[-1][1]:
+                status.setdefault(hashlib.sha1(schluessel(a["titel"]).encode()).hexdigest()[:16], jetzt.timestamp())
     status_speichern(status, jetzt)
     return ausgabe, fehler
 
