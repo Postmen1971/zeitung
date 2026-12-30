@@ -909,7 +909,7 @@ def zeitung_sammeln():
                     continue
                 if r.get("muss") and not a.get("studie") and not any(m in text for m in r["muss"]):
                     continue
-                if r.get("muss") is MEDIZIN_MUSS and re.search(r"\b(?=\w*\d)(?=\w*[a-z])(?=\w*[A-Z])\w{8,}$", a["titel"]):
+                if r.get("muss") is MEDIZIN_MUSS and re.search(r"\b(?=\w*[a-z])(?=\w*\d\w*[A-Z]|\w*[A-Z]\w*\d|(?:\w*[A-Z]){3})\w{8,}$", a["titel"]):
                     continue          # gekaperte Seiten hängen Zufallszeichen an die Überschrift
                 if r.get("angebot_nur") and (ist_angebot(a) or any(w in text for w in DEAL_WOERTER)) \
                         and not re.search(r"\b(" + "|".join(r["angebot_nur"]) + r")(s|n|e|en|er)?\b", a["titel"].lower()):
